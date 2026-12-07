@@ -64,6 +64,64 @@
     </header>
 
     <main class="ad-body">
+      <!-- User summary cards (v2): two accordion cards in the Experiments page Products/Network style -->
+      <div class="um-stats">
+        <section class="um-stat" data-um-stat="active" aria-labelledby="um-stat-active-label">
+          <div class="um-stat__main">
+            <span class="um-stat__icon"><img src="assets/shapes/icon-circle.svg" width="42" height="42" alt=""><img src="assets/icons/user-activity-white.svg" width="24" height="24" alt=""></span>
+            <div class="um-stat__titles">
+              <h2 class="um-stat__label" id="um-stat-active-label">Active Users</h2>
+              <span class="um-live"><span class="um-live__dot"></span>Live</span>
+            </div>
+          </div>
+          <div class="um-stat__kpi">
+            <p class="um-stat__value"><span data-count="86" data-um-online>86</span><span class="um-stat__unit">online now</span></p>
+            <p class="um-stat__meta"><span data-um-online-pct>37%</span> of 231 active accounts</p>
+            <div class="um-avatars um-stat__more" aria-label="Recently active users">
+              <span class="um-avatar" style="--c:#48b796">MW</span><span class="um-avatar" style="--c:#f4b740">KR</span><span class="um-avatar" style="--c:#7b61ff">AB</span><span class="um-avatar" style="--c:#ef6f6c">JL</span><span class="um-avatar um-avatar--more" data-um-online-more>+82</span>
+            </div>
+          </div>
+          <div class="um-stat__detail um-stat__more" id="um-stat-active-detail">
+            <p class="um-stat__detail-title">Online by region</p>
+            <ul class="um-bars" data-um-regions>
+              <li><span>Europe</span><i style="--w:100%"></i><b>34</b></li>
+              <li><span>APAC</span><i style="--w:62%"></i><b>21</b></li>
+              <li><span>MEA</span><i style="--w:50%"></i><b>17</b></li>
+              <li><span>Global</span><i style="--w:41%"></i><b>14</b></li>
+            </ul>
+          </div>
+          <button class="um-stat__toggle" type="button" aria-expanded="true" aria-controls="um-stat-active-detail" aria-label="Collapse Active Users" data-tooltip="Collapse" data-um-toggle><img src="assets/icons/chevron-down-white.svg" width="16" height="16" alt=""></button>
+          <img class="um-stat__decor um-stat__decor--arc" src="assets/illustrations/card-arc.svg" width="85" height="57" alt="">
+          <img class="um-stat__decor um-stat__decor--orbit" src="assets/illustrations/users-orbit.svg" width="120" height="120" alt="">
+        </section>
+
+        <section class="um-stat" data-um-stat="total" aria-labelledby="um-stat-total-label">
+          <div class="um-stat__main">
+            <span class="um-stat__icon"><img src="assets/shapes/icon-circle.svg" width="42" height="42" alt=""><img src="assets/icons/users-white.svg" width="24" height="24" alt=""></span>
+            <div class="um-stat__titles">
+              <h2 class="um-stat__label" id="um-stat-total-label">Total Users</h2>
+              <span class="um-trend"><img src="assets/icons/trending-up-white.svg" width="12" height="12" alt="">+14 this month</span>
+            </div>
+          </div>
+          <div class="um-stat__kpi">
+            <p class="um-stat__value"><span data-count="248">248</span><span class="um-stat__unit">registered</span></p>
+            <p class="um-stat__meta">across 4 regions · 6 roles</p>
+            <div class="um-split um-stat__more" aria-label="231 active, 17 inactive"><i style="--w:93.1%"></i></div>
+          </div>
+          <div class="um-stat__detail um-stat__more" id="um-stat-total-detail">
+            <p class="um-stat__detail-title">Account status</p>
+            <ul class="um-legend">
+              <li><span class="um-legend__dot um-legend__dot--active"></span>Active<b>231</b></li>
+              <li><span class="um-legend__dot um-legend__dot--inactive"></span>Inactive<b>17</b></li>
+              <li><span class="um-legend__dot um-legend__dot--admin"></span>Admins<b>12</b></li>
+            </ul>
+          </div>
+          <button class="um-stat__toggle" type="button" aria-expanded="true" aria-controls="um-stat-total-detail" aria-label="Collapse Total Users" data-tooltip="Collapse" data-um-toggle><img src="assets/icons/chevron-down-white.svg" width="16" height="16" alt=""></button>
+          <img class="um-stat__decor um-stat__decor--arc" src="assets/illustrations/card-arc.svg" width="85" height="57" alt="">
+          <img class="um-stat__decor um-stat__decor--stack" src="assets/illustrations/users-stack.svg" width="112" height="112" alt="">
+        </section>
+      </div>
+
       <section class="ad-card um-card" aria-labelledby="um-title">
         <div class="ad-card__head um-head">
           <h2 class="ad-card__title" id="um-title">User List</h2>
@@ -105,5 +163,6 @@
   </div>
 </div>
   <script src="js/user-menu.js"></script>
+  <script src="js/user-management-v2.js"></script>
 </body>
 </html>

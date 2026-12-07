@@ -413,3 +413,102 @@
   font: 500 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436; white-space: nowrap;
 }
 .pp-btn--primary { background: #007dc5; border-color: #007dc5; color: #fff; }
+
+/* ---------- User Management v2: Active / Total Users accordion cards ----------
+   Same gradient, icon circle, arc and type as the Experiments page Products / Network cards
+   (css/experiment.css .config-card). Expanded 138px; collapsed to the 56px one-line strip. */
+.um-stats { display: flex; gap: 16px; margin-right: 10px; } /* lines up with the User List card */
+.um-stat {
+  position: relative; flex: 1 1 0; min-width: 0; height: 138px;
+  display: flex; align-items: center; gap: 20px; padding: 16px 56px 16px 16px; overflow: hidden;
+  border-radius: 12px; color: #fff;
+  background-image: linear-gradient(106.955deg, rgb(72, 183, 150) 0.41381%, rgb(16, 138, 212) 58.43%, rgb(19, 92, 136) 95.619%);
+  box-shadow: 0 6px 18px -8px rgba(19, 92, 136, 0.55);
+  transition: height .28s ease, box-shadow .2s ease, transform .2s ease;
+}
+.um-stat:hover { box-shadow: 0 10px 24px -8px rgba(19, 92, 136, 0.65); transform: translateY(-1px); }
+.um-stat > * { position: relative; z-index: 1; }
+.um-stat__main {
+  width: 168px; flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding-right: 16px; border-right: 1px solid rgba(204, 221, 232, 0.25);
+}
+.um-stat__icon { position: relative; width: 42px; height: 42px; flex: none; }
+.um-stat__icon > img:first-child { position: absolute; inset: 0; }
+.um-stat__icon > img + img { position: absolute; left: 9px; top: 9px; }
+.um-stat__titles { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.um-stat__label { font: 600 16px/20px "Noto Sans", sans-serif; letter-spacing: 0.048px; white-space: nowrap; }
+
+.um-live, .um-trend {
+  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18); font: 500 10px/16px "Poppins", sans-serif; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap;
+}
+.um-trend { text-transform: none; letter-spacing: 0.2px; }
+.um-live__dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #6dffb4; }
+.um-live__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #6dffb4; animation: um-pulse 1.8s ease-out infinite; }
+@keyframes um-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3); opacity: 0; } }
+
+.um-stat__kpi { flex: none; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.um-stat__value { display: flex; align-items: baseline; gap: 8px; font: 600 36px/40px "Poppins", sans-serif; letter-spacing: -0.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.um-stat__unit { font: 400 12px/16px "Poppins", sans-serif; letter-spacing: 0.6px; color: #f4f9fc; }
+.um-stat__meta { font: 400 12px/16px "Poppins", sans-serif; letter-spacing: 0.3px; color: rgba(244, 249, 252, 0.85); white-space: nowrap; }
+
+.um-avatars { display: flex; margin-top: 6px; padding-left: 6px; }
+.um-avatar {
+  width: 24px; height: 24px; margin-left: -6px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--c); border: 2px solid rgba(255, 255, 255, 0.9);
+  font: 600 9px/1 "Poppins", sans-serif; letter-spacing: 0.3px; color: #fff;
+}
+.um-avatar--more { width: auto; min-width: 24px; padding: 0 6px; border-radius: 12px; background: rgba(255, 255, 255, 0.25); }
+
+.um-split { width: 150px; height: 6px; margin-top: 10px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.um-split i { display: block; width: var(--w); height: 100%; border-radius: 3px; background: #6dffb4; }
+
+.um-stat__detail { flex: 1 1 auto; min-width: 150px; max-width: 260px; align-self: center; display: flex; flex-direction: column; gap: 8px; padding-left: 20px; border-left: 1px solid rgba(204, 221, 232, 0.25); }
+.um-stat__detail-title { font: 600 10px/16px "Poppins", sans-serif; letter-spacing: 0.6px; color: #f4f9fc; text-transform: uppercase; }
+.um-bars, .um-legend { display: flex; flex-direction: column; gap: 6px; }
+.um-bars li { display: grid; grid-template-columns: 44px minmax(40px, 1fr) 22px; align-items: center; gap: 8px; font: 400 11px/14px "Poppins", sans-serif; letter-spacing: 0.3px; }
+.um-bars i { height: 6px; border-radius: 3px; background: linear-gradient(to right, #fff var(--w), rgba(255, 255, 255, 0.22) var(--w)); transition: background .6s ease; }
+.um-bars b, .um-legend b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.um-legend li { display: flex; align-items: center; gap: 8px; font: 400 12px/16px "Poppins", sans-serif; letter-spacing: 0.3px; }
+.um-legend b { margin-left: auto; }
+.um-legend__dot { width: 9px; height: 9px; border-radius: 50%; }
+.um-legend__dot--active { background: #6dffb4; }
+.um-legend__dot--inactive { background: rgba(255, 255, 255, 0.4); }
+.um-legend__dot--admin { background: #ffd166; }
+
+.um-stat__toggle {
+  position: absolute; top: 12px; right: 12px; z-index: 2; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.2); transition: background .2s ease;
+}
+.um-stat__toggle:hover, .um-stat__toggle:focus-visible { background: rgba(255, 255, 255, 0.35); }
+.um-stat__toggle img { transform: rotate(180deg); transition: transform .28s ease; }
+
+.um-stat__decor { position: absolute; z-index: 0; pointer-events: none; }
+.um-stat__decor--arc { left: 0; top: 0; }
+.um-stat__decor--orbit { right: -26px; bottom: -44px; opacity: .28; animation: um-spin 40s linear infinite; }
+.um-stat__decor--stack { right: -14px; bottom: -34px; opacity: .3; }
+@keyframes um-spin { to { transform: rotate(360deg); } }
+
+/* Collapsed: one 56px line, like the Experiments compact strip */
+.um-stat.is-collapsed { height: 56px; padding: 0 52px 0 16px; gap: 16px; }
+.um-stat.is-collapsed .um-stat__main { flex-direction: row; width: auto; gap: 10px; align-self: center; }
+.um-stat.is-collapsed .um-stat__icon { transform: scale(0.762); margin: -5px; }
+.um-stat.is-collapsed .um-stat__titles { flex-direction: row; gap: 10px; }
+.um-stat.is-collapsed .um-stat__kpi { flex: 1 1 auto; flex-direction: row; align-items: baseline; gap: 12px; }
+.um-stat.is-collapsed .um-stat__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.um-stat.is-collapsed .um-stat__value { font-size: 22px; line-height: 28px; gap: 6px; }
+.um-stat.is-collapsed .um-stat__more,
+.um-stat.is-collapsed .um-stat__decor--orbit,
+.um-stat.is-collapsed .um-stat__decor--stack { display: none; }
+.um-stat.is-collapsed .um-stat__toggle { top: 14px; }
+.um-stat.is-collapsed .um-stat__toggle img { transform: none; }
+
+@media (max-width: 1365px) {
+  .um-stat__main { width: 148px; }
+  .um-stat { gap: 16px; }
+  .um-stat__detail { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-stat, .um-stat__toggle img, .um-bars i { transition: none; }
+  .um-live__dot::after, .um-stat__decor--orbit { animation: none; }
+}
