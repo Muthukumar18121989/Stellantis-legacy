@@ -68,73 +68,78 @@
 
     <main class="cfg-body">
 
-      <!-- Configuration table (Figma 26:12534) -->
-      <form class="cfg-card" onsubmit="return false">
-        <div class="cfg-table">
-          <div class="cfg-row">
-            <label class="cfg-row__label" for="cfg-name">Enter Name of Promotion *</label>
-            <div class="cfg-row__details">
-              <input class="cfg-input" id="cfg-name" type="text" value="Spring Promotion">
-              <span class="cfg-iteration"><span class="badge badge--iteration"><span class="badge__text">Iteration 1</span></span></span>
+      <!-- Configuration form (Muthu's reference image, 2026-12-07) -->
+      <form class="cfg-card pcf" onsubmit="return false">
+        <div class="pcf-table">
+          <div class="pcf-row">
+            <label class="pcf-label" for="cfg-name">Promotion Name *</label>
+            <div class="pcf-field">
+              <input class="pcf-input" id="cfg-name" type="text" value="Spring Promotion" readonly>
+              <span class="pcf-chip">Revision 1</span>
             </div>
           </div>
-          <div class="cfg-row">
-            <label class="cfg-row__label" for="cfg-id">Promotion ID *</label>
-            <div class="cfg-row__details">
-              <input class="cfg-input" id="cfg-id" type="text" value="234567" disabled>
+          <div class="pcf-row">
+            <label class="pcf-label" for="cfg-id">Promotion ID *</label>
+            <div class="pcf-field">
+              <input class="pcf-input" id="cfg-id" type="text" value="PRM000000039767" readonly>
             </div>
           </div>
-          <div class="cfg-row">
-            <span class="cfg-row__label" id="cfg-type-label">Promotion Type *</span>
-            <div class="cfg-row__details">
-              <button class="cfg-select" type="button" disabled aria-labelledby="cfg-type-label cfg-type">
-                <span class="cfg-select__value" id="cfg-type">Discount on MSRP at article level, for the NSC/ importer’s, with/without threshold</span>
-                <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
-              </button>
-              <span class="badge badge--info"><img src="assets/icons/circle-check.svg" width="12" height="12" alt=""><span class="badge__text">This type is applicable for PLPR, CSPS</span></span>
+          <div class="pcf-row">
+            <label class="pcf-label" for="cfg-type">Promotion Type *</label>
+            <div class="pcf-field">
+              <input class="pcf-input" id="cfg-type" type="text" value="Discount on MSRP at article level, for the NSC/ importer’s, with/without threshold" readonly>
+              <span class="pcf-chip">This type is applicable for PLPR, CSPS</span>
             </div>
           </div>
-          <div class="cfg-row">
-            <span class="cfg-row__label" id="cfg-market-label">Select Market *</span>
-            <div class="cfg-row__details">
-              <button class="cfg-select" type="button" aria-labelledby="cfg-market-label"><span class="cfg-select__value">Select Market</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+          <div class="pcf-row">
+            <label class="pcf-label" for="cfg-market">Select Market *</label>
+            <div class="pcf-field">
+              <span class="pcf-select-wrap">
+                <select class="pcf-input pcf-select" id="cfg-market">
+                  <option value="">Select Market</option>
+                  <option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>United Kingdom</option>
+                </select>
+              </span>
               <label class="cfg-check"><input type="checkbox" checked><span class="cfg-check__box"><img src="assets/icons/check.svg" width="16" height="16" alt=""></span>Apply Same Configuration to all markets</label>
             </div>
           </div>
-          <div class="cfg-row cfg-row--short">
-            <span class="cfg-row__label" id="cfg-applicability-label">Promo Applicability *</span>
-            <div class="cfg-row__details" role="radiogroup" aria-labelledby="cfg-applicability-label">
-              <label class="cfg-radio"><input type="radio" name="applicability" value="xP" checked>xP</label>
+          <div class="pcf-row">
+            <span class="pcf-label" id="cfg-applicability-label">Promotion Applicability *</span>
+            <div class="pcf-field" role="radiogroup" aria-labelledby="cfg-applicability-label">
+              <label class="cfg-radio"><input type="radio" name="applicability" value="xP">xP</label>
               <label class="cfg-radio"><input type="radio" name="applicability" value="xF">xF</label>
             </div>
           </div>
-          <div class="cfg-row">
-            <span class="cfg-row__label" id="cfg-brand-label">Stellantis Brand</span>
-            <div class="cfg-row__details">
-              <button class="cfg-select" type="button" aria-labelledby="cfg-brand-label"><span class="cfg-select__value">Select Brand</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+          <div class="pcf-row">
+            <label class="pcf-label" for="cfg-brand">Stellantis Brands</label>
+            <div class="pcf-field">
+              <span class="pcf-select-wrap">
+                <select class="pcf-input pcf-select" id="cfg-brand">
+                  <option value="">Select Brand</option>
+                  <option>Peugeot</option><option>Citroën</option><option>Fiat</option><option>Jeep</option><option>Opel</option>
+                </select>
+              </span>
             </div>
           </div>
-          <div class="cfg-row cfg-row--tall">
-            <span class="cfg-row__label">Execution Window *</span>
-            <div class="cfg-row__details">
-              <div class="cfg-window">
-                <div class="cfg-date">
-                  <span class="cfg-date__label">Start Date</span>
-                  <button class="cfg-select" type="button"><span class="cfg-select__value">Choose Start Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-                </div>
-                <div class="cfg-date">
-                  <span class="cfg-date__label">End Date</span>
-                  <button class="cfg-select" type="button"><span class="cfg-select__value">Choose End Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-                </div>
-                <div class="cfg-date">
-                  <span class="cfg-date__label cfg-date__label--noto">Duration</span>
-                  <button class="cfg-select" type="button" disabled><span class="cfg-select__value">...</span></button>
-                </div>
-              </div>
+          <div class="pcf-row pcf-row--window">
+            <span class="pcf-label">Execution window *</span>
+            <div class="pcf-field pcf-window">
+              <label class="pcf-date">
+                <span class="pcf-date__label">Start Date</span>
+                <input class="pcf-input" id="cfg-start" type="date">
+              </label>
+              <label class="pcf-date">
+                <span class="pcf-date__label">End Date</span>
+                <input class="pcf-input" id="cfg-end" type="date">
+              </label>
+              <label class="pcf-date">
+                <span class="pcf-date__label">Duration</span>
+                <input class="pcf-input" id="cfg-duration" type="text" readonly>
+              </label>
             </div>
           </div>
         </div>
-        <p class="cfg-note">*Note: All customer codes are applicable for this promotion</p>
+        <p class="pcf-note">*Note: All customer codes are applicable for this promotion</p>
       </form>
 
       <div class="cfg-actions">
