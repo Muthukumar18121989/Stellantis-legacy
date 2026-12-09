@@ -25,7 +25,19 @@
 .vs-card__title { height: 28px; }
 .vs-card__title .res-card__title-inner { height: 20px; }
 
-.vs-filters { display: flex; gap: 12px; }
+.vs-filters { display: flex; align-items: flex-end; gap: 16px; }
+/* Filter row from Muthu's reference (2026-12-09): labelled Cycle Type / Order Type Codes selects + Comments input */
+.vs-ctl { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.vs-ctl--grow { flex: 1 1 0; }
+.vs-ctl__label { font: 500 14px/20px var(--font); letter-spacing: 0.042px; color: var(--c-ink); white-space: nowrap; }
+.vs-ctl__req { color: var(--c-red); }
+.vs-ctl .vs-field { width: 100%; height: 36px; }
+.vs-select { position: relative; display: block; }
+.vs-select select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
+.vs-select select:invalid { color: var(--c-muted); }
+.vs-select select option { color: var(--c-ink); }
+.vs-select img { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.vs-ctl .vs-field--text::placeholder { color: var(--c-muted); }
 .vs-field {
   height: 32px; flex: none; display: flex; align-items: center; gap: 8px; padding: 5px 11px;
   background: var(--c-card); border: 1px solid var(--c-line); border-radius: var(--rad-sm); outline: 0;
@@ -196,6 +208,6 @@
 }
 @media (max-width: 767px) {
   .vs-filters { flex-wrap: wrap; }
-  .vs-filters > .vs-field { flex: 1 1 calc(50% - 6px); width: auto !important; }
-  .vs-filters > .vs-field--text { flex-basis: 100%; }
+  .vs-filters > .vs-ctl { flex: 1 1 calc(50% - 8px) !important; }
+  .vs-filters > .vs-ctl--grow { flex-basis: 100% !important; }
 }

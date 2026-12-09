@@ -25,7 +25,19 @@
 .vs-card__title { height: 28px; }
 .vs-card__title .res-card__title-inner { height: 20px; }
 
-.vs-filters { display: flex; gap: 12px; }
+.vs-filters { display: flex; align-items: flex-end; gap: 16px; }
+/* Filter row from Muthu's reference (2026-12-09): labelled Cycle Type / Order Type Codes selects + Comments input */
+.vs-ctl { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.vs-ctl--grow { flex: 1 1 0; }
+.vs-ctl__label { font: 500 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #323436; white-space: nowrap; }
+.vs-ctl__req { color: #e2231a; }
+.vs-ctl .vs-field { width: 100%; height: 36px; }
+.vs-select { position: relative; display: block; }
+.vs-select select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
+.vs-select select:invalid { color: #727476; }
+.vs-select select option { color: #323436; }
+.vs-select img { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.vs-ctl .vs-field--text::placeholder { color: #727476; }
 .vs-field {
   height: 32px; flex: none; display: flex; align-items: center; gap: 8px; padding: 5px 11px;
   background: #fff; border: 1px solid #ccdde8; border-radius: 6px; outline: 0;

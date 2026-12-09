@@ -84,11 +84,34 @@
         <h2 class="res-card__title vs-card__title"><span class="res-card__title-inner">Define Pre-Order Volume Split (Family &amp; Article Level)</span></h2>
 
         <div class="vs-filters">
-          <button class="vs-field" type="button" style="width:221.6px"><span class="vs-field__value">Choose Start Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-          <button class="vs-field" type="button" style="width:221.6px"><span class="vs-field__value">Choose End Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-          <input class="vs-field vs-field--text" type="text" placeholder="Enter Your Comments" aria-label="Comments" style="width:299.5px">
-          <button class="vs-field vs-field--soft" type="button" style="width:221.6px"><span class="vs-field__value">Cycle Type​</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="vs-field vs-field--soft" type="button" style="width:221.6px"><span class="vs-field__value">Order Type​</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+          <label class="vs-ctl" style="flex-basis:221.6px">
+            <span class="vs-ctl__label">Cycle Type <span class="vs-ctl__req">*</span></span>
+            <span class="vs-select">
+              <select class="vs-field" required>
+                <option value="" selected disabled hidden>Select cycle type</option>
+                <option>Monthly</option>
+                <option>Bi-weekly</option>
+                <option>Weekly</option>
+              </select>
+              <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+            </span>
+          </label>
+          <label class="vs-ctl" style="flex-basis:221.6px">
+            <span class="vs-ctl__label">Order Type Codes <span class="vs-ctl__req">*</span></span>
+            <span class="vs-select">
+              <select class="vs-field" required>
+                <option value="" selected disabled hidden>Select order type...</option>
+                <option>PRE - Pre-order</option>
+                <option>STK - Stock order</option>
+                <option>URG - Urgent order</option>
+              </select>
+              <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+            </span>
+          </label>
+          <label class="vs-ctl vs-ctl--grow">
+            <span class="vs-ctl__label">Comments</span>
+            <input class="vs-field vs-field--text" type="text" placeholder="Enter your comments">
+          </label>
         </div>
 
         <div class="vs-split">
