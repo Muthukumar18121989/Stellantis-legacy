@@ -128,13 +128,13 @@ td .promos__id { gap: 8px; }
 
 /* ---------- New Promotion dialog (Figma 26:19996), opened by "Create New Promo" ---------- */
 .new-promo {
-  position: fixed; inset: 0; margin: auto; width: 741px; height: fit-content; max-width: none; max-height: none;
+  position: fixed; inset: 0; margin: auto; width: 820px; height: fit-content; max-width: none; max-height: none;
   padding: 18px 24px 24px; overflow: visible; color: #323436;
   background: #fff; border: 0; border-top: 6px solid #007dc5; border-radius: 12px;
   box-shadow: 0 8px 12px rgba(142, 142, 142, 0.18);
 }
 .new-promo::backdrop { background: transparent; } /* Figma shows no backdrop */
-.new-promo__close { position: absolute; left: 693px; top: 10px; width: 24px; height: 24px; }
+.new-promo__close { position: absolute; left: auto; right: 24px; top: 10px; width: 24px; height: 24px; }
 .new-promo__body { display: flex; flex-direction: column; gap: 32px; }
 .new-promo__title { font: 500 20px/24px "Poppins", sans-serif; color: #323436; white-space: nowrap; }
 .new-promo__row { display: flex; align-items: center; gap: 40px; }
@@ -196,16 +196,18 @@ td .promos__id { gap: 8px; }
   margin: 0; padding: 4px; list-style: none;
   background: #fff; border: 1px solid #bfe0f5; border-radius: 6px; box-shadow: 0 8px 16px rgba(142, 142, 142, 0.24);
 }
-.combo__option { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
+.combo__option { display: flex; align-items: flex-start; gap: 12px; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
 .combo__option.is-active { background: #f2f4f6; }
 .combo__option[aria-selected="true"] { background: #e3f4ff; }
-.combo__icon { display: flex; flex: none; width: 24px; height: 24px; }
+.combo__icon { display: flex; flex: none; width: 24px; height: 24px; margin-top: 2px; }
 .combo__icon--msrp { color: #007dc5; }
 .combo__icon--free { color: #2e9e5b; }
 .combo__icon--price { color: #e8890c; }
 .combo__icon--target { color: #8e44c9; }
+.combo__icon--tele { color: #3b5bdb; }
+.combo__icon--flash { color: #8e44c9; }
 .combo__text { display: flex; flex-direction: column; min-width: 0; }
-.combo__name { font: 500 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436; }
+.combo__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436; }
 .combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/16px "Noto Sans", sans-serif; color: #727476; }
 .combo__empty { padding: 10px 12px; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
 

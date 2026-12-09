@@ -128,7 +128,7 @@ td .promos__id { gap: 8px; }
 
 /* ---------- New Promotion dialog (Figma 26:19996), opened by "Create New Promo" ---------- */
 .new-promo {
-  position: fixed; inset: 0; margin: auto; width: 741px; height: fit-content; max-width: none; max-height: none;
+  position: fixed; inset: 0; margin: auto; width: 820px; height: fit-content; max-width: none; max-height: none;
   padding: 18px 24px 24px; overflow: visible; color: var(--c-ink);
   background: var(--c-card); border: 0; border-top: 6px solid var(--c-brand); border-radius: var(--rad-lg);
   box-shadow: 0 8px 12px rgba(12, 17, 22, 0.072);
@@ -197,16 +197,18 @@ td .promos__id { gap: 8px; }
   margin: 0; padding: 4px; list-style: none;
   background: var(--c-card); border: 1px solid var(--c-line); border-radius: var(--rad-md); box-shadow: var(--shadow-2);
 }
-.combo__option { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: var(--rad-sm); cursor: pointer; }
+.combo__option { display: flex; align-items: flex-start; gap: 12px; padding: 7px 12px; border-radius: var(--rad-sm); cursor: pointer; }
 .combo__option.is-active { background: var(--c-gold-hover); }
 .combo__option[aria-selected="true"] { background: var(--c-gold-tint); box-shadow: inset 3px 0 0 var(--c-gold); }
-.combo__icon { display: flex; flex: none; width: 24px; height: 24px; }
+.combo__icon { display: flex; flex: none; width: 24px; height: 24px; margin-top: 2px; }
 .combo__icon--msrp { color: var(--c-brand); }
 .combo__icon--free { color: var(--c-green); }
 .combo__icon--price { color: var(--c-amber); }
 .combo__icon--target { color: var(--c-red); }
+.combo__icon--tele { color: var(--c-brand-lt); }
+.combo__icon--flash { color: var(--c-gold); }
 .combo__text { display: flex; flex-direction: column; min-width: 0; }
-.combo__name { font: 600 13px/19px var(--font); color: var(--c-ink); }
+.combo__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px/19px var(--font); color: var(--c-ink); }
 .combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 11.5px/16px var(--font); color: var(--c-muted); }
 .combo__empty { padding: 10px 12px; font: 400 12px/18px var(--font); color: var(--c-muted); }
 
