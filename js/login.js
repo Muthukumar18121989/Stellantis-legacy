@@ -10,6 +10,16 @@
   var password = document.getElementById('login-password');
   var eye = document.querySelector('.login__eye');
 
+  // Theme switch (js/theme.js): marks the current look; picking the other one saves it and reloads in that look
+  var current = window.PromotoolTheme ? window.PromotoolTheme.current : 'legacy';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ui-theme]'), function (btn) {
+    var on = btn.getAttribute('data-ui-theme') === current;
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      if (!on && window.PromotoolTheme) window.PromotoolTheme.set(btn.getAttribute('data-ui-theme'));
+    });
+  });
+
   eye.addEventListener('click', function () {
     var show = password.type === 'password';
     password.type = show ? 'text' : 'password';

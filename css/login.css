@@ -65,3 +65,15 @@
   font: 600 16px/20px "Poppins", sans-serif; letter-spacing: 0.048px; color: #fff; white-space: nowrap;
   text-decoration: underline; text-decoration-skip-ink: none;
 }
+
+/* Theme switch (2026-12-09): Legacy / Stellantis New Design, saved for every page by js/theme.js. Sits on the blue panel. */
+.ui-theme { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; }
+.ui-theme__label { font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #fff; }
+.ui-theme__options { display: flex; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.ui-theme__option {
+  height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 13px/18px "Noto Sans", sans-serif; color: #fff; white-space: nowrap;
+}
+.ui-theme__option:hover { background: rgba(255, 255, 255, 0.16); }
+.ui-theme__option[aria-checked="true"] { background: #fff; color: #0066a1; font-weight: 600; cursor: default; }
+.ui-theme__option:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
