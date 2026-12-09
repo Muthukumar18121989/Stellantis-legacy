@@ -18,51 +18,19 @@
 <!-- Sign in (Figma 88:41766, 1366 × 657) -->
 <div class="login">
   <img class="login__backdrop" src="assets/illustrations/login-backdrop.svg" width="833" height="657" alt="">
-  <!-- Left panel: premium brand showcase (Muthu 2026-12-09: "make the left side more premium").
-       Mesh gradient + fine grid, soft drifting glows, orbit rings, a glass brand card with a connected
-       Configure / Simulate / Approve stepper and two decorative glass chart tiles (no data), and a chart that draws in. -->
+  <!-- Left panel (2026-12-09, take 2): restrained, editorial. Logo top left, one headline, the three steps
+       as a quiet numbered row, and a single soft brand-gradient light in the corner. -->
   <div class="login__showcase">
-    <span class="login__mesh" aria-hidden="true"></span>
-    <span class="login__grid" aria-hidden="true"></span>
-    <span class="login__glow login__glow--teal" aria-hidden="true"></span>
-    <span class="login__glow login__glow--blue" aria-hidden="true"></span>
-    <svg class="login__chart" viewBox="0 0 520 220" aria-hidden="true">
-      <defs>
-        <linearGradient id="login-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01a1fe" stop-opacity="0.16"/><stop offset="1" stop-color="#01a1fe" stop-opacity="0"/></linearGradient>
-        <linearGradient id="login-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47b796"/><stop offset="0.55" stop-color="#01a1fe"/><stop offset="1" stop-color="#005b96"/></linearGradient>
-        <linearGradient id="login-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5" stop-opacity="0.75"/><stop offset="1" stop-color="#bfe0f5" stop-opacity="0.05"/></linearGradient>
-      </defs>
-      <g fill="url(#login-bar)">
-        <rect x="24" y="150" width="22" height="70" rx="4"/><rect x="86" y="128" width="22" height="92" rx="4"/><rect x="148" y="138" width="22" height="82" rx="4"/>
-        <rect x="210" y="104" width="22" height="116" rx="4"/><rect x="272" y="112" width="22" height="108" rx="4"/><rect x="334" y="76" width="22" height="144" rx="4"/>
-        <rect x="396" y="86" width="22" height="134" rx="4"/><rect x="458" y="48" width="22" height="172" rx="4"/>
-      </g>
-      <path d="M0 170 C60 160 80 120 130 126 S210 104 250 92 S330 88 370 62 S450 40 520 18 V220 H0 Z" fill="url(#login-area)"/>
-      <path class="login__chart-line" d="M0 170 C60 160 80 120 130 126 S210 104 250 92 S330 88 370 62 S450 40 520 18" fill="none" stroke="url(#login-line)" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
-      <g class="login__chart-dots"><circle cx="130" cy="126" r="4.5"/><circle cx="250" cy="92" r="4.5"/><circle cx="370" cy="62" r="4.5"/></g>
-    </svg>
-    <div class="login__stage">
-      <svg class="login__orbits" viewBox="0 0 640 640" aria-hidden="true">
-        <circle cx="320" cy="320" r="250"/><circle cx="320" cy="320" r="312" stroke-dasharray="2 8"/>
-        <circle class="login__orbit-dot" cx="570" cy="320" r="4"/>
-      </svg>
-      <div class="login__tile login__tile--bars" aria-hidden="true">
-        <svg viewBox="0 0 96 48"><rect x="4" y="28" width="12" height="20" rx="3"/><rect x="22" y="18" width="12" height="30" rx="3"/><rect x="40" y="24" width="12" height="24" rx="3"/><rect x="58" y="10" width="12" height="38" rx="3"/><rect class="is-hi" x="76" y="2" width="12" height="46" rx="3"/></svg>
-      </div>
-      <div class="login__tile login__tile--ring" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="is-hi" cx="24" cy="24" r="18" pathLength="100" stroke-dasharray="68 100"/></svg>
-        <span class="login__tile-lines"><i></i><i></i></span>
-      </div>
-      <div class="login__brand-card">
-        <img class="login__brand" src="assets/logo-promotool.png" width="272" height="40" alt="Stellantis Promotool">
-        <span class="login__rule"></span>
-        <p class="login__tagline">Plan, simulate and approve promotions <span>in one place</span></p>
-        <ol class="login__steps">
-          <li class="login__step"><span class="login__step-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.667 12.667h10.666M2.667 10 5.333 6l2.667 1.333L10.667 4l2.666 2.667" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="login__step-label">Configure</span></li>
-          <li class="login__step"><span class="login__step-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v2.667M8 11.333V14M2 8h2.667M11.333 8H14M3.757 3.757l1.886 1.886M10.357 10.357l1.886 1.886M3.757 12.243l1.886-1.886M10.357 5.643l1.886-1.886" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="login__step-label">Simulate</span></li>
-          <li class="login__step"><span class="login__step-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 8 1.333 1.333L10 6.667M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="login__step-label">Approve</span></li>
-        </ol>
-      </div>
+    <span class="login__aura" aria-hidden="true"></span>
+    <img class="login__brand" src="assets/logo-promotool.png" width="272" height="40" alt="Stellantis Promotool">
+    <div class="login__intro">
+      <p class="login__eyebrow">Promotion planning</p>
+      <p class="login__tagline">Plan, simulate and approve promotions in one place.</p>
+      <ol class="login__steps">
+        <li><span>01</span>Configure</li>
+        <li><span>02</span>Simulate</li>
+        <li><span>03</span>Approve</li>
+      </ol>
     </div>
   </div>
 
