@@ -104,14 +104,15 @@
             </div>
           </div>
           <div class="pcf-row">
-            <label class="pcf-label" for="cfg-customer">Customer Code</label>
+            <label class="pcf-label" for="cfg-customer">Customer Code *</label>
             <div class="pcf-field">
               <span class="pcf-select-wrap">
-                <select class="pcf-input pcf-select" id="cfg-customer">
+                <select class="pcf-input pcf-select" id="cfg-customer" required aria-describedby="cfg-customer-error">
                   <option value="">Select Customer Code</option>
                   <option>C-FR-10045</option><option>C-FR-10172</option><option>C-DE-20118</option><option>C-IT-30207</option><option>C-ES-40312</option><option>C-UK-50096</option><option>C-BE-60021</option><option>C-NL-70134</option>
                 </select>
               </span>
+              <span class="pcf-error" id="cfg-customer-error" role="alert" hidden>Please select a customer code</span>
             </div>
           </div>
           <div class="pcf-row">

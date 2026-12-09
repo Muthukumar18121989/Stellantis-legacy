@@ -604,3 +604,7 @@ th .fam-id { gap: 10px; }
 .pcf-date input[type="date"]:invalid, .pcf-date input[type="date"]:not(:valid) { color: #727476; }
 .pcf-date #cfg-duration { background: #fff; border-color: #c9ccce; color: #323436; }
 .pcf-note { margin-top: 6px; font: 300 10px/1.5 "Noto Sans", sans-serif; color: #3f4047; }
+/* Mandatory Customer Code (2026-12-09): red border + message when Next is pressed without a code */
+.pcf-input.is-invalid, .pcf-input.is-invalid:focus { border-color: #d92d20; }
+.pcf-error { display: flex; align-items: center; font: 400 12px/16px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #d92d20; }
+.pcf-error[hidden] { display: none; }
