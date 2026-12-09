@@ -108,7 +108,9 @@
   position: relative; height: 306px; overflow-x: auto; overflow-y: hidden; border-radius: 8px; background: #fff;
   box-shadow: 0 4px 8px rgba(142, 142, 142, 0.16);
 }
-.rp-table-wrap::after { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px #c9ccce; pointer-events: none; }
+/* 1px frame drawn as an inset outline: it stays put when the table scrolls sideways (a pseudo-element scrolled with the cells) */
+.rp-table-wrap { outline: 1px solid #c9ccce; outline-offset: -1px; }
+/* column widths are percentages of the Figma sizes, so the table fits the card from 1280px up and headers wrap */
 .rp-table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; }
 .rp-table th, .rp-table td { padding: 6px 16px; box-shadow: inset 0 1px #c9ccce, inset -1px 0 #c9ccce; vertical-align: middle; }
 .rp-table th { height: 65px; background: #eff9ff; font: 600 12px/18px "Noto Sans", sans-serif; color: #727476; text-align: left; }
@@ -184,9 +186,11 @@
 .rp-title--badge .rp-badge { width: 125px; }
 
 /* Price Elasticity chart: grid, shaded "response flattens" range and curves drawn as one SVG, labels in HTML */
-.rp-el { position: relative; width: 1242px; height: 315px; }
-.rp-el__lines { position: absolute; left: 0; top: 0; }
-.rp-el__legend { position: absolute; left: 962px; top: 16px; display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* Fluid: the SVG stretches sideways only (non-scaling strokes), x positions are % of the 1242px Figma width */
+.rp-el { position: relative; width: 100%; min-width: 0; height: 315px; }
+.rp-el__lines { position: absolute; left: 0; top: 0; width: 100%; height: 315px; }
+.rp-el__dot { position: absolute; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #4d2f9e; }
+.rp-el__legend { position: absolute; right: 4px; top: 16px; display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .rp-el__legend li { display: flex; align-items: center; gap: 4px; font: 400 12px/15px "Inter", sans-serif; color: #4f4f4f; white-space: nowrap; }
 .rp-el__legend li:nth-child(1) { width: 70px; } /* Figma item widths; Inter sets about half a pixel narrower here */
 .rp-el__legend li:nth-child(2) { width: 62px; }
@@ -200,14 +204,15 @@
 }
 .rp-el__y, .rp-el__x, .rp-el__axis, .rp-el__note { position: absolute; font: 300 10px/15px "Poppins", sans-serif; letter-spacing: 0.5px; white-space: nowrap; }
 .rp-el__y, .rp-el__x, .rp-el__note { color: #727476; }
-.rp-el__y { right: 1188.5px; text-align: right; } /* right-aligned labels sit 0.5px right: Chrome adds letter-spacing after the last glyph */
-.rp-el__x { top: 267px; width: 31px; text-align: center; }
+.rp-el__y { right: 95.69%; text-align: right; } /* right-aligned labels sit 0.5px right: Chrome adds letter-spacing after the last glyph */
+.rp-el__x { top: 267px; width: 31px; margin-left: -15.5px; text-align: center; }
 .rp-el__note { text-align: right; }
+.rp-el__note--mid { transform: translateX(-50%); }
 .rp-el__axis { color: #333333; }
 .rp-el__axis--y { /* reads bottom to top */
   left: -7px; top: 111px; width: 15px; height: 99px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right;
 }
-.rp-el__axis--x { left: 612px; top: 300px; width: 76.5px; white-space: normal; text-align: right; } /* wraps "%" onto a second line, as in Figma */
+.rp-el__axis--x { left: calc(52.33% - 38.25px); top: 300px; width: 76.5px; white-space: normal; text-align: right; } /* wraps "%" onto a second line, as in Figma */
 
 /* OF-10492 across markets table (Figma 16382:66405): header and rows only; 1px outer rule */
 .rp-aa-wrap { height: 184px; overflow-x: auto; overflow-y: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #ccdde8; }
