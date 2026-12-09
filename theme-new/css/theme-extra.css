@@ -26,3 +26,9 @@
 
 /* User Management v2 card illustrations stay faint on the navy cards */
 .um-stat__decor--orbit, .um-stat__decor--stack { opacity: .1; }
+
+/* Sign-in brand panel: the Stellantis | Promotool logo in white on the navy panel (2026-12-09; white copy of assets/logo-promotool.png) */
+.login__brand-logo { position: relative; z-index: 1; display: block; width: 272px; height: 40px; align-self: flex-start; }
+.login--new .login__showcase { justify-content: flex-start; }
+.login--new .login__pitch { margin: auto 0; }
+.login--new .login__showcase::after { content: ""; flex: none; height: 56px; } /* stands in for the removed bottom logo box, so the pitch stays centred where it was */
