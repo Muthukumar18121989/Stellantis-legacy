@@ -175,6 +175,45 @@ td .promos__id { gap: 8px; }
 .select__option:first-child { padding-top: 6px; border-top: 0; }
 .select__option[aria-selected="true"] { background: #e3f4ff; } /* Figma Menu Row "Selected" */
 
+/* Searchable Promotion Type dropdown (Muthu's reference image, 2026-12-09): search field, options with icon + name + description */
+.combo { position: relative; flex: 1; min-width: 0; }
+.combo__field {
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 11px;
+  background: #fff; border: 1px solid #bfe0f5; border-radius: 6px;
+}
+.combo.is-open .combo__field, .combo__field:focus-within { border-color: #007dc5; box-shadow: 0 0 0 2px rgba(0, 125, 197, 0.12); }
+.combo__search { flex: none; color: #727476; }
+.combo__input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  overflow: hidden; text-overflow: ellipsis; font: 400 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436;
+}
+.combo__input::placeholder { color: #727476; opacity: 1; }
+.combo__toggle { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 4px; }
+.combo__toggle img { transition: transform .15s; }
+.combo.is-open .combo__toggle img { transform: rotate(180deg); }
+.combo__list {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); max-height: 356px; overflow-y: auto;
+  margin: 0; padding: 4px; list-style: none;
+  background: #fff; border: 1px solid #bfe0f5; border-radius: 6px; box-shadow: 0 8px 16px rgba(142, 142, 142, 0.24);
+}
+.combo__option { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
+.combo__option.is-active { background: #f2f4f6; }
+.combo__option[aria-selected="true"] { background: #e3f4ff; }
+.combo__icon { display: flex; flex: none; width: 24px; height: 24px; }
+.combo__icon--msrp { color: #007dc5; }
+.combo__icon--free { color: #2e9e5b; }
+.combo__icon--price { color: #e8890c; }
+.combo__icon--target { color: #8e44c9; }
+.combo__text { display: flex; flex-direction: column; min-width: 0; }
+.combo__name { font: 500 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436; }
+.combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/16px "Noto Sans", sans-serif; color: #727476; }
+.combo__empty { padding: 10px 12px; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
+
+/* Info icon next to each Simulation Type option; hover or focus shows the explanation (shared [data-tooltip]) */
+.radio-info { display: inline-flex; align-items: center; gap: 6px; }
+.info-tip { display: inline-flex; width: 16px; height: 16px; cursor: help; border-radius: 50%; }
+.info-tip[data-tooltip]::after { left: 0; transform: none; }
+
 /* Analysis progress in the Experiment Status column after Simulate (Figma progress indicator 26:14887:
    8px pill track #c9ccce, blue fill, percentage in Poppins Light 14; the track shrinks to fit the 162px column) */
 .progress { display: flex; align-items: center; gap: 8px; }

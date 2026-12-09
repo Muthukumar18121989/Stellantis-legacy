@@ -9,40 +9,75 @@
     btn.addEventListener('click', function () { btn.closest('dialog').close(); });
   });
 
-  document.querySelectorAll('[data-select]').forEach(function (select) {
-    var trigger = select.querySelector('.select__trigger');
-    var value = select.querySelector('.select__value');
-    var list = select.querySelector('.select__list');
+  // Searchable Promotion Type dropdown: type to filter, click or Enter to choose.
+  document.querySelectorAll('[data-combo]').forEach(function (combo) {
+    var input = combo.querySelector('.combo__input');
+    var toggle = combo.querySelector('.combo__toggle');
+    var list = combo.querySelector('.combo__list');
+    var empty = combo.querySelector('.combo__empty');
     var options = Array.prototype.slice.call(list.querySelectorAll('[role="option"]'));
+    var active = -1;
 
-    function current() {
-      return options.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; });
+    function selected() {
+      return options.find(function (o) { return o.getAttribute('aria-selected') === 'true'; });
     }
-    function choose(i) {
-      options.forEach(function (o, j) { o.setAttribute('aria-selected', String(i === j)); });
-      value.textContent = options[i].textContent;
-      list.setAttribute('aria-activedescendant', options[i].id);
+    function visible() { return options.filter(function (o) { return !o.hidden; }); }
+    function highlight(o) {
+      options.forEach(function (x) { x.classList.toggle('is-active', x === o); });
+      active = o ? options.indexOf(o) : -1;
+      if (o) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); }
+      else input.removeAttribute('aria-activedescendant');
+    }
+    function filter(q) {
+      q = q.trim().toLowerCase();
+      options.forEach(function (o) { o.hidden = !!q && o.textContent.toLowerCase().indexOf(q) === -1; });
+      empty.hidden = visible().length > 0;
     }
     function setOpen(open) {
       list.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
-      if (open) list.focus(); else if (select.contains(document.activeElement)) trigger.focus();
+      combo.classList.toggle('is-open', open);
+      input.setAttribute('aria-expanded', String(open));
+      if (open) highlight(selected() && !selected().hidden ? selected() : visible()[0]);
+      else highlight(null);
+    }
+    function choose(o) {
+      options.forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
+      input.value = o.dataset.value;
+      filter('');
+      setOpen(false);
+    }
+    function restore() {
+      var s = selected();
+      input.value = s ? s.dataset.value : '';
+      filter('');
     }
 
-    trigger.addEventListener('click', function () { setOpen(list.hidden); });
-    options.forEach(function (o, i) {
-      o.addEventListener('click', function () { choose(i); setOpen(false); });
+    // Opening empties the field so the placeholder invites a search; the chosen type comes back on close.
+    function openFresh() { if (list.hidden) { input.value = ''; filter(''); setOpen(true); } }
+    input.addEventListener('click', openFresh);
+    input.addEventListener('input', function () { filter(input.value); setOpen(true); });
+    toggle.addEventListener('click', function () {
+      if (list.hidden) { openFresh(); input.focus(); } else { setOpen(false); restore(); }
     });
-    list.addEventListener('keydown', function (e) {
-      var i = current();
-      if (e.key === 'ArrowDown') { choose(Math.min(i + 1, options.length - 1)); e.preventDefault(); }
-      else if (e.key === 'ArrowUp') { choose(Math.max(i - 1, 0)); e.preventDefault(); }
-      else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Tab') { setOpen(false); if (e.key !== 'Tab') e.preventDefault(); }
-      else if (e.key === 'Escape') { setOpen(false); e.preventDefault(); e.stopPropagation(); }
+    options.forEach(function (o) {
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      o.addEventListener('click', function () { choose(o); });
+      o.addEventListener('mousemove', function () { highlight(o); });
     });
-    document.addEventListener('click', function (e) {
-      if (!list.hidden && !select.contains(e.target)) setOpen(false);
+    input.addEventListener('keydown', function (e) {
+      var v = visible(), i = v.indexOf(options[active]);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (list.hidden) openFresh();
+        else if (v.length) highlight(v[e.key === 'ArrowDown' ? Math.min(i + 1, v.length - 1) : Math.max(i - 1, 0)]);
+        e.preventDefault();
+      } else if (e.key === 'Enter') {
+        if (!list.hidden && options[active] && !options[active].hidden) choose(options[active]);
+        e.preventDefault();
+      } else if (e.key === 'Escape' && !list.hidden) {
+        setOpen(false); restore(); e.preventDefault(); e.stopPropagation();
+      }
     });
+    input.addEventListener('blur', function () { setOpen(false); restore(); });
   });
 
   // Create Promotion opens the Promotion Configuration page with the chosen type and title.
@@ -50,7 +85,8 @@
     btn.addEventListener('click', function () {
       var dialog = btn.closest('dialog');
       var params = new URLSearchParams();
-      params.set('type', dialog.querySelector('.select__value').textContent);
+      var chosen = dialog.querySelector('.combo__option[aria-selected="true"]');
+      if (chosen) params.set('type', chosen.dataset.value);
       var title = dialog.querySelector('#promo-title').value.trim();
       if (title) params.set('title', title);
       location.href = 'promotion-configuration.html?' + params.toString();

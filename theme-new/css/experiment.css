@@ -175,6 +175,46 @@ td .promos__id { gap: 8px; }
 .select__option:first-child { padding-top: 6px; border-top: 0; }
 .select__option[aria-selected="true"] { background: var(--c-brand-tint); } /* Figma Menu Row "Selected" */
 
+/* Searchable Promotion Type dropdown (Muthu's reference image, 2026-12-09): search field, options with icon + name + description */
+.combo { position: relative; flex: 1; min-width: 0; }
+.combo__field {
+  display: flex; align-items: center; gap: 8px; height: var(--control-h); padding: 0 6px 0 11px;
+  background: var(--c-card); border: 1px solid var(--c-line2); border-radius: var(--rad-sm);
+}
+.combo__field:hover { border-color: var(--c-gold); }
+.combo.is-open .combo__field, .combo__field:focus-within { border-color: var(--c-gold); box-shadow: 0 0 0 3px var(--c-gold-ring); }
+.combo__search { flex: none; color: var(--c-muted); }
+.combo__input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  overflow: hidden; text-overflow: ellipsis; font: 400 13px/20px var(--font); letter-spacing: 0.042px; color: var(--c-ink);
+}
+.combo__input::placeholder { color: var(--c-muted); opacity: 1; }
+.combo__toggle { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: var(--rad-sm); }
+.combo__toggle img { transition: transform .15s; }
+.combo.is-open .combo__toggle img { transform: rotate(180deg); }
+.combo__list {
+  position: absolute; z-index: var(--z-dropdown); left: 0; right: 0; top: calc(100% + 4px); max-height: 356px; overflow-y: auto;
+  margin: 0; padding: 4px; list-style: none;
+  background: var(--c-card); border: 1px solid var(--c-line); border-radius: var(--rad-md); box-shadow: var(--shadow-2);
+}
+.combo__option { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: var(--rad-sm); cursor: pointer; }
+.combo__option.is-active { background: var(--c-gold-hover); }
+.combo__option[aria-selected="true"] { background: var(--c-gold-tint); box-shadow: inset 3px 0 0 var(--c-gold); }
+.combo__icon { display: flex; flex: none; width: 24px; height: 24px; }
+.combo__icon--msrp { color: var(--c-brand); }
+.combo__icon--free { color: var(--c-green); }
+.combo__icon--price { color: var(--c-amber); }
+.combo__icon--target { color: var(--c-red); }
+.combo__text { display: flex; flex-direction: column; min-width: 0; }
+.combo__name { font: 600 13px/19px var(--font); color: var(--c-ink); }
+.combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 11.5px/16px var(--font); color: var(--c-muted); }
+.combo__empty { padding: 10px 12px; font: 400 12px/18px var(--font); color: var(--c-muted); }
+
+/* Info icon next to each Simulation Type option; hover or focus shows the explanation (shared [data-tooltip]) */
+.radio-info { display: inline-flex; align-items: center; gap: 6px; }
+.info-tip { display: inline-flex; width: 16px; height: 16px; cursor: help; border-radius: 50%; }
+.info-tip[data-tooltip]::after { left: 0; transform: none; }
+
 /* Analysis progress in the Experiment Status column after Simulate (Figma progress indicator 26:14887:
    8px pill track #c9ccce, blue fill, percentage in Poppins Light 14; the track shrinks to fit the 162px column) */
 .progress { display: flex; align-items: center; gap: 8px; }
@@ -296,3 +336,6 @@ td .promos__id { gap: 8px; }
    legacy table; Send is the outlined one */
 .action--notes, .action--edit { background: var(--c-slate) !important; border-color: var(--c-slate) !important; }
 .action--notes:hover, .action--edit:hover { background: var(--c-brand) !important; border-color: var(--c-brand) !important; }
+/* Let the Promotion Type list and the Simulation Type tooltips show past the dialog edge instead of scrolling inside it */
+dialog.new-promo[open] { overflow: visible; }
+.combo__field .combo__input { height: 100%; padding: 0; border: 0 !important; border-radius: 0; box-shadow: none !important; background: transparent !important; }

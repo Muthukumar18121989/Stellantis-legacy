@@ -399,25 +399,52 @@
     <div class="new-promo__row">
       <span class="new-promo__label" id="sim-type-label">Simulation Type</span>
       <div class="new-promo__radios" role="radiogroup" aria-labelledby="sim-type-label">
-        <label class="radio"><input type="radio" name="simulation-type" value="what-if" checked>What-If</label>
-        <label class="radio radio--disabled"><input type="radio" name="simulation-type" value="if-what" disabled>If-What</label>
+        <span class="radio-info">
+          <label class="radio"><input type="radio" name="simulation-type" value="what-if" checked>What-If</label>
+          <span class="info-tip" tabindex="0" role="img" aria-label="What-if: define your inputs and see the outcome" data-tooltip="What-if: define your inputs and see the outcome"><img src="assets/icons/info.svg" width="16" height="16" alt=""></span>
+        </span>
+        <span class="radio-info">
+          <label class="radio radio--disabled"><input type="radio" name="simulation-type" value="if-what" disabled>If-What</label>
+          <span class="info-tip" tabindex="0" role="img" aria-label="If-what: explanation coming soon" data-tooltip="If-what: explanation coming soon"><img src="assets/icons/info.svg" width="16" height="16" alt=""></span>
+        </span>
       </div>
     </div>
 
     <div class="new-promo__row">
-      <span class="new-promo__label" id="promo-type-label">Promotion Type</span>
-      <div class="select" data-select>
-        <button class="select__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="promo-type-label promo-type-value">
-          <span class="select__value" id="promo-type-value">Discount on MSRP at article level, for the NSC/Importers, with/without threshold</span>
-          <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
-        </button>
-        <ul class="select__list" role="listbox" aria-labelledby="promo-type-label" tabindex="-1" hidden>
-              <li class="select__option" id="promo-type-1" role="option" aria-selected="true" title="Discount on MSRP at article level, for the NSC/Importers, with/without threshold">Discount on MSRP at article level, for the NSC/Importers, with/without threshold</li>
-              <li class="select__option" id="promo-type-2" role="option" aria-selected="false" title="Discount on MSRP at family level, for the NSC/Importers, with/without threshold">Discount on MSRP at family level, for the NSC/Importers, with/without threshold</li>
-              <li class="select__option" id="promo-type-3" role="option" aria-selected="false" title="Net Special Price (PNS), with/without thresholds">Net Special Price (PNS), with/without thresholds</li>
-              <li class="select__option" id="promo-type-4" role="option" aria-selected="false" title="Free Quantity of Same Article, with/without thresholds">Free Quantity of Same Article, with/without thresholds</li>
-              <li class="select__option" id="promo-type-5" role="option" aria-selected="false" title="Free quantity of another article, with/without thresholds">Free quantity of another article, with/without thresholds</li>
-              <li class="select__option" id="promo-type-6" role="option" aria-selected="false" title="Turnover Target of Same Part">Turnover Target of Same Part</li>
+      <label class="new-promo__label" id="promo-type-label" for="promo-type-search">Promotion Type</label>
+      <!-- Searchable promotion type dropdown: icon + name + short description per option -->
+      <div class="combo" data-combo>
+        <div class="combo__field">
+          <svg class="combo__search" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>
+          <input class="combo__input" id="promo-type-search" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="promo-type-list" placeholder="Search or select promotion type" value="Discount on MSRP at article level, for the NSC/Importers, with/without threshold">
+          <button class="combo__toggle" type="button" tabindex="-1" aria-label="Show promotion types"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+        </div>
+        <ul class="combo__list" id="promo-type-list" role="listbox" aria-labelledby="promo-type-label" hidden>
+          <li class="combo__option" id="promo-type-1" role="option" aria-selected="true" data-value="Discount on MSRP at article level, for the NSC/Importers, with/without threshold">
+            <span class="combo__icon combo__icon--msrp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 16l8-8M8.5 8.5h.01M15.5 15.5h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Discount on MSRP at article level, for the NSC/Importers, with/without threshold</span><span class="combo__desc">Apply % discount per article, for NSC/Importers</span></span>
+          </li>
+          <li class="combo__option" id="promo-type-2" role="option" aria-selected="false" data-value="Discount on MSRP at family level, for the NSC/Importers, with/without threshold">
+            <span class="combo__icon combo__icon--msrp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 16l8-8M8.5 8.5h.01M15.5 15.5h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Discount on MSRP at family level, for the NSC/Importers, with/without threshold</span><span class="combo__desc">Apply % discount across a family, for NSC/Importers</span></span>
+          </li>
+          <li class="combo__option" id="promo-type-3" role="option" aria-selected="false" data-value="Net Special Price (PNS), with/without thresholds">
+            <span class="combo__icon combo__icon--price"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 8.6a3.8 3.8 0 1 0 0 6.8M8 11h5M8 13h5"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Net Special Price (PNS), with/without thresholds</span><span class="combo__desc">Set a fixed final price per article</span></span>
+          </li>
+          <li class="combo__option" id="promo-type-4" role="option" aria-selected="false" data-value="Free Quantity of Same Article, with/without thresholds">
+            <span class="combo__icon combo__icon--free"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 11 5 12 8c1-3 3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Free Quantity of Same Article, with/without thresholds</span><span class="combo__desc">Give free units of the same article</span></span>
+          </li>
+          <li class="combo__option" id="promo-type-5" role="option" aria-selected="false" data-value="Free quantity of another article, with/without thresholds">
+            <span class="combo__icon combo__icon--free"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 11 5 12 8c1-3 3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Free quantity of another article, with/without thresholds</span><span class="combo__desc">Give free units of a different article</span></span>
+          </li>
+          <li class="combo__option" id="promo-type-6" role="option" aria-selected="false" data-value="Turnover Target of Same Part">
+            <span class="combo__icon combo__icon--target"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <span class="combo__text"><span class="combo__name">Turnover Target of Same Part</span><span class="combo__desc">Target turnover value, with or without thresholds</span></span>
+          </li>
+          <li class="combo__empty" hidden>No promotion type matches</li>
         </ul>
       </div>
     </div>
