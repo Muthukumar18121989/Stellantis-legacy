@@ -107,7 +107,7 @@
 .search input::-webkit-search-decoration, .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .search input::placeholder { color: #727476; opacity: 1; }
 
-.promos { table-layout: fixed; width: calc(100% + 37px); } /* Figma: 1019 wide, 37px past the column */
+.promos { table-layout: fixed; width: calc(100% + 37px + 104px); } /* Figma: 1019 wide, 37px past the column; +104px Network column (2026-12-10) keeps the other columns at their width */
 .promos th, .promos td { overflow: hidden; border-bottom: 1px solid #ccdde8; padding: 6px 16px; font-size: 12px; line-height: 18px; color: #323436; white-space: nowrap; }
 .promos th { height: 40px; padding-top: 0; padding-bottom: 0; background: #f4f9fc; font-family: "Poppins", sans-serif; font-weight: 600; }
 .promos th.is-center { text-align: center; }
@@ -211,10 +211,27 @@ td .promos__id { gap: 8px; }
 .combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/16px "Noto Sans", sans-serif; color: #727476; }
 .combo__empty { padding: 10px 12px; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
 
-/* Info icon next to each Simulation Type option; hover or focus shows the explanation (shared [data-tooltip]) */
-.radio-info { display: inline-flex; align-items: center; gap: 6px; }
-.info-tip { display: inline-flex; width: 16px; height: 16px; cursor: help; border-radius: 50%; }
-.info-tip[data-tooltip]::after { left: 0; transform: none; }
+/* Simulation Type radio cards (Muthu, 2026-12-10): title + short description per card; If-what disabled with a
+   COMING SOON badge on its top edge. The descriptions replace the earlier info-icon tooltips. */
+.new-promo__row--top { align-items: flex-start; }
+.sim-cards { display: flex; gap: 16px; width: 481px; padding-top: 6px; }
+.sim-card { position: relative; flex: 1 1 0; display: flex; align-items: flex-start; gap: 12px; min-height: 92px; padding: 14px 14px 12px; background: #fff; border: 1px solid #bfe0f5; border-radius: 8px; cursor: pointer; transition: border-color .15s, background .15s; }
+.sim-card:hover { border-color: #007dc5; }
+.sim-card:has(input:checked) { background: #f0f8fd; border-color: #007dc5; box-shadow: 0 0 0 1px #007dc5; }
+.sim-card:has(input:focus-visible) { outline: 2px solid #007dc5; outline-offset: 2px; }
+.sim-card input { width: 16px; height: 16px; flex: none; margin: 2px 0 0; appearance: none; border-radius: 50%; background: #fff; border: 1px solid #9aa3ab; }
+.sim-card input:checked { border: 0; background: radial-gradient(circle, #fff 0 3px, #007dc5 3px); }
+.sim-card__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sim-card__title { font: 600 14px/20px "Poppins", sans-serif; color: #323436; }
+.sim-card__desc { font: 400 12px/18px "Noto Sans", sans-serif; letter-spacing: 0.036px; color: #57595b; white-space: normal; }
+.sim-card--disabled, .sim-card--disabled:hover { cursor: not-allowed; background: #f7f8f9; border-color: #e4e5e6; }
+.sim-card--disabled input { background: #f2f4f6; border-color: #d4d7d9; }
+.sim-card--disabled .sim-card__title, .sim-card--disabled .sim-card__desc { color: #a6a9ac; }
+.sim-card__badge { position: absolute; top: -10px; right: 12px; padding: 1px 8px; border-radius: 4px; background: #fde9a6; font: 600 10px/16px "Poppins", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #7a5a00; }
+
+/* Experiments table: NEW tag beside a recently added column heading (Network) */
+.promos__th-new { display: inline-flex; align-items: center; gap: 6px; }
+.tag-new { padding: 0 5px; border-radius: 4px; background: #fde9a6; font: 600 9px/16px "Poppins", sans-serif; letter-spacing: .04em; color: #7a5a00; }
 
 /* Analysis progress in the Experiment Status column after Simulate (Figma progress indicator 26:14887:
    8px pill track #c9ccce, blue fill, percentage in Poppins Light 14; the track shrinks to fit the 162px column) */

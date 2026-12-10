@@ -12,10 +12,10 @@
   check.setAttribute('aria-label', 'Select ' + id);
   check.nextSibling.textContent = id;
   row.cells[1].textContent = params.get('title') || 'New Promotion';
-  row.cells[3].textContent = '20/04/2026'; // execution window shown on the Simulation Results page
-  row.cells[4].textContent = '29/04/2026';
-  row.cells[5].textContent = params.get('families') || '1';
-  var status = row.cells[6];
+  row.cells[4].textContent = '20/04/2026'; // execution window shown on the Simulation Results page
+  row.cells[5].textContent = '29/04/2026';
+  row.cells[6].textContent = params.get('families') || '1';
+  var status = row.cells[7];
   status.innerHTML = '<span class="progress" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
     '<span class="progress__track"><span class="progress__fill"></span></span><span class="progress__value">0%</span></span>';
   tbody.insertBefore(row, tbody.firstChild);
