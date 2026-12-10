@@ -95,10 +95,11 @@
     aside.id = 'app-sidebar';
     aside.setAttribute('aria-label', 'Main menu');
     aside.innerHTML =
-      '<div class="sidebar__brand"><span class="sidebar__badge" aria-hidden="true">PT</span>' +
-        '<span class="sidebar__name"><span class="sidebar__title">Promotool</span><span class="sidebar__sub">Stellantis</span></span>' +
+      // Stellantis | Promotool logo in white (Muthu, 2026-12-10: replaces the "PT" badge); the collapsed menu shows it upright in the empty rail
+      '<div class="sidebar__brand"><span class="sidebar__name"><img class="sidebar__logo" src="theme-new/assets/logo-promotool-white.png" width="272" height="40" alt="Stellantis Promotool"></span>' +
         '<button class="sidebar__toggle" type="button" data-nav-toggle aria-label="Collapse menu" aria-controls="app-sidebar" aria-expanded="true">' + ICON.toggle + '</button></div>' +
-      '<div class="sidebar__scroll"><nav class="sidebar__nav" aria-label="Primary"><div class="sidebar__section">' + (admin ? 'Administration' : 'Promotions') + '</div>' + nav + '</nav></div>' +
+      '<div class="sidebar__scroll"><nav class="sidebar__nav" aria-label="Primary"><div class="sidebar__section">' + (admin ? 'Administration' : 'Promotions') + '</div>' + nav + '</nav>' +
+        '<span class="sidebar__logo-v" aria-hidden="true"><img src="theme-new/assets/logo-promotool-white.png" width="272" height="40" alt=""></span></div>' +
       '<div class="sidebar__footer top-menu__right">' +
         '<div class="sidebar__utils">' +
           '<button class="notif sidebar__icon-btn" type="button" aria-label="Notifications' + (count ? ' (' + esc(count) + ')' : '') + '" title="Notifications">' + ICON.bell + (count ? '<span class="notif__count">' + esc(count) + '</span>' : '') + '</button>' +
@@ -119,7 +120,7 @@
     var mobile = document.createElement('div');
     mobile.className = 'mobile-bar';
     mobile.innerHTML = '<button class="icon-btn" type="button" data-nav-open aria-label="Open menu" aria-controls="app-sidebar">' + ICON.burger + '</button>' +
-      '<span class="sidebar__badge" aria-hidden="true">PT</span><span class="mobile-bar__title">Promotool</span>';
+      '<img class="mobile-bar__logo" src="assets/logo-promotool.png" width="272" height="40" alt="Stellantis Promotool">';
     top.parentNode.replaceChild(mobile, top);
 
     // js/user-menu.js adds the User Manual button at the start of the bar that holds the profile: move it into the icon row

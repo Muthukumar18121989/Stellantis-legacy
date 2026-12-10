@@ -32,3 +32,14 @@
 .login--new .login__showcase { justify-content: flex-start; }
 .login--new .login__pitch { margin: auto 0; }
 .login--new .login__showcase::after { content: ""; flex: none; height: 56px; } /* stands in for the removed bottom logo box, so the pitch stays centred where it was */
+
+/* Menu bar logo (Muthu, 2026-12-10): the white Stellantis | Promotool logo replaces the "PT" badge.
+   Expanded menu: logo across the top. Collapsed 72px rail: the same logo reads upright (bottom to top) in the empty space under the links. */
+.sidebar__name { display: flex; align-items: center; }
+.sidebar__logo { display: block; width: 158px; height: auto; }
+.sidebar__scroll { display: flex; flex-direction: column; }
+.sidebar__logo-v { display: none; }
+.is-nav-collapsed .sidebar__brand { margin-bottom: 12px; }
+.is-nav-collapsed .sidebar__logo-v { display: block; position: relative; flex: none; width: 28px; height: 190px; margin: auto auto 16px; opacity: .9; }
+.sidebar__logo-v img { position: absolute; left: 50%; top: 50%; width: 190px; height: auto; transform: translate(-50%, -50%) rotate(-90deg); }
+.mobile-bar__logo { display: block; width: 150px; height: auto; }
