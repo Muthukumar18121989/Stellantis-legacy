@@ -107,7 +107,7 @@
 .search input::-webkit-search-decoration, .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .search input::placeholder { color: var(--c-muted); opacity: 1; }
 
-.promos { table-layout: fixed; width: calc(100% + 37px + 156px); } /* Figma: 1019 wide, 37px past the column; +156px Customer Type column (2026-12-10, widened 2026-12-11) */
+.promos { table-layout: fixed; width: calc(100% + 37px + 128px); } /* Figma: 1019 wide, 37px past the column; +128px Customer Type column (2026-12-10; NEW tag removed 2026-12-11) */
 .promos th, .promos td { overflow: hidden; border-bottom: 1px solid var(--c-line); padding: 6px 16px; font-size: 12px; line-height: 18px; color: var(--c-ink); white-space: nowrap; }
 .promos th { height: 40px; padding-top: 0; padding-bottom: 0; background: var(--c-brand-tint); font-family: var(--font); font-weight: 600; }
 .promos th.is-center { text-align: center; }
