@@ -34,7 +34,7 @@
 .login__steps li:last-child { padding-right: 0; margin-right: 0; border-right: 0; }
 .login__steps span { font: 500 12px/20px "Poppins", sans-serif; letter-spacing: 0.5px; color: #007dc5; font-variant-numeric: tabular-nums; }
 
-.login__form { position: absolute; z-index: 4; right: 172px; top: calc(50% - 164.5px); width: 244px; display: flex; flex-direction: column; gap: 16px; }
+.login__form { position: absolute; z-index: 4; right: 172px; top: calc(50% - 212px); /* centred; grew 95px with the SSO row (2026-12-11) */ width: 244px; display: flex; flex-direction: column; gap: 16px; }
 .login__title { width: 240px; font: 300 32px/40px "Noto Sans", sans-serif; color: #fff; text-align: center; }
 .login__field { display: flex; flex-direction: column; gap: 4px; }
 .login__label { font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #fff; }
@@ -79,3 +79,18 @@
 .ui-theme__option:hover { background: rgba(255, 255, 255, 0.16); }
 .ui-theme__option[aria-checked="true"] { background: #fff; color: #0066a1; font-weight: 600; cursor: default; }
 .ui-theme__option:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+/* SSO sign-in (Muthu's TwinX reference, 2026-12-11): "OR" divider under Sign Up, then a full-width Login with SSO button */
+.login__or { display: flex; align-items: center; gap: 12px; margin: 0; font: 500 12px/16px "Noto Sans", sans-serif; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.85); }
+.login__or::before, .login__or::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.55); }
+.login__sso {
+  height: 40px; display: flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  background: #0066a1; font: 500 16px/24px "Noto Sans", sans-serif; letter-spacing: 0.032px; color: #fff; text-align: center;
+}
+.login__sso:hover { background: #005789; }
+/* Footer, bottom left on the white side: Powered by TCS TwinX, version and copyright */
+.login__footer {
+  position: absolute; z-index: 4; left: 32px; bottom: 24px; display: flex; align-items: center; gap: 8px;
+  font: 400 12px/16px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #5c6670; white-space: nowrap;
+}
+.login__footer img { display: block; width: 73px; height: 14px; }

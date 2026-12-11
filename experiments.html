@@ -161,12 +161,12 @@
             <div class="table-wrap">
               <table class="promos">
                 <colgroup>
-                  <col style="width:86px"><col style="width:183px"><col style="width:104px"><col style="width:77px"><col style="width:92px"><col style="width:92px"><col style="width:120px"><col style="width:162px"><col style="width:86px"><col style="width:1px"><col style="width:120px">
+                  <col style="width:86px"><col style="width:183px"><col style="width:156px"><col style="width:77px"><col style="width:92px"><col style="width:92px"><col style="width:120px"><col style="width:162px"><col style="width:86px"><col style="width:1px"><col style="width:120px">
                 </colgroup>
                 <thead>
                   <tr>
                     <th><span class="promos__id"><input class="checkbox" type="checkbox" aria-label="Select all">ID</span></th>
-                    <th>Promotion Name</th><th><span class="promos__th-new">Network<span class="tag-new">NEW</span></span></th><th>Region</th><th>Start Date</th><th>End Date</th><th>No. of Families</th><th>Experiment Status</th><th>Iteration</th>
+                    <th>Promotion Name</th><th><span class="promos__th-new">Customer Type<span class="tag-new">NEW</span></span></th><th>Region</th><th>Start Date</th><th>End Date</th><th>No. of Families</th><th>Experiment Status</th><th>Iteration</th>
                     <th class="is-center">xperim</th>
                     <th class="is-center">Actions <br>Status</th>
                   </tr>
@@ -392,24 +392,18 @@
   </div>
 </div>
 <!-- New Promotion dialog (Figma 26:19996) -->
-<dialog class="new-promo" id="new-promo" aria-labelledby="new-promo-title">
+<dialog class="new-promo" id="new-promo" aria-labelledby="new-promo-title" aria-describedby="new-promo-sim">
   <form class="new-promo__body" method="dialog" onsubmit="return false">
-    <h2 class="new-promo__title" id="new-promo-title">New Promotion</h2>
-
-    <div class="new-promo__row new-promo__row--top">
-      <span class="new-promo__label" id="sim-type-label">Simulation Type</span>
-      <div class="sim-cards" role="radiogroup" aria-labelledby="sim-type-label">
-        <label class="sim-card">
-          <input type="radio" name="simulation-type" value="what-if" checked>
-          <span class="sim-card__text"><span class="sim-card__title">What-if</span><span class="sim-card__desc">Enter the discount or price. Promotool predicts volume and margin.</span></span>
-        </label>
-        <label class="sim-card sim-card--disabled">
-          <input type="radio" name="simulation-type" value="if-what" disabled>
-          <span class="sim-card__text"><span class="sim-card__title">If-what</span><span class="sim-card__desc">Enter a target. Promotool recommends the promotion settings.</span></span>
-          <span class="sim-card__badge">Coming soon</span>
-        </label>
-      </div>
-    </div>
+    <!-- Simulation type (Muthu, 2026-12-11): only What-if exists, so it is context, not a choice. A single radio asks for a
+         decision that can't be made (Hick's law: drop the empty choice); it sits with the title it qualifies (proximity). -->
+    <header class="new-promo__head">
+      <h2 class="new-promo__title" id="new-promo-title">New Promotion</h2>
+      <p class="new-promo__sim" id="new-promo-sim">
+        <span class="new-promo__sim-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>What-if simulation</span>
+        <span class="new-promo__sim-desc">Enter the discount or price. Promotool predicts volume and margin.</span>
+      </p>
+      <input type="hidden" name="simulation-type" value="what-if">
+    </header>
 
     <div class="new-promo__row">
       <label class="new-promo__label" id="promo-type-label" for="promo-type-search">Promotion Type</label>
@@ -417,17 +411,17 @@
       <div class="combo" data-combo>
         <div class="combo__field">
           <svg class="combo__search" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg>
-          <input class="combo__input" id="promo-type-search" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="promo-type-list" placeholder="Search or select promotion type" value="Discount on MSRP at article level">
+          <input class="combo__input" id="promo-type-search" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="promo-type-list" placeholder="Search or select promotion type" value="Discount on DNP at article level">
           <button class="combo__toggle" type="button" tabindex="-1" aria-label="Show promotion types"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
         </div>
         <ul class="combo__list" id="promo-type-list" role="listbox" aria-labelledby="promo-type-label" hidden>
-          <li class="combo__option" id="promo-type-1" role="option" aria-selected="true" data-value="Discount on MSRP at article level">
+          <li class="combo__option" id="promo-type-1" role="option" aria-selected="true" data-value="Discount on MSRP at article level" data-label="Discount on DNP at article level">
             <span class="combo__icon combo__icon--msrp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 16l8-8M8.5 8.5h.01M15.5 15.5h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-            <span class="combo__text"><span class="combo__name">Discount on MSRP at article level</span><span class="combo__desc">Apply % discount per article, for NSC/Importers, with/without threshold</span></span>
+            <span class="combo__text"><span class="combo__name">Discount on DNP at article level</span><span class="combo__desc">Apply % discount per article, for NSC/Importers, with/without threshold</span></span>
           </li>
-          <li class="combo__option" id="promo-type-2" role="option" aria-selected="false" data-value="Discount on MSRP at family level">
+          <li class="combo__option" id="promo-type-2" role="option" aria-selected="false" data-value="Discount on MSRP at family level" data-label="Discount on DNP at family level">
             <span class="combo__icon combo__icon--msrp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 16l8-8M8.5 8.5h.01M15.5 15.5h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-            <span class="combo__text"><span class="combo__name">Discount on MSRP at family level</span><span class="combo__desc">Apply % discount across a family, for NSC/Importers, with/without threshold</span></span>
+            <span class="combo__text"><span class="combo__name">Discount on DNP at family level</span><span class="combo__desc">Apply % discount across a family, for NSC/Importers, with/without threshold</span></span>
           </li>
           <li class="combo__option" id="promo-type-3" role="option" aria-selected="false" data-value="Net Special Price (PNS)">
             <span class="combo__icon combo__icon--price"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 8.6a3.8 3.8 0 1 0 0 6.8M8 11h5M8 13h5"/></svg></span>

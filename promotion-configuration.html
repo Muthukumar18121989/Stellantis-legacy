@@ -69,97 +69,116 @@
 
     <main class="cfg-body">
 
-      <!-- Configuration form (Muthu's reference image, 2026-12-07) -->
-      <form class="cfg-card pcf" onsubmit="return false">
-        <div class="pcf-table">
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-name">Promotion Name *</label>
-            <div class="pcf-field">
-              <input class="pcf-input" id="cfg-name" type="text" value="Spring Promotion" readonly>
-              <span class="pcf-chip">Revision 1</span>
+      <!-- Configuration (Muthu's reference image, 2026-12-11): read-only summary strip, then numbered section cards
+           (1 Scope, 2 Products, 3 Execution window) and a sticky footer with progress, Back and Next. -->
+      <section class="pcf-summary" aria-label="Promotion">
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Promotion Name</span>
+          <span class="pcf-fact__value"><span id="cfg-name">Spring Promotion</span><span class="pcf-chip">Revision 1</span></span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Promotion ID</span>
+          <span class="pcf-fact__value" id="cfg-id">PRM000000039767</span>
+        </div>
+        <div class="pcf-fact pcf-fact--type">
+          <span class="pcf-fact__label">Promotion Type</span>
+          <span class="pcf-fact__value"><span id="cfg-type">Discount on MSRP at article level, for the NSC/Importers, with/without threshold</span><span class="pcf-chip pcf-chip--ok">Applicable for PLPR, CSPS</span></span>
+        </div>
+        <span class="pcf-summary__lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Set at creation – read only</span>
+      </section>
+
+      <form class="pcf" id="cfg-form" onsubmit="return false">
+        <div class="pcf-grid">
+          <!-- 1 Scope: customer type, then the market for that type and its customer code -->
+          <section class="pcf-section" data-section="scope" aria-labelledby="pcf-scope-title">
+            <h2 class="pcf-section__title" id="pcf-scope-title"><span class="pcf-step" aria-hidden="true">1</span>Scope</h2>
+            <div class="pcf-group">
+              <span class="pcf-label" id="cfg-ctype-label">Select Customer Type <b>*</b></span>
+              <div class="pcf-segment" role="radiogroup" aria-labelledby="cfg-ctype-label">
+                <label class="pcf-pill"><input type="radio" name="customer-type" value="nsc" checked>NSC</label>
+                <label class="pcf-pill"><input type="radio" name="customer-type" value="importer">Importers</label>
+              </div>
             </div>
-          </div>
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-id">Promotion ID *</label>
-            <div class="pcf-field">
-              <input class="pcf-input" id="cfg-id" type="text" value="PRM000000039767" readonly>
+            <div class="pcf-cols">
+              <div class="pcf-group">
+                <label class="pcf-label" for="cfg-market">Select Market <b>*</b></label>
+                <span class="pcf-select-wrap">
+                  <select class="pcf-input pcf-select" id="cfg-market">
+                    <option value="">Select NSC market</option>
+                    <option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>United Kingdom</option>
+                  </select>
+                </span>
+              </div>
+              <div class="pcf-group">
+                <label class="pcf-label" for="cfg-customer">Customer Code <b>*</b></label>
+                <span class="pcf-select-wrap">
+                  <select class="pcf-input pcf-select" id="cfg-customer" required aria-describedby="cfg-customer-error">
+                    <option value="">Select Customer Code</option>
+                    <option>C-FR-10045</option><option>C-FR-10172</option><option>C-DE-20118</option><option>C-IT-30207</option><option>C-ES-40312</option><option>C-UK-50096</option><option>C-BE-60021</option><option>C-NL-70134</option>
+                  </select>
+                </span>
+                <span class="pcf-error" id="cfg-customer-error" role="alert" hidden>Please select a customer code</span>
+              </div>
             </div>
-          </div>
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-type">Promotion Type *</label>
-            <div class="pcf-field">
-              <input class="pcf-input" id="cfg-type" type="text" value="Discount on MSRP at article level, for the NSC/Importers, with/without threshold" readonly>
-              <span class="pcf-chip">This type is applicable for PLPR, CSPS</span>
+            <label class="cfg-check"><input type="checkbox" checked><span class="cfg-check__box"><img src="assets/icons/check.svg" width="16" height="16" alt=""></span>Apply Same Configuration to all markets</label>
+            <p class="pcf-note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M12 11v6M12 7.5v.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Customer codes:</b> all customer codes are applicable for this promotion.</span></p>
+          </section>
+
+          <!-- 2 Products: applicability as two option cards, optional brand -->
+          <section class="pcf-section" data-section="products" aria-labelledby="pcf-products-title">
+            <h2 class="pcf-section__title" id="pcf-products-title"><span class="pcf-step" aria-hidden="true">2</span>Products</h2>
+            <div class="pcf-group">
+              <span class="pcf-label" id="cfg-applicability-label">Promotion Applicability <b>*</b></span>
+              <span class="pcf-help">The company code that owns the articles.</span>
+              <div class="pcf-options" role="radiogroup" aria-labelledby="cfg-applicability-label">
+                <label class="pcf-option"><input type="radio" name="applicability" value="xP" checked><span><b>xP</b>Only articles held under xP are loaded.</span></label>
+                <label class="pcf-option"><input type="radio" name="applicability" value="xF"><span><b>xF</b>Only articles held under xF are loaded.</span></label>
+              </div>
             </div>
-          </div>
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-market">Select Market *</label>
-            <div class="pcf-field">
-              <span class="pcf-select-wrap">
-                <select class="pcf-input pcf-select" id="cfg-market">
-                  <option value="">Select Market</option>
-                  <option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>United Kingdom</option>
-                </select>
-              </span>
-              <label class="cfg-check"><input type="checkbox" checked><span class="cfg-check__box"><img src="assets/icons/check.svg" width="16" height="16" alt=""></span>Apply Same Configuration to all markets</label>
-            </div>
-          </div>
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-customer">Customer Code *</label>
-            <div class="pcf-field">
-              <span class="pcf-select-wrap">
-                <select class="pcf-input pcf-select" id="cfg-customer" required aria-describedby="cfg-customer-error">
-                  <option value="">Select Customer Code</option>
-                  <option>C-FR-10045</option><option>C-FR-10172</option><option>C-DE-20118</option><option>C-IT-30207</option><option>C-ES-40312</option><option>C-UK-50096</option><option>C-BE-60021</option><option>C-NL-70134</option>
-                </select>
-              </span>
-              <span class="pcf-error" id="cfg-customer-error" role="alert" hidden>Please select a customer code</span>
-            </div>
-          </div>
-          <div class="pcf-row">
-            <span class="pcf-label" id="cfg-applicability-label">Promotion Applicability *</span>
-            <div class="pcf-field" role="radiogroup" aria-labelledby="cfg-applicability-label">
-              <label class="cfg-radio"><input type="radio" name="applicability" value="xP">xP</label>
-              <label class="cfg-radio"><input type="radio" name="applicability" value="xF">xF</label>
-            </div>
-          </div>
-          <div class="pcf-row">
-            <label class="pcf-label" for="cfg-brand">Stellantis Brands</label>
-            <div class="pcf-field">
+            <div class="pcf-group">
+              <label class="pcf-label" for="cfg-brand">Stellantis Brands <i>(optional)</i></label>
               <span class="pcf-select-wrap">
                 <select class="pcf-input pcf-select" id="cfg-brand">
-                  <option value="">Select Brand</option>
+                  <option value="">All brands</option>
                   <option>Peugeot</option><option>Citroën</option><option>Fiat</option><option>Jeep</option><option>Opel</option>
                 </select>
               </span>
+              <span class="pcf-help">Leave as “All brands” to include every brand.</span>
             </div>
-          </div>
-          <div class="pcf-row pcf-row--window">
-            <span class="pcf-label">Execution window *</span>
-            <div class="pcf-field pcf-window">
-              <label class="pcf-date">
-                <span class="pcf-date__label">Start Date</span>
-                <input class="pcf-input" id="cfg-start" type="date">
-              </label>
-              <label class="pcf-date">
-                <span class="pcf-date__label">End Date</span>
-                <input class="pcf-input" id="cfg-end" type="date">
-              </label>
-              <label class="pcf-date">
-                <span class="pcf-date__label">Duration</span>
-                <input class="pcf-input" id="cfg-duration" type="text" readonly>
-              </label>
-            </div>
-          </div>
+          </section>
         </div>
-        <p class="pcf-note">*Note: All customer codes are applicable for this promotion</p>
-      </form>
 
+        <!-- 3 Execution window -->
+        <section class="pcf-section" data-section="window" aria-labelledby="pcf-window-title">
+          <h2 class="pcf-section__title" id="pcf-window-title"><span class="pcf-step" aria-hidden="true">3</span>Execution window</h2>
+          <div class="pcf-window">
+            <div class="pcf-group">
+              <label class="pcf-label" for="cfg-start">Start Date <b>*</b></label>
+              <input class="pcf-input" id="cfg-start" type="date">
+            </div>
+            <div class="pcf-group">
+              <label class="pcf-label" for="cfg-end">End Date <b>*</b></label>
+              <input class="pcf-input" id="cfg-end" type="date">
+            </div>
+            <div class="pcf-group">
+              <label class="pcf-label" for="cfg-duration">Duration <i>(calculated)</i></label>
+              <input class="pcf-input pcf-input--calc" id="cfg-duration" type="text" placeholder="–" readonly>
+            </div>
+          </div>
+        </section>
+      </form>
+    </main>
+    <!-- Sticky footer: progress over the three required sections, Back and Next -->
+    <footer class="pcf-footer">
+      <div class="pcf-progress">
+        <span class="pcf-progress__text" id="cfg-progress" aria-live="polite">0 of 3 required sections complete</span>
+        <span class="pcf-progress__bar" aria-hidden="true"><span id="cfg-progress-bar"></span></span>
+      </div>
       <div class="cfg-actions">
         <a class="btn-outline" href="experiments.html">Back</a>
-        <a class="btn-next" href="selection-analysis.html" data-keep-query>Next</a>
+        <a class="btn-next" href="selection-analysis.html" data-keep-query>Next: Selection &amp; Analysis</a>
       </div>
-    </main>
+    </footer>
   </div>
 </div>
 <script src="js/theme-shell.js"></script>

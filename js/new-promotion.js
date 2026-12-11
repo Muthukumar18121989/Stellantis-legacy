@@ -10,6 +10,7 @@
   });
 
   // Searchable Promotion Type dropdown: type to filter, click or Enter to choose.
+  // An option's data-label (e.g. "DNP" wording, Muthu 2026-12-11) is what the field shows; data-value is what the next pages get.
   document.querySelectorAll('[data-combo]').forEach(function (combo) {
     var input = combo.querySelector('.combo__input');
     var toggle = combo.querySelector('.combo__toggle');
@@ -42,13 +43,13 @@
     }
     function choose(o) {
       options.forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
-      input.value = o.dataset.value;
+      input.value = o.dataset.label || o.dataset.value;
       filter('');
       setOpen(false);
     }
     function restore() {
       var s = selected();
-      input.value = s ? s.dataset.value : '';
+      input.value = s ? (s.dataset.label || s.dataset.value) : '';
       filter('');
     }
 

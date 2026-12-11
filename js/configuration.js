@@ -3,8 +3,8 @@
   var params = new URLSearchParams(location.search);
   var type = params.get('type');
   var title = params.get('title');
-  if (type) document.getElementById('cfg-type').value = type;
-  if (title) document.getElementById('cfg-name').value = title;
+  if (type) document.getElementById('cfg-type').textContent = type;
+  if (title) document.getElementById('cfg-name').textContent = title;
 })();
 
 // Execution window: Duration follows the start and end dates (inclusive days).
@@ -56,4 +56,51 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
     cc.classList.remove('is-invalid');
     document.getElementById('cfg-customer-error').hidden = true;
   });
+})();
+
+// Scope (Muthu, 2026-12-11): Customer Type NSC / Importers decides which markets the one Select Market list offers.
+// Market names are sample data.
+(function () {
+  var MARKETS = {
+    nsc: { placeholder: 'Select NSC market', list: ['France', 'Germany', 'Italy', 'Spain', 'United Kingdom'] },
+    importer: { placeholder: 'Select importer market', list: ['Bulgaria', 'Croatia', 'Greece', 'Ireland', 'Romania', 'Slovenia'] }
+  };
+  var market = document.getElementById('cfg-market');
+  if (!market) return;
+  document.querySelectorAll('input[name="customer-type"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var m = MARKETS[r.value];
+      market.innerHTML = '';
+      market.add(new Option(m.placeholder, ''));
+      m.list.forEach(function (name) { market.add(new Option(name)); });
+      market.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+})();
+
+// Section progress: a section's number turns into a check once its required fields are filled,
+// and the sticky footer counts the complete sections.
+(function () {
+  var form = document.getElementById('cfg-form');
+  if (!form) return;
+  function val(id) { var el = document.getElementById(id); return el && el.value; }
+  var RULES = {
+    scope: function () { return !!(form.querySelector('input[name="customer-type"]:checked') && val('cfg-market') && val('cfg-customer')); },
+    products: function () { return !!form.querySelector('input[name="applicability"]:checked'); },
+    window: function () { var a = val('cfg-start'), b = val('cfg-end'); return !!(a && b && b >= a); }
+  };
+  var sections = form.querySelectorAll('[data-section]');
+  function update() {
+    var done = 0;
+    sections.forEach(function (sec) {
+      var ok = RULES[sec.dataset.section]();
+      sec.classList.toggle('is-complete', ok);
+      if (ok) done++;
+    });
+    document.getElementById('cfg-progress').textContent = done + ' of ' + sections.length + ' required sections complete';
+    document.getElementById('cfg-progress-bar').style.width = (done / sections.length * 100) + '%';
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('input', update);
+  update();
 })();

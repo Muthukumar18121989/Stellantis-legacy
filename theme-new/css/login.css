@@ -75,3 +75,16 @@
   .login__panel { position: relative; z-index: 1; margin-top: -96px; padding: 0 16px 32px; }
   .login__form { padding: 28px 22px 24px; }
 }
+
+/* SSO sign-in (2026-12-11): "OR" divider under Sign up, then Login with SSO as the secondary button */
+.login__or { display: flex; align-items: center; gap: 12px; margin: -4px 0; font: 700 10px/1 var(--font); letter-spacing: .14em; color: var(--c-faint); }
+.login__or::before, .login__or::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
+.login__sso {
+  height: 42px; display: flex; align-items: center; justify-content: center; border-radius: var(--rad-md); cursor: pointer;
+  background: var(--c-card); border: 1px solid var(--c-line2); color: var(--c-ink); font: 600 13.5px/1 var(--font); letter-spacing: .02em;
+  transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+.login__sso:hover { border-color: var(--c-gold); background: var(--c-gold-tint); }
+/* Footer at the bottom left of the brand panel: Powered by TCS TwinX (logo in white), version and copyright */
+.login__footer { position: absolute; z-index: 1; left: 44px; bottom: 24px; display: flex; align-items: center; gap: 8px; font: 400 11.5px/1.4 var(--font); color: rgba(244, 241, 234, .6); white-space: nowrap; }
+.login__footer img { display: block; width: 73px; height: 14px; filter: brightness(0) invert(1); opacity: .8; }

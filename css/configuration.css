@@ -564,47 +564,107 @@ th .fam-id { gap: 10px; }
 .ma-price td.is-odmma .vol-input { width: 100%; }
 .art-view--ma[data-tab="price"] .art-view__inner { justify-content: flex-start; }
 
-/* ---------- Promotion Configuration form (Muthu's reference image, 2026-12-07) ---------- */
-.pcf-table { border: 1px solid #d9dde1; border-radius: 6px; overflow: hidden; }
-.pcf-row { display: flex; min-height: 50px; }
-.pcf-row + .pcf-row { border-top: 1px solid #d9dde1; }
-.pcf-row--window { min-height: 76px; }
-.pcf-label {
-  width: 200px; flex: none; display: flex; align-items: center; padding: 8px 16px;
-  background: #f5f6f8; border-right: 1px solid #d9dde1;
-  font: 600 13px/18px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #323436;
+/* ---------- Promotion Configuration (Muthu's reference image, 2026-12-11) ----------
+   Read-only summary strip, numbered section cards (1 Scope + 2 Products side by side, 3 Execution window full width),
+   sticky footer with section progress. Fluid from 1280px. */
+.page--configuration .cfg-body { flex: 1; gap: 20px; padding: 20px 24px 24px; }
+.pcf-summary {
+  position: relative; display: flex; align-items: flex-start; gap: 40px; padding: 18px 24px 18px 28px;
+  background: #fff; border: 1px solid #bfe0f5; border-radius: 12px; overflow: hidden;
 }
-.pcf-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 9px 16px; }
-.pcf-input {
-  width: 240px; height: 30px; flex: none; padding: 4px 10px; outline: 0;
-  background: #fff; border: 1px solid #c9ccce; border-radius: 4px;
-  font: 400 12px/20px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #323436;
-}
-.pcf-input:focus { border-color: #007dc5; }
-.pcf-input[readonly] { background: #eceef0; border-color: #d9dde1; color: #727476; }
-.pcf-input[readonly]:focus { border-color: #d9dde1; }
+.pcf-summary::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #007dc5; }
+.pcf-fact { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pcf-fact--type { flex: 1; }
+.pcf-fact__label { font: 500 11px/16px "Noto Sans", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #727476; }
+.pcf-fact__value { display: flex; align-items: center; gap: 10px; min-width: 0; font: 500 15px/22px "Noto Sans", sans-serif; color: #323436; }
+.pcf-fact--type .pcf-fact__value > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcf-summary__lock { flex: none; display: flex; align-items: center; gap: 6px; font: 400 12px/16px "Noto Sans", sans-serif; color: #727476; }
+.pcf-summary__lock svg { color: #b07d1a; }
 .pcf-chip {
-  flex: none; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+  flex: none; padding: 1px 10px; border-radius: 999px; white-space: nowrap;
   border: 1px solid #9ccbea; background: rgba(0, 125, 197, 0.08);
-  font: 400 10px/14px "Noto Sans", sans-serif; color: #196c9b;
+  font: 500 12px/18px "Noto Sans", sans-serif; color: #196c9b;
 }
-.pcf-select-wrap { position: relative; flex: none; display: flex; }
-.pcf-select-wrap::after { content: ""; position: absolute; right: 10px; top: 7px; width: 16px; height: 16px; background: url(../assets/icons/chevron-down.svg) center / 16px no-repeat; pointer-events: none; }
-.pcf-select { appearance: none; padding-right: 32px; cursor: pointer; }
-.pcf-select:invalid, .pcf-select option[value=""] { color: #323436; }
-.pcf .cfg-check { font-size: 13px; font-weight: 500; }
+.pcf-chip--ok { border-color: #b8e0c8; background: #ecf8f1; color: #1d7a45; }
+
+.pcf { display: flex; flex-direction: column; gap: 20px; }
+.pcf-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.pcf-section { display: flex; flex-direction: column; gap: 18px; padding: 20px 24px 24px; background: #fff; border: 1px solid #bfe0f5; border-radius: 12px; }
+.pcf-section__title { display: flex; align-items: center; gap: 12px; margin: 0; font: 600 18px/24px "Open Sans", sans-serif; letter-spacing: -0.2px; color: #196c9b; }
+.pcf-step {
+  width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: #e5f3fc; font: 600 13px/1 "Noto Sans", sans-serif; color: #196c9b; transition: background .2s, color .2s;
+}
+.pcf-section.is-complete .pcf-step { background: #1d9a5b; color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); background-size: 14px; background-position: center; background-repeat: no-repeat; }
+.pcf-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pcf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pcf-label { font: 600 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #323436; }
+.pcf-label b { font-weight: 600; color: #d92d20; }
+.pcf-label i { font-style: normal; font-weight: 400; font-size: 13px; color: #727476; }
+.pcf-help { margin-top: -2px; font: 400 13px/18px "Noto Sans", sans-serif; color: #57595b; }
+.pcf-input {
+  width: 100%; height: 40px; padding: 8px 12px; outline: 0;
+  background: #fff; border: 1px solid #c9ccce; border-radius: 6px;
+  font: 400 14px/22px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #323436;
+}
+.pcf-input:hover { border-color: #9aa3ab; }
+.pcf-input:focus { border-color: #007dc5; box-shadow: 0 0 0 3px rgba(0, 125, 197, 0.15); }
+.pcf-input--calc, .pcf-input--calc:hover, .pcf-input--calc:focus { background: #f2f5f8; border-color: #f2f5f8; box-shadow: none; color: #323436; }
+.pcf-select-wrap { position: relative; display: flex; }
+.pcf-select-wrap::after { content: ""; position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; background: url(../assets/icons/chevron-down.svg) center / 16px no-repeat; pointer-events: none; }
+.pcf-select { appearance: none; padding-right: 36px; cursor: pointer; }
+.pcf-input[type="date"] { color: #323436; }
+.pcf-input[type="date"]:not(:valid) { color: #727476; }
+
+/* Customer Type: two pill radios */
+.pcf-segment { display: flex; gap: 10px; }
+.pcf-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 12px; cursor: pointer;
+  background: #fff; border: 1px solid #c9ccce; border-radius: 999px; font: 500 14px/20px "Noto Sans", sans-serif; color: #323436;
+  transition: border-color .15s, background .15s;
+}
+.pcf-pill:hover { border-color: #007dc5; }
+.pcf-pill:has(input:checked) { background: #f0f8fd; border-color: #007dc5; box-shadow: 0 0 0 1px #007dc5; color: #196c9b; }
+.pcf-pill:has(input:focus-visible), .pcf-option:has(input:focus-visible) { outline: 2px solid #007dc5; outline-offset: 2px; }
+.pcf-pill input, .pcf-option input { width: 16px; height: 16px; flex: none; margin: 0; appearance: none; border-radius: 50%; background: #fff; border: 1px solid #9aa3ab; }
+.pcf-pill input:checked, .pcf-option input:checked { border: 0; background: radial-gradient(circle, #fff 0 3px, #007dc5 3px); }
+
+/* Promotion Applicability: two option cards */
+.pcf-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.pcf-option {
+  display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; cursor: pointer;
+  background: #fff; border: 1px solid #c9ccce; border-radius: 8px; transition: border-color .15s, background .15s;
+}
+.pcf-option input { margin-top: 2px; }
+.pcf-option:hover { border-color: #007dc5; }
+.pcf-option:has(input:checked) { background: #f0f8fd; border-color: #007dc5; box-shadow: 0 0 0 1px #007dc5; }
+.pcf-option span { display: flex; flex-direction: column; gap: 2px; font: 400 13px/18px "Noto Sans", sans-serif; color: #57595b; }
+.pcf-option b { font: 600 15px/20px "Noto Sans", sans-serif; color: #323436; }
+
+.pcf .cfg-check { font-size: 14px; color: #57595b; }
 .pcf .cfg-check__box { width: 18px; height: 18px; }
-.pcf .cfg-radio { font-size: 12px; font-weight: 500; }
-.pcf .cfg-radio input { border-color: #c9ccce; }
-.pcf-window { align-items: flex-end; gap: 16px; }
-.pcf-date { flex: 0 1 256px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.pcf-date .pcf-input { width: 100%; }
-.pcf-date__label { font: 400 11px/16px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #727476; }
-.pcf-date input[type="date"] { color: #323436; }
-.pcf-date input[type="date"]:invalid, .pcf-date input[type="date"]:not(:valid) { color: #727476; }
-.pcf-date #cfg-duration { background: #fff; border-color: #c9ccce; color: #323436; }
-.pcf-note { margin-top: 6px; font: 300 10px/1.5 "Noto Sans", sans-serif; color: #3f4047; }
+.pcf-note {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 10px 14px;
+  background: #f0f8fd; border: 1px solid #bfe0f5; border-radius: 8px;
+  font: 400 13px/18px "Noto Sans", sans-serif; color: #323436;
+}
+.pcf-note svg { flex: none; margin-top: 1px; color: #007dc5; }
+.pcf-note b { font-weight: 600; color: #196c9b; }
+
+.pcf-window { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1080px; }
+
 /* Mandatory Customer Code (2026-12-09): red border + message when Next is pressed without a code */
-.pcf-input.is-invalid, .pcf-input.is-invalid:focus { border-color: #d92d20; }
+.pcf-input.is-invalid, .pcf-input.is-invalid:focus { border-color: #d92d20; box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.12); }
 .pcf-error { display: flex; align-items: center; font: 400 12px/16px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #d92d20; }
 .pcf-error[hidden] { display: none; }
+
+/* Sticky footer: progress left, Back / Next right */
+.pcf-footer {
+  position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 12px 24px; background: #fff; border-top: 1px solid #c9ccce; box-shadow: 0 -6px 16px -10px rgba(0, 40, 70, 0.25);
+}
+.pcf-progress { display: flex; align-items: center; gap: 14px; }
+.pcf-progress__text { font: 400 14px/20px "Noto Sans", sans-serif; color: #57595b; white-space: nowrap; }
+.pcf-progress__bar { width: 120px; height: 6px; border-radius: 999px; background: #e4e9ee; overflow: hidden; }
+.pcf-progress__bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: #1d9a5b; transition: width .3s; }
+.pcf-footer .btn-outline, .pcf-footer .btn-next { height: 40px; padding: 0 20px; font-size: 15px; }

@@ -47,7 +47,14 @@
     <a class="login__forgot" href="#">Forgot Password?</a>
     <button class="login__submit" type="submit">Sign In</button>
     <p class="login__signup"><span>Don’t have account</span><a href="#">Sign Up</a></p>
+    <p class="login__or" role="separator"><span>OR</span></p>
+    <button class="login__sso" type="button">Login with SSO</button>
   </form>
+  <footer class="login__footer">
+    <span>Powered by</span>
+    <img src="assets/illustrations/tcs-twinx.svg" width="73" height="14" alt="TCS TwinX">
+    <span>Ver 2.0 | Copyright © 2026 Tata Consultancy Services</span>
+  </footer>
 </div>
 <!-- Stellantis New Design sign-in (from the Stellantis-New-design repo). js/theme-shell.js puts it in .login when that look is chosen;
      the form keeps the same ids, so js/login.js works unchanged. -->
@@ -76,6 +83,11 @@
       <path d="M0 170 C60 160 80 120 130 126 S210 104 250 92 S330 88 370 62 S450 40 520 18" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--c-gold)"/>
       <g stroke-width="2" style="fill:var(--c-nav-bg);stroke:var(--c-gold)"><circle cx="130" cy="126" r="4.5"/><circle cx="250" cy="92" r="4.5"/><circle cx="370" cy="62" r="4.5"/></g>
     </svg>
+    <footer class="login__footer">
+      <span>Powered by</span>
+      <img src="assets/illustrations/tcs-twinx.svg" width="73" height="14" alt="TCS TwinX">
+      <span>Ver 2.0 | Copyright © 2026 Tata Consultancy Services</span>
+    </footer>
   </section>
 
   <main class="login__panel">
@@ -95,6 +107,8 @@
       <a class="login__forgot" href="#">Forgot password?</a>
       <button class="login__submit" type="submit">Sign in</button>
       <p class="login__signup"><span>Don’t have an account?</span><a href="#">Sign up</a></p>
+      <p class="login__or" role="separator"><span>OR</span></p>
+      <button class="login__sso" type="button">Login with SSO</button>
     </form>
   </main>
 </template>
