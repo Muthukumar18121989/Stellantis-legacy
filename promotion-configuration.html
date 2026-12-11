@@ -109,7 +109,8 @@
                   </select>
                 </span>
               </div>
-              <div class="pcf-group">
+              <!-- Customer Code: Importers only (Muthu, 2026-12-11); hidden and not required for NSC -->
+              <div class="pcf-group" id="cfg-customer-group" hidden>
                 <label class="pcf-label" for="cfg-customer">Customer Code <b>*</b></label>
                 <span class="pcf-select-wrap">
                   <select class="pcf-input pcf-select" id="cfg-customer" required aria-describedby="cfg-customer-error">

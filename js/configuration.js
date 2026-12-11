@@ -30,9 +30,10 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   var base = a.getAttribute('href');
   a.href = base + location.search;
   a.addEventListener('click', function (ev) {
-    // Customer Code is mandatory (Muthu, 2026-12-09): stay on the page until one is chosen.
+    // Customer Code is mandatory for Importers (Muthu, 2026-12-09/11): stay on the page until one is chosen.
     var cc = document.getElementById('cfg-customer');
-    if (cc && !cc.value) {
+    var ccGroup = document.getElementById('cfg-customer-group');
+    if (cc && !cc.value && !(ccGroup && ccGroup.hidden)) {
       ev.preventDefault();
       cc.classList.add('is-invalid');
       document.getElementById('cfg-customer-error').hidden = false;
@@ -73,6 +74,13 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
       market.innerHTML = '';
       market.add(new Option(m.placeholder, ''));
       m.list.forEach(function (name) { market.add(new Option(name)); });
+      // Customer Code applies to Importers only: hidden, cleared and not required for NSC
+      var group = document.getElementById('cfg-customer-group');
+      var cc = document.getElementById('cfg-customer');
+      if (group) {
+        group.hidden = r.value !== 'importer';
+        if (group.hidden && cc) { cc.value = ''; cc.classList.remove('is-invalid'); document.getElementById('cfg-customer-error').hidden = true; }
+      }
       market.dispatchEvent(new Event('change', { bubbles: true }));
     });
   });
@@ -85,7 +93,10 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   if (!form) return;
   function val(id) { var el = document.getElementById(id); return el && el.value; }
   var RULES = {
-    scope: function () { return !!(form.querySelector('input[name="customer-type"]:checked') && val('cfg-market') && val('cfg-customer')); },
+    scope: function () {
+      var type = form.querySelector('input[name="customer-type"]:checked');
+      return !!(type && val('cfg-market') && (type.value !== 'importer' || val('cfg-customer')));
+    },
     products: function () { return !!form.querySelector('input[name="applicability"]:checked'); },
     window: function () { var a = val('cfg-start'), b = val('cfg-end'); return !!(a && b && b >= a); }
   };
