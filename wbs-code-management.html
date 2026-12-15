@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promotool — WBS Code Management</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/configuration.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/wbs.css">
+  <link rel="stylesheet" href="css/user-menu.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<!-- WBS Code Management — from Muthu's reference images (2026-12-15); no Figma frame.
+     Reached from the sitemap item at the end of the left bar on every page. Opened from Marcus's
+     pages the link carries ?menu=pilot, so this page shows Marcus's menu and profile instead of the admin ones. -->
+<div class="page page--admin page--wbs">
+
+  <nav class="left-bar" aria-label="Primary" data-menu="admin">
+    <button class="left-bar__toggle" aria-label="Menu"><img src="assets/icons/menu.svg" width="24" height="24" alt=""></button>
+    <div class="left-bar__menus">
+      <a class="left-bar__item" href="experiment-status.html" aria-label="Home"><img src="assets/icons/home-white.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="doa-rules.html" aria-label="Delegation of Authority (DOA) Rules"><img src="assets/icons/hammer.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="user-management.html" aria-label="User Management"><img src="assets/icons/user.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="role-management.html" aria-label="Role Management"><img src="assets/icons/hierarchy.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="referential.html" aria-label="Referential"><img src="assets/icons/database.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item left-bar__item--active" href="wbs-code-management.html" aria-label="WBS Code Management" aria-current="page"><img src="assets/icons/sitemap-blue.svg" width="24" height="24" alt=""></a>
+    </div>
+  </nav>
+  <nav class="left-bar" aria-label="Primary" data-menu="pilot">
+    <button class="left-bar__toggle" aria-label="Menu"><img src="assets/icons/menu.svg" width="24" height="24" alt=""></button>
+    <div class="left-bar__menus">
+      <a class="left-bar__item" href="promotool-dashboard.html" aria-label="Promotool Dashboard"><img src="assets/icons/grid-dots.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="experiments.html" aria-label="Experiments"><img src="assets/icons/route-white.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item" href="reports.html" aria-label="Reports"><img src="assets/icons/report-analytics.svg" width="24" height="24" alt=""></a>
+      <a class="left-bar__item left-bar__item--active" href="wbs-code-management.html?menu=pilot" aria-label="WBS Code Management" aria-current="page"><img src="assets/icons/sitemap-blue.svg" width="24" height="24" alt=""></a>
+    </div>
+  </nav>
+  <script>
+    /* keep the menu of the user who opened the page (before js/theme-shell.js reads .left-bar) */
+    (function () {
+      var pilot = /[?&]menu=pilot\b/.test(location.search);
+      var drop = document.querySelector('.left-bar[data-menu="' + (pilot ? 'admin' : 'pilot') + '"]');
+      drop.parentNode.removeChild(drop);
+      window.WBS_MENU = pilot ? 'pilot' : 'admin';
+    })();
+  </script>
+
+  <div class="main">
+
+    <header class="top-menu">
+      <div class="top-menu__logo">
+        <div class="brand">
+          <img class="brand__logo" src="assets/logo-promotool.png" width="190" height="28" alt="Stellantis Promotool">
+        </div>
+      </div>
+      <div class="top-menu__right">
+        <button class="notif" aria-label="Notifications (5)">
+          <img src="assets/icons/bell.svg" width="24" height="24" alt="">
+          <span class="notif__badge"><img src="assets/shapes/notification-oval.svg" width="16" height="16" alt=""></span>
+          <span class="notif__count">5</span>
+        </button>
+        <button class="lang">
+          <span class="lang__label">English</span>
+          <span class="lang__icons">
+            <img src="assets/icons/world.svg" width="24" height="24" alt="">
+            <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+          </span>
+        </button>
+        <button class="profile">
+          <span class="profile__name">Kristen</span>
+          <span class="profile__role">Promotool Admin <img src="assets/shapes/caret-down.svg" width="8" height="5" alt=""></span>
+        </button>
+      </div>
+    </header>
+    <script>
+      if (window.WBS_MENU === 'pilot') {
+        document.querySelector('.profile__name').textContent = 'MARCUS WEBER';
+        document.querySelector('.profile__role').firstChild.textContent = 'Promotion Pilot (EE) ';
+      }
+    </script>
+
+    <header class="ad-header ad-header--compact">
+      <div class="ad-header__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <img src="assets/icons/breadcrumb-home.svg" width="16" height="16" alt="Home">
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">WBS Code Management</span>
+        </nav>
+        <h1 class="ad-header__title">WBS Code Management</h1>
+      </div>
+    </header>
+
+    <main class="ad-body wbs-body">
+      <section class="ad-card wbs-card" aria-labelledby="wbs-title">
+        <div class="wbs-card__head">
+          <h2 class="ad-card__title" id="wbs-title">WBS Codes</h2>
+          <p class="wbs-card__desc">Create and maintain WBS codes by market</p>
+        </div>
+
+        <div class="wbs-toolbar">
+          <label class="wbs-search">
+            <img src="assets/icons/search.svg" width="16" height="16" alt="">
+            <input type="search" id="wbs-search" placeholder="Search code or market" aria-label="Search code or market" autocomplete="off">
+          </label>
+          <select class="wbs-select wbs-select--filter" id="wbs-market-filter" aria-label="Filter by market">
+            <option value="">All markets</option>
+          </select>
+          <button class="btn-primary wbs-create" type="button" id="wbs-create"><img src="assets/icons/plus-thin.svg" width="16" height="16" alt="">Create WBS Code</button>
+        </div>
+
+        <div class="wbs-table-wrap">
+          <table class="wbs-table">
+            <colgroup><col style="width:16%"><col style="width:26%"><col style="width:15%"><col style="width:15%"><col style="width:14%"><col style="width:14%"></colgroup>
+            <thead>
+              <tr><th>Market</th><th>WBS Code</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="wbs-rows"></tbody>
+          </table>
+          <p class="wbs-empty" id="wbs-empty" hidden>No WBS codes match your search.</p>
+        </div>
+
+        <p class="wbs-count" id="wbs-count" aria-live="polite"></p>
+      </section>
+    </main>
+
+  </div>
+</div>
+
+<!-- Create / Edit WBS Code (one dialog, two modes) -->
+<dialog class="wbs-dialog" id="wbs-form-dialog" aria-labelledby="wbs-form-title">
+  <form class="wbs-form" id="wbs-form" method="dialog" novalidate>
+    <header class="wbs-dialog__head">
+      <div>
+        <h2 class="wbs-dialog__title" id="wbs-form-title">Create WBS Code</h2>
+        <p class="wbs-dialog__crumb" id="wbs-form-crumb">WBS Code Management / Create</p>
+      </div>
+      <button class="wbs-dialog__close" type="button" data-wbs-close aria-label="Close"><img src="assets/icons/x-grey.svg" width="20" height="20" alt=""></button>
+    </header>
+
+    <div class="wbs-dialog__body">
+      <div class="wbs-field" data-field="market">
+        <label class="wbs-label" for="wbs-market">Market <span class="wbs-req">*</span></label>
+        <select class="wbs-select" id="wbs-market" required>
+          <option value="">Select market</option>
+        </select>
+        <p class="wbs-error" id="wbs-market-error" hidden></p>
+      </div>
+
+      <div class="wbs-field" data-field="code">
+        <label class="wbs-label" for="wbs-code">WBS Code <span class="wbs-req">*</span></label>
+        <input class="wbs-input wbs-input--code" id="wbs-code" type="text" placeholder="E.G. STLFR2026PRM00045A7B9" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="wbs-code-hint wbs-code-error">
+        <div class="wbs-hint-row">
+          <p class="wbs-hint" id="wbs-code-hint">At least 20 characters. Letters and numbers only, and must include both.</p>
+          <p class="wbs-counter" id="wbs-code-count">0 / 20 min</p>
+        </div>
+        <p class="wbs-error" id="wbs-code-error" hidden></p>
+      </div>
+
+      <div class="wbs-dates">
+        <div class="wbs-field" data-field="start">
+          <label class="wbs-label" for="wbs-start">Start date <span class="wbs-req">*</span></label>
+          <input class="wbs-input" id="wbs-start" type="date" required>
+          <p class="wbs-error" id="wbs-start-error" hidden></p>
+        </div>
+        <div class="wbs-field" data-field="end">
+          <label class="wbs-label" for="wbs-end">End date <span class="wbs-req">*</span></label>
+          <input class="wbs-input" id="wbs-end" type="date" required>
+          <p class="wbs-error" id="wbs-end-error" hidden></p>
+        </div>
+      </div>
+
+      <p class="wbs-note" id="wbs-form-note">The WBS code will be available for promotions in the selected market within the validity dates.</p>
+    </div>
+
+    <footer class="wbs-dialog__foot">
+      <button class="wbs-btn" type="button" data-wbs-close>Cancel</button>
+      <button class="wbs-btn wbs-btn--primary" type="submit" id="wbs-form-submit">Create</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Delete confirmation -->
+<dialog class="wbs-dialog wbs-dialog--confirm" id="wbs-delete-dialog" aria-labelledby="wbs-delete-title">
+  <div class="wbs-confirm">
+    <span class="wbs-confirm__mark" aria-hidden="true">!</span>
+    <h2 class="wbs-confirm__title" id="wbs-delete-title">Delete WBS code</h2>
+    <p class="wbs-confirm__text" id="wbs-delete-text"></p>
+  </div>
+  <footer class="wbs-dialog__foot">
+    <button class="wbs-btn" type="button" data-wbs-close>Cancel</button>
+    <button class="wbs-btn wbs-btn--danger" type="button" id="wbs-delete-ok">OK</button>
+  </footer>
+</dialog>
+
+<div class="wbs-toast" id="wbs-toast" role="status" hidden></div>
+
+<script src="js/theme-shell.js"></script>
+<script src="js/user-menu.js"></script>
+<script src="js/wbs.js"></script>
+</body>
+</html>

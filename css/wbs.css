@@ -1,0 +1,147 @@
+/* WBS Code Management (wbs-code-management.html), from Muthu's reference images (2026-12-15).
+   Colours are :root variables at the top; theme-new/css/wbs.css is this file with CXO tokens in that block. */
+
+:root {
+  --wbs-font: "Noto Sans", sans-serif;
+  --wbs-head-font: "Poppins", sans-serif;
+  --wbs-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --wbs-ink: #323436;
+  --wbs-muted: #727476;
+  --wbs-line: #bfe0f5;
+  --wbs-head-bg: #e3f4ff;
+  --wbs-card: #fff;
+  --wbs-brand: #007dc5;
+  --wbs-brand-dk: #196c9b;
+  --wbs-note-bg: #eff9ff;
+  --wbs-red: #d62c2c;
+  --wbs-red-bg: #fde8e8;
+  --wbs-green: #14843b;
+  --wbs-green-bg: #e2f6e8;
+  --wbs-sky: #0a7fa8;
+  --wbs-sky-bg: #dcf3fb;
+  --wbs-grey: #5d6064;
+  --wbs-grey-bg: #eceef0;
+}
+.page--wbs { min-height: max(600px, 100vh); }
+
+.page--wbs .profile { width: auto; }
+.page--wbs .profile__role { white-space: nowrap; }
+
+/* ---------- Card, toolbar ---------- */
+.wbs-body { padding-bottom: 24px; }
+.wbs-card { gap: 16px; padding: 16px; }
+.wbs-card__head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--wbs-line); }
+.wbs-card__desc { font: 400 13px/18px var(--wbs-font); color: var(--wbs-muted); }
+
+.wbs-toolbar { display: flex; align-items: center; gap: 12px; }
+.wbs-search {
+  flex: 1 1 auto; min-width: 0; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  background: var(--wbs-card); border: 1px solid var(--wbs-line); border-radius: 8px;
+}
+.wbs-search:focus-within { border-color: var(--wbs-brand); box-shadow: 0 0 0 3px rgba(0, 125, 197, 0.12); }
+.wbs-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 400 14px/20px var(--wbs-font); color: var(--wbs-ink); }
+.wbs-search input::placeholder { color: var(--wbs-muted); opacity: 1; }
+
+.wbs-select, .wbs-input {
+  width: 100%; height: 40px; padding: 0 12px;
+  background: var(--wbs-card); border: 1px solid var(--wbs-line); border-radius: 8px;
+  font: 400 14px/20px var(--wbs-font); color: var(--wbs-ink); outline: 0;
+}
+.wbs-select { appearance: none; padding-right: 36px; cursor: pointer;
+  background: var(--wbs-card) url("../assets/icons/chevron-down.svg") no-repeat right 12px center / 16px 16px; }
+.wbs-select:focus, .wbs-input:focus { border-color: var(--wbs-brand); box-shadow: 0 0 0 3px rgba(0, 125, 197, 0.12); }
+.wbs-select--filter { flex: 0 0 220px; width: 220px; }
+.wbs-create { flex: none; height: 40px; gap: 8px; padding: 0 16px; border-radius: 8px; white-space: nowrap; }
+.wbs-create:hover { background: var(--wbs-brand-dk); }
+
+/* ---------- Table ---------- */
+.wbs-table-wrap { border-radius: 8px; outline: 1px solid var(--wbs-line); outline-offset: -1px; overflow: hidden; }
+.wbs-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.wbs-table th {
+  height: 44px; padding: 0 16px; text-align: left; background: var(--wbs-head-bg); border-bottom: 1px solid var(--wbs-line);
+  font: 600 12px/18px var(--wbs-font); letter-spacing: 0.04em; text-transform: uppercase; color: var(--wbs-ink);
+}
+.wbs-table td {
+  height: 64px; padding: 8px 16px; border-bottom: 1px solid var(--wbs-line); vertical-align: middle;
+  font: 400 14px/20px var(--wbs-font); color: var(--wbs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wbs-table tbody tr:last-child td { border-bottom: 0; }
+.wbs-table tbody tr:hover td { background: rgba(0, 125, 197, 0.03); }
+.wbs-market { display: block; font-weight: 500; }
+.wbs-market__type { display: block; font-size: 12px; line-height: 16px; color: var(--wbs-muted); }
+.wbs-code { font-family: var(--wbs-mono) !important; font-weight: 600 !important; letter-spacing: 0.02em; }
+
+.wbs-status { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font: 500 12px/16px var(--wbs-font); }
+.wbs-status--active { background: var(--wbs-green-bg); color: var(--wbs-green); }
+.wbs-status--scheduled { background: var(--wbs-sky-bg); color: var(--wbs-sky); }
+.wbs-status--expired { background: var(--wbs-grey-bg); color: var(--wbs-grey); }
+
+.wbs-actions { display: inline-flex; gap: 8px; }
+.wbs-icon-btn {
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--wbs-card); border: 1px solid var(--wbs-line); border-radius: 8px;
+}
+.wbs-icon-btn:hover { border-color: var(--wbs-brand); }
+.wbs-icon-btn[data-action="delete"]:hover { border-color: var(--wbs-red); background: var(--wbs-red-bg); }
+
+.wbs-empty { padding: 32px 16px; text-align: center; font: 400 14px/20px var(--wbs-font); color: var(--wbs-muted); }
+.wbs-count { font: 400 13px/18px var(--wbs-font); color: var(--wbs-muted); }
+
+/* ---------- Dialogs ---------- */
+.wbs-dialog {
+  width: min(720px, calc(100vw - 48px)); max-height: calc(100vh - 48px); padding: 0; margin: auto;
+  background: var(--wbs-card); border: 0; border-radius: 12px; color: var(--wbs-ink);
+  box-shadow: 0 24px 48px rgba(16, 24, 40, 0.18);
+}
+.wbs-dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+.wbs-form { display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
+.wbs-dialog__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--wbs-line); }
+.wbs-dialog__title { font: 500 20px/28px "Poppins", sans-serif; color: var(--wbs-ink); }
+.wbs-dialog__crumb { margin-top: 2px; font: 400 13px/18px "Noto Sans", sans-serif; color: var(--wbs-muted); }
+.wbs-dialog__close { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+.wbs-dialog__close:hover { background: var(--wbs-note-bg); }
+.wbs-dialog__body { display: flex; flex-direction: column; gap: 20px; padding: 20px 24px 24px; overflow-y: auto; }
+.wbs-dialog__foot { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--wbs-line); }
+
+.wbs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wbs-label { font: 600 14px/20px "Noto Sans", sans-serif; color: var(--wbs-ink); }
+.wbs-req { color: var(--wbs-red); }
+.wbs-dialog .wbs-select, .wbs-dialog .wbs-input { height: 44px; border-color: var(--wbs-line); color: var(--wbs-ink); background-color: var(--wbs-card); }
+.wbs-dialog .wbs-select:focus, .wbs-dialog .wbs-input:focus { border-color: var(--wbs-brand); }
+.wbs-input--code { font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.wbs-input--code::placeholder { font-weight: 400; color: var(--wbs-muted); opacity: 0.8; }
+.wbs-dialog .is-invalid, .wbs-dialog .is-invalid:focus { border-color: var(--wbs-red); box-shadow: 0 0 0 3px rgba(214, 44, 44, 0.12); }
+.wbs-hint-row { display: flex; justify-content: space-between; gap: 16px; }
+.wbs-hint, .wbs-counter { font: 400 12px/16px "Noto Sans", sans-serif; color: var(--wbs-muted); }
+.wbs-counter { flex: none; font-variant-numeric: tabular-nums; }
+.wbs-counter.is-ok { color: var(--wbs-green); }
+.wbs-error { font: 500 12px/16px "Noto Sans", sans-serif; color: var(--wbs-red); }
+.wbs-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.wbs-note { padding: 12px 16px; border-radius: 8px; background: var(--wbs-note-bg); font: 400 13px/20px "Noto Sans", sans-serif; color: var(--wbs-muted); }
+
+.wbs-btn {
+  min-width: 96px; height: 40px; padding: 0 18px; border-radius: 8px;
+  border: 1px solid var(--wbs-line); background: var(--wbs-card);
+  font: 500 14px/20px "Poppins", sans-serif; color: var(--wbs-ink);
+}
+.wbs-btn:hover { border-color: var(--wbs-brand); }
+.wbs-btn--primary { background: var(--wbs-brand); border-color: var(--wbs-brand); color: #fff; }
+.wbs-btn--primary:hover { filter: brightness(0.92); }
+.wbs-btn--danger { min-width: 72px; background: var(--wbs-red); border-color: var(--wbs-red); color: #fff; }
+.wbs-btn--danger:hover { border-color: var(--wbs-red); filter: brightness(0.92); }
+
+.wbs-dialog--confirm { width: min(480px, calc(100vw - 48px)); }
+.wbs-confirm { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 24px 20px; }
+.wbs-confirm__mark {
+  width: 52px; height: 52px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--wbs-red-bg); color: var(--wbs-red); font: 700 24px/1 "Poppins", sans-serif;
+}
+.wbs-confirm__title { font: 500 18px/26px "Poppins", sans-serif; color: var(--wbs-ink); }
+.wbs-confirm__text { font: 400 14px/22px "Noto Sans", sans-serif; color: var(--wbs-muted); }
+.wbs-confirm__text strong { font-weight: 600; color: var(--wbs-ink); }
+
+.wbs-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%);
+  padding: 10px 16px; border-radius: 8px; background: #1f2a37; color: #fff;
+  font: 500 13px/18px "Noto Sans", sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
