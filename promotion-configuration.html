@@ -94,10 +94,12 @@
           <section class="pcf-section" data-section="scope" aria-labelledby="pcf-scope-title">
             <h2 class="pcf-section__title" id="pcf-scope-title"><span class="pcf-step" aria-hidden="true">1</span>Scope</h2>
             <div class="pcf-group">
-              <span class="pcf-label" id="cfg-ctype-label">Select Customer Type <b>*</b></span>
-              <div class="pcf-segment" role="radiogroup" aria-labelledby="cfg-ctype-label">
-                <label class="pcf-pill"><input type="radio" name="customer-type" value="nsc" checked>NSC</label>
-                <label class="pcf-pill"><input type="radio" name="customer-type" value="importer">Importers</label>
+              <!-- Customer Type is chosen in the New Promotion dialog (?customer=), so here it is a read-only tag
+                   (Muthu, 2026-12-17). The radios stay, disabled, so the scope logic keeps reading the checked one. -->
+              <span class="pcf-label" id="cfg-ctype-label">Customer Type</span>
+              <div class="pcf-segment pcf-segment--readonly" aria-labelledby="cfg-ctype-label">
+                <label class="pcf-pill"><input type="radio" name="customer-type" value="nsc" checked disabled>NSC</label>
+                <label class="pcf-pill"><input type="radio" name="customer-type" value="importer" disabled>Importers</label>
               </div>
             </div>
             <div class="pcf-cols">
@@ -123,7 +125,7 @@
               </div>
             </div>
             <label class="cfg-check"><input type="checkbox" checked><span class="cfg-check__box"><img src="assets/icons/check.svg" width="16" height="16" alt=""></span>Apply Same Configuration to all markets</label>
-            <p class="pcf-note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M12 11v6M12 7.5v.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Customer codes:</b> all customer codes are applicable for this promotion.</span></p>
+            <p class="pcf-note" id="cfg-codes-note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M12 11v6M12 7.5v.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Customer codes:</b> all customer codes are applicable for this promotion.</span></p>
           </section>
 
           <!-- 2 Products: applicability as two option cards, optional brand -->

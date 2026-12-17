@@ -74,6 +74,9 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
       market.innerHTML = '';
       market.add(new Option(m.placeholder, ''));
       m.list.forEach(function (name) { market.add(new Option(name)); });
+      // The "all customer codes are applicable" note is for NSC only (Muthu, 2026-12-17)
+      var note = document.getElementById('cfg-codes-note');
+      if (note) note.hidden = r.value === 'importer';
       // Customer Code applies to Importers only: hidden, cleared and not required for NSC
       var group = document.getElementById('cfg-customer-group');
       var cc = document.getElementById('cfg-customer');

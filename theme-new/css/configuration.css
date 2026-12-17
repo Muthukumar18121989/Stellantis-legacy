@@ -692,3 +692,10 @@ th .fam-id { gap: 10px; }
 .pcf-progress__bar { width: 120px; height: 6px; border-radius: 999px; background: var(--c-ink-tint2); overflow: hidden; }
 .pcf-progress__bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--c-green); transition: width .3s; }
 .pcf-footer .btn-outline, .pcf-footer .btn-next { height: 40px; padding: 0 20px; font-size: 15px; }
+
+/* Customer Type read-only tag (Muthu, 2026-12-17): only the type chosen in the New Promotion dialog, no radio */
+.pcf-segment--readonly .pcf-pill { cursor: default; }
+.pcf-segment--readonly .pcf-pill:not(:has(input:checked)) { display: none; }
+.pcf-segment--readonly .pcf-pill input { display: none; }
+.pcf-segment--readonly .pcf-pill:has(input:checked) { height: 28px; padding: 0 12px; border-radius: var(--rad-pill, 999px); box-shadow: none; font-weight: 600; }
+.pcf-note[hidden] { display: none; }
