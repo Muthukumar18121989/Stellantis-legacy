@@ -347,3 +347,30 @@ td .promos__id { gap: 8px; }
 /* Let the Promotion Type list and the Simulation Type tooltips show past the dialog edge instead of scrolling inside it */
 dialog.new-promo[open] { overflow: visible; }
 .combo__field .combo__input { height: 100%; padding: 0; border: 0 !important; border-radius: 0; box-shadow: none !important; background: transparent !important; }
+/* New Promotion mandatory fields (Muthu's reference image, 2026-12-17): Customer Type select first, Promotion Type
+   greyed until it is chosen, red asterisks, hint + disabled Create Promotion until all three are filled */
+.new-promo__label { width: 132px; gap: 4px; }
+.new-promo__label .req { font-weight: 800; color: var(--c-red); }
+.new-promo__footer { align-items: center; gap: 16px; }
+.new-promo__hint { margin: 0 auto 0 0; font: 400 13px/18px var(--font); color: var(--c-muted); }
+.new-promo__hint.is-hidden { visibility: hidden; }
+.btn-create:disabled, .btn-create:disabled:hover { background: color-mix(in srgb, var(--c-brand) 38%, var(--c-card)); color: var(--c-on-brand); cursor: not-allowed; box-shadow: none; transform: none; }
+.new-promo .text-input::placeholder { color: var(--c-muted); }
+.new-promo .text-input:focus { border-color: var(--c-gold); box-shadow: 0 0 0 3px var(--c-gold-ring); }
+.combo.is-disabled .combo__field, .combo.is-disabled .combo__field:hover { background: var(--c-ink-tint2); border-color: var(--c-line2); cursor: not-allowed; }
+.combo.is-disabled .combo__input, .combo.is-disabled .combo__toggle { cursor: not-allowed; }
+.combo.is-disabled .combo__search, .combo.is-disabled .combo__toggle img { opacity: .55; }
+.np-select { position: relative; flex: 1; min-width: 0; display: flex; }
+.np-select::after {
+  content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; margin-top: -5px; pointer-events: none;
+  border-right: 1.5px solid var(--c-ink); border-bottom: 1.5px solid var(--c-ink); transform: rotate(45deg);
+}
+.np-select__input {
+  flex: 1; min-width: 0; height: var(--control-h); padding: 0 34px 0 11px; outline: 0; appearance: none; cursor: pointer;
+  background: var(--c-card); border: 1px solid var(--c-line2); border-radius: var(--rad-sm);
+  font: 400 13px/20px var(--font); letter-spacing: 0.042px; color: var(--c-ink);
+}
+.np-select__input:hover { border-color: var(--c-gold); }
+.np-select__input:focus { border-color: var(--c-gold); box-shadow: 0 0 0 3px var(--c-gold-ring); }
+.np-select__input.is-placeholder { color: var(--c-muted); }
+.np-select__input option { color: var(--c-ink); }

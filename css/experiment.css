@@ -140,12 +140,17 @@ td .promos__id { gap: 8px; }
 .new-promo__row { display: flex; align-items: center; gap: 40px; }
 .new-promo__label { display: flex; align-items: center; width: 106px; height: 32px; flex: none; font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #323436; white-space: nowrap; }
 .new-promo__label--wide { width: 109px; }
+.new-promo__label { width: 132px; gap: 4px; font-weight: 600; } /* room for the mandatory marker (2026-12-17) */
+.new-promo__label .req { font-weight: 600; color: #d92d20; }
 .new-promo__radios { display: flex; align-items: center; gap: 16px; width: 481px; height: 32px; }
 .radio { display: flex; align-items: center; gap: 8px; font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #323436; white-space: nowrap; }
 .radio input { width: 16px; height: 16px; flex: none; margin: 0; appearance: none; border-radius: 100px; background: #f2f4f6; border: 1px solid #bfe0f5; }
 .radio input:checked { border: 0; background: radial-gradient(circle, #fff 0 3px, #007dc5 3px); }
 .radio--disabled { color: #c9ccce; }
-.new-promo__footer { display: flex; justify-content: flex-end; }
+.new-promo__footer { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.new-promo__hint { margin: 0 auto 0 0; font: 400 13px/18px "Noto Sans", sans-serif; letter-spacing: 0.036px; color: #57595b; }
+.new-promo__hint.is-hidden { visibility: hidden; }
+.btn-create:disabled { background: #9fb3c8; color: #fff; cursor: not-allowed; }
 .btn-create { display: flex; align-items: center; justify-content: center; padding: 8px 16px; background: #007dc5; border-radius: 8px; font: 500 16px/24px "Poppins", sans-serif; letter-spacing: 0.032px; color: #fff; white-space: nowrap; }
 
 .text-input {
@@ -154,6 +159,8 @@ td .promos__id { gap: 8px; }
   font: 400 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436;
 }
 .text-input::placeholder { color: #323436; opacity: 1; }
+.new-promo .text-input::placeholder { color: #727476; }
+.new-promo .text-input:focus { border-color: #007dc5; box-shadow: 0 0 0 2px rgba(0, 125, 197, 0.12); }
 
 /* Dropdown: trigger = Figma "DropDown_Template-CampaignGoal" Default, open list = its "Dropdown" variant */
 .select { position: relative; flex: 1; min-width: 0; }
@@ -210,6 +217,26 @@ td .promos__id { gap: 8px; }
 .combo__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436; }
 .combo__desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/16px "Noto Sans", sans-serif; color: #727476; }
 .combo__empty { padding: 10px 12px; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
+/* Greyed until Customer Type is chosen (reference image 2026-12-17) */
+.combo.is-disabled .combo__field { background: #eceff3; border-color: #d3dae2; cursor: not-allowed; }
+.combo.is-disabled .combo__input, .combo.is-disabled .combo__toggle { cursor: not-allowed; }
+.combo.is-disabled .combo__input::placeholder { color: #727476; }
+.combo.is-disabled .combo__search, .combo.is-disabled .combo__toggle img { opacity: .55; }
+
+/* Customer Type: native select styled like the dialog's text field */
+.np-select { position: relative; flex: 1; min-width: 0; display: flex; }
+.np-select::after {
+  content: ""; position: absolute; right: 12px; top: 50%; width: 8px; height: 8px; margin-top: -6px; pointer-events: none;
+  border-right: 2px solid #323436; border-bottom: 2px solid #323436; transform: rotate(45deg);
+}
+.np-select__input {
+  flex: 1; min-width: 0; height: 32px; padding: 0 36px 0 11px; outline: 0; appearance: none; cursor: pointer;
+  background: #fff; border: 1px solid #bfe0f5; border-radius: 6px;
+  font: 400 14px/20px "Poppins", sans-serif; letter-spacing: 0.042px; color: #323436;
+}
+.np-select__input:focus { border-color: #007dc5; box-shadow: 0 0 0 2px rgba(0, 125, 197, 0.12); }
+.np-select__input.is-placeholder { color: #57595b; }
+.np-select__input option { color: #323436; }
 
 /* Simulation type under the dialog title (Muthu, 2026-12-11): What-if is the only type, so it is shown as context
    (tag + one-line description), not as a one-option radio. */

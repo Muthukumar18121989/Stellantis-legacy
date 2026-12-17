@@ -84,6 +84,9 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
       market.dispatchEvent(new Event('change', { bubbles: true }));
     });
   });
+  // Customer Type chosen in the New Promotion dialog (?customer=nsc|importer) preselects the pill.
+  var fromDialog = document.querySelector('input[name="customer-type"][value="' + new URLSearchParams(location.search).get('customer') + '"]');
+  if (fromDialog && !fromDialog.checked) { fromDialog.checked = true; fromDialog.dispatchEvent(new Event('change', { bubbles: true })); }
 })();
 
 // Section progress: a section's number turns into a check once its required fields are filled,
