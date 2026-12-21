@@ -211,156 +211,162 @@
       </div>
 
       <div class="rp-panel aa" id="rp-panel-advanced" role="tabpanel" hidden>
-      <!-- Filters (Muthu's reference image, 2026-12-21) -->
-      <section class="aa-card aa-filters" aria-labelledby="aa-filters-title">
-        <h2 class="aa-filters__title"><span id="aa-filters-title">Filters</span><span class="aa-filters__hint">Applies to all analyses on this page</span></h2>
-        <div class="aa-filters__row">
-          <div class="aa-field aa-field--market">
-            <span class="aa-field__label" id="aa-market-label">Market</span>
-            <div class="aa-multi" data-aa-multi>
-              <button class="aa-input aa-multi__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="aa-market-label"><span class="aa-multi__value">4 markets selected</span><span class="aa-multi__caret" aria-hidden="true">&#9662;</span></button>
-              <div class="aa-multi__menu" hidden>
-                <label><input type="checkbox" value="Germany" checked>Germany</label>
-                <label><input type="checkbox" value="France" checked>France</label>
-                <label><input type="checkbox" value="Italy" checked>Italy</label>
-                <label><input type="checkbox" value="Spain" checked>Spain</label>
+      <!-- Filters (Muthu's reference image, 2026-12-21), built from the legacy filter bar, field and select parts -->
+      <section class="rp-filters rp-filters--aa" aria-label="Filters">
+        <p class="rp-filters__head"><span class="rp-title__text">Filters</span><span class="rp-title__note">Applies to all analyses on this page</span></p>
+        <div class="rp-filters__row">
+          <div class="field aa-f-market">
+            <span class="field__label" id="aa-market-label">Market</span>
+            <div class="fa-combo" data-aa-multi>
+              <button class="field__control aa-multi__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="aa-market-label"><span class="field__value field__value--noto aa-multi__value">4 markets selected</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+              <div class="fa-combo__popup" hidden>
+                <ul class="fa-combo__list">
+                  <li><label class="fa-combo__option aa-multi__option"><input class="rp-checkbox" type="checkbox" value="Germany" checked>Germany</label></li>
+                  <li><label class="fa-combo__option aa-multi__option"><input class="rp-checkbox" type="checkbox" value="France" checked>France</label></li>
+                  <li><label class="fa-combo__option aa-multi__option"><input class="rp-checkbox" type="checkbox" value="Italy" checked>Italy</label></li>
+                  <li><label class="fa-combo__option aa-multi__option"><input class="rp-checkbox" type="checkbox" value="Spain" checked>Spain</label></li>
+                </ul>
               </div>
             </div>
           </div>
-          <label class="aa-field aa-field--family">
-            <span class="aa-field__label">Product family</span>
-            <select class="aa-input"><option>Brakes</option><option>Filters</option><option>Lubricants</option><option>Suspension</option><option>Wipers</option></select>
+          <div class="field aa-f-family">
+            <span class="field__label">Product family</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Product family"><option>Brakes</option><option>Filters</option><option>Lubricants</option><option>Suspension</option><option>Wipers</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+          <label class="field aa-f-part">
+            <span class="field__label">Part</span>
+            <span class="field__control"><input class="field__value field__value--noto aa-input" type="text" value="OF-10492 · Oil Filter Spin-On"></span>
           </label>
-          <label class="aa-field aa-field--part">
-            <span class="aa-field__label">Part</span>
-            <input class="aa-input" type="text" value="OF-10492 · Oil Filter Spin-On">
-          </label>
-          <div class="aa-field aa-field--period">
-            <span class="aa-field__label" id="aa-period-label">Period</span>
-            <div class="aa-input aa-period" role="group" aria-labelledby="aa-period-label">
-              <input type="month" value="2023-01" aria-label="From month"><span class="aa-period__to">to</span><input type="month" value="2026-04" aria-label="To month">
+          <div class="field aa-f-period">
+            <span class="field__label" id="aa-period-label">Period</span>
+            <div class="aa-period" role="group" aria-labelledby="aa-period-label">
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2023-01" aria-label="From month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
+              <span class="field__label">to</span>
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2026-04" aria-label="To month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
             </div>
           </div>
-          <div class="aa-filters__actions">
-            <button class="aa-link" type="button" data-aa-reset>Reset</button>
-            <button class="aa-btn" type="button">Apply</button>
+          <div class="rp-filters__actions">
+            <button class="icon-btn" type="button" aria-label="Reset" data-tooltip="Reset" data-aa-reset><img src="assets/icons/refresh.svg" width="16" height="16" alt=""></button>
+            <button class="rp-btn" type="button">Apply</button>
           </div>
         </div>
       </section>
 
       <!-- Sales Trend vs Forecast -->
-      <section class="aa-card" aria-labelledby="aa-trend-title">
-        <div class="aa-head">
-          <div class="aa-head__text">
-            <h2 class="aa-head__title" id="aa-trend-title">Sales Trend vs Forecast</h2>
-            <p class="aa-head__desc">Monthly actual sales split into promotional and non-promotional, compared with TwinX demand forecast</p>
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Sales Trend vs Forecast</h2>
+            <p class="rp-title__desc"><span>Monthly actual sales split into promotional and non-promotional, compared with TwinX demand forecast</span></p>
           </div>
-          <div class="aa-head__tools">
-            <select class="aa-input aa-head__select" data-aa-trend-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option></select>
-            <div class="aa-seg" role="group" aria-label="Measure">
-              <button type="button" class="is-on" aria-pressed="true" data-aa-measure="units">Units</button>
-              <button type="button" aria-pressed="false" data-aa-measure="revenue">Revenue (€)</button>
+          <div class="rp-title__tools">
+            <span class="field__control field__control--select aa-tool-select"><select class="field__select field__value--noto" data-aa-trend-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <div class="rp-tabs aa-tabs" role="group" aria-label="Measure">
+              <button class="rp-tab is-active" type="button" aria-pressed="true" data-aa-measure="units">Units</button>
+              <button class="rp-tab" type="button" aria-pressed="false" data-aa-measure="revenue">Revenue (€)</button>
             </div>
           </div>
         </div>
-        <div class="aa-kpis">
-          <div class="aa-kpi"><span class="aa-kpi__label">Total actual sales</span><span class="aa-kpi__value" data-aa-kpi="total"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Promotional share</span><span class="aa-kpi__value" data-aa-kpi="share"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Actual vs forecast</span><span class="aa-kpi__value" data-aa-kpi="vsfc"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Peak month</span><span class="aa-kpi__value" data-aa-kpi="peak"></span></div>
+        <div class="rp-tiles">
+          <div class="rp-tile"><span class="rp-tile__label">Total actual sales</span><span class="rp-tile__value" data-aa-kpi="total"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Promotional share</span><span class="rp-tile__value" data-aa-kpi="share"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Actual vs forecast</span><span class="rp-tile__value" data-aa-kpi="vsfc"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Peak month</span><span class="rp-tile__value" data-aa-kpi="peak"></span></div>
         </div>
-        <div class="aa-chart aa-chart--trend" data-aa-chart="trend" role="img" aria-label="Monthly promotional and non-promotional sales with demand forecast, January 2023 to April 2026"></div>
-        <ul class="aa-legend">
-          <li><span class="aa-key aa-key--promo"></span>Promotional sales</li>
-          <li><span class="aa-key aa-key--nonpromo"></span>Non-promotional sales</li>
-          <li><span class="aa-key aa-key--forecast"></span>Demand forecast (total)</li>
-          <li><span class="aa-key aa-key--active"></span>Month with active promotion</li>
-        </ul>
+        <div class="aa-chart" data-aa-chart="trend" role="img" aria-label="Monthly promotional and non-promotional sales with demand forecast, January 2023 to April 2026"></div>
+        <div class="trend-graph__legend">
+          <span><i class="trend-graph__key"></i>Promotional sales</span>
+          <span><i class="trend-graph__key trend-graph__key--non"></i>Non-promotional sales</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--forecast"></i>Demand forecast (total)</span>
+          <span><i class="trend-graph__key aa-key--active"></i>Month with active promotion</span>
+        </div>
       </section>
 
       <!-- Price Elasticity (Price vs Volume) -->
-      <section class="aa-card" aria-labelledby="aa-el-title">
-        <div class="aa-head">
-          <div class="aa-head__text">
-            <h2 class="aa-head__title" id="aa-el-title">Price Elasticity (Price vs Volume)</h2>
-            <p class="aa-head__desc">Comparison of elasticity between promotional and non-promotional periods</p>
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Price Elasticity (Price vs Volume)</h2>
+            <p class="rp-title__desc"><span>Comparison of elasticity between promotional and non-promotional periods</span></p>
           </div>
-          <div class="aa-head__tools">
-            <select class="aa-input aa-head__select" data-aa-el-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option selected>Spain</option></select>
-            <span class="aa-tag">Illustrative values</span>
+          <div class="rp-title__tools">
+            <span class="field__control field__control--select aa-tool-select"><select class="field__select field__value--noto" data-aa-el-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option selected>Spain</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <span class="rp-badge rp-badge--medium">Illustrative values</span>
           </div>
         </div>
-        <ul class="aa-legend aa-legend--right">
-          <li><span class="aa-key aa-key--organic"></span>Organic (non-promotional)</li>
-          <li><span class="aa-key aa-key--promoline"></span>Promo</li>
-          <li><span class="aa-key aa-key--flat"></span>Response flattens</li>
-        </ul>
-        <div class="aa-chart aa-chart--el" data-aa-chart="elasticity" role="img" aria-label="Volume change against price change for organic and promotional sales"></div>
+        <div class="trend-graph__legend aa-legend--right">
+          <span><i class="trend-graph__key aa-key--line aa-key--organic"></i>Organic (non-promotional)</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--promoline"></i>Promo</span>
+          <span><i class="trend-graph__key aa-key--flat"></i>Response flattens</span>
+        </div>
+        <div class="aa-chart" data-aa-chart="elasticity" role="img" aria-label="Volume change against price change for organic and promotional sales"></div>
       </section>
 
       <!-- Seasonality by Market -->
-      <section class="aa-card" aria-labelledby="aa-season-title">
-        <div class="aa-head">
-          <div class="aa-head__text">
-            <h2 class="aa-head__title" id="aa-season-title">Seasonality by Market</h2>
-            <p class="aa-head__desc">Monthly sales compared with an average month over the selected period. Green = stronger than usual demand, red = weaker.</p>
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Seasonality by Market</h2>
+            <p class="rp-title__desc"><span>Monthly sales compared with an average month over the selected period. Green = stronger than usual demand, red = weaker.</span></p>
           </div>
-          <span class="aa-head__note">Period: Jan 2023 – Apr 2026</span>
+          <span class="rp-title__note">Period: Jan 2023 – Apr 2026</span>
         </div>
-        <div class="aa-heat-wrap">
-          <table class="aa-heat" data-aa-heat>
+        <div class="rp-aa-wrap aa-table-wrap">
+          <table class="rp-aa-table aa-heat" data-aa-heat>
+            <colgroup><col style="width:14%"><col span="12"></colgroup>
             <thead><tr><th scope="col">Market</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
         <div class="aa-heat-foot">
-          <span class="aa-scale">Weaker than average<span class="aa-scale__bar"></span>Stronger than average</span>
-          <span>Select a market to see its year-by-year detail</span>
+          <span class="trend-graph__legend"><span>Weaker than average<i class="aa-scale"></i>Stronger than average</span></span>
+          <span class="rp-title__note">Select a market to see its year-by-year detail</span>
         </div>
-        <div class="aa-sub">
-          <div class="aa-head__text aa-head__text--sub">
-            <h3 class="aa-head__title" data-aa-season-title>Spain – monthly pattern by year</h3>
-            <p class="aa-head__desc">Each line is one year within the selected period. 0% = average month for that year.</p>
-          </div>
-          <div class="aa-chart aa-chart--season" data-aa-chart="season" role="img" aria-label="Monthly sales against the yearly average, one line per year"></div>
-          <ul class="aa-legend">
-            <li><span class="aa-key aa-key--y2023"></span>2023</li>
-            <li><span class="aa-key aa-key--y2024"></span>2024</li>
-            <li><span class="aa-key aa-key--y2025"></span>2025</li>
-            <li><span class="aa-key aa-key--y2026"></span>2026 (Jan–Apr)</li>
-          </ul>
+        <div class="rp-title rp-title--desc">
+          <h3 class="rp-title__text" data-aa-season-title>Spain – monthly pattern by year</h3>
+          <p class="rp-title__desc"><span>Each line is one year within the selected period. 0% = average month for that year.</span></p>
+        </div>
+        <div class="aa-chart" data-aa-chart="season" role="img" aria-label="Monthly sales against the yearly average, one line per year"></div>
+        <div class="trend-graph__legend">
+          <span><i class="trend-graph__key aa-key--line aa-key--y2023"></i>2023</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--y2024"></i>2024</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--y2025"></i>2025</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--y2026"></i>2026 (Jan–Apr)</span>
         </div>
       </section>
 
       <!-- Cannibalisation Analysis -->
-      <section class="aa-card" aria-labelledby="aa-can-title">
-        <div class="aa-head">
-          <div class="aa-head__text">
-            <h2 class="aa-head__title" id="aa-can-title">Cannibalisation Analysis</h2>
-            <p class="aa-head__desc">For completed promotions of the selected part: how much of the uplift was taken from related parts instead of being new demand</p>
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Cannibalisation Analysis</h2>
+            <p class="rp-title__desc"><span>For completed promotions of the selected part: how much of the uplift was taken from related parts instead of being new demand</span></p>
           </div>
-          <div class="aa-head__tools">
-            <select class="aa-input aa-head__select aa-head__select--wide" data-aa-can-promo aria-label="Completed promotion">
+          <div class="rp-title__tools">
+            <span class="field__control field__control--select aa-tool-select aa-tool-select--wide"><select class="field__select field__value--noto" data-aa-can-promo aria-label="Completed promotion">
               <option value="0">PR-2026-0412 · Germany · 01–31 Mar 2026 (completed)</option>
               <option value="1">PR-2025-1187 · France · 01–30 Sep 2025 (completed)</option>
-            </select>
-            <span class="aa-tag">Illustrative values</span>
+            </select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <span class="rp-badge rp-badge--medium">Illustrative values</span>
           </div>
         </div>
-        <div class="aa-kpis">
-          <div class="aa-kpi"><span class="aa-kpi__label">Gross promo uplift</span><span class="aa-kpi__value" data-aa-can="gross"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Cannibalised from related parts</span><span class="aa-kpi__value is-neg" data-aa-can="cann"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Net incremental volume</span><span class="aa-kpi__value is-pos" data-aa-can="net"></span></div>
-          <div class="aa-kpi"><span class="aa-kpi__label">Cannibalisation rate</span><span class="aa-kpi__value" data-aa-can="rate"></span></div>
+        <div class="rp-tiles">
+          <div class="rp-tile"><span class="rp-tile__label">Gross promo uplift</span><span class="rp-tile__value" data-aa-can="gross"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Cannibalised from related parts</span><span class="rp-tile__value is-behind" data-aa-can="cann"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Net incremental volume</span><span class="rp-tile__value is-ahead" data-aa-can="net"></span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Cannibalisation rate</span><span class="rp-tile__value" data-aa-can="rate"></span></div>
         </div>
         <div class="aa-can">
-          <div class="aa-chart aa-chart--fall" data-aa-chart="waterfall" role="img" aria-label="Baseline, gross uplift, cannibalised volume and net result"></div>
+          <div class="aa-chart" data-aa-chart="waterfall" role="img" aria-label="Baseline, gross uplift, cannibalised volume and net result"></div>
           <div class="aa-can__side">
-            <table class="aa-table">
-              <thead><tr><th scope="col">Affected part</th><th scope="col">Relation</th><th scope="col" class="aa-num">Expected</th><th scope="col" class="aa-num">Actual</th><th scope="col" class="aa-num">Change</th></tr></thead>
-              <tbody data-aa-can-rows></tbody>
-            </table>
-            <p class="aa-can__note">Expected = baseline volume without promotion (from TwinX forecast). Complementary parts with uplift ("halo effect") are shown but not deducted.</p>
+            <div class="rp-aa-wrap aa-table-wrap">
+              <table class="rp-aa-table aa-parts">
+                <colgroup><col style="width:33%"><col style="width:29%"><col style="width:13%"><col style="width:12%"><col style="width:13%"></colgroup>
+                <thead><tr><th scope="col">Affected part</th><th scope="col">Relation</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+                <tbody data-aa-can-rows></tbody>
+              </table>
+            </div>
+            <p class="rp-title__desc aa-note"><span>Expected = baseline volume without promotion (from TwinX forecast). Complementary parts with uplift ("halo effect") are shown but not deducted.</span></p>
           </div>
         </div>
       </section>

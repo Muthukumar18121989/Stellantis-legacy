@@ -2,7 +2,7 @@
 // Figma prototype). The header checkbox ticks or clears every section. The tabs switch between the Promotions and
 // Advanced Analytics panels.
 (function () {
-  var tabs = document.querySelectorAll('.rp-tab');
+  var tabs = document.querySelectorAll('.rp-tabs[role="tablist"] .rp-tab');
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {

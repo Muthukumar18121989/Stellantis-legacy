@@ -44,7 +44,7 @@
   /* ---------------- Filters: market multi-select, Reset ---------------- */
   var multi = root.querySelector('[data-aa-multi]');
   var multiBtn = multi.querySelector('.aa-multi__btn');
-  var multiMenu = multi.querySelector('.aa-multi__menu');
+  var multiMenu = multi.querySelector('.fa-combo__popup');
   function multiLabel() {
     var on = multiMenu.querySelectorAll('input:checked');
     multi.querySelector('.aa-multi__value').textContent =
@@ -59,8 +59,12 @@
   multiMenu.addEventListener('click', function (e) { e.stopPropagation(); });
   multiMenu.addEventListener('change', multiLabel);
   document.addEventListener('click', function () { multiMenu.hidden = true; multiBtn.setAttribute('aria-expanded', 'false'); });
-  var filterDefaults = Array.prototype.map.call(root.querySelectorAll('.aa-filters input, .aa-filters select'), function (f) {
+  var filterDefaults = Array.prototype.map.call(root.querySelectorAll('.rp-filters--aa input, .rp-filters--aa select'), function (f) {
     return [f, f.type === 'checkbox' ? f.checked : f.value];
+  });
+  // period fields: a click anywhere on the field opens the month picker
+  root.querySelectorAll('.aa-period .field__control').forEach(function (f) {
+    f.addEventListener('click', function () { var i = f.querySelector('input'); if (i.showPicker) try { i.showPicker(); } catch (e) { i.focus(); } });
   });
   root.querySelector('[data-aa-reset]').addEventListener('click', function () {
     filterDefaults.forEach(function (d) { if (d[0].type === 'checkbox') d[0].checked = d[1]; else d[0].value = d[1]; });
@@ -105,8 +109,8 @@
     root.querySelector('[data-aa-kpi="share"]').textContent = (promo / total * 100).toFixed(1) + '%';
     var vsEl = root.querySelector('[data-aa-kpi="vsfc"]');
     vsEl.textContent = signed(vs, 1) + '%';
-    vsEl.classList.toggle('is-pos', vs >= 0);
-    vsEl.classList.toggle('is-neg', vs < 0);
+    vsEl.classList.toggle('is-ahead', vs >= 0);
+    vsEl.classList.toggle('is-behind', vs < 0);
     root.querySelector('[data-aa-kpi="peak"]').innerHTML = peak.full + ' <small>' + (rev ? money(val(peak.total)) : fmt(peak.total) + ' units') + '</small>';
 
     var c = svgFor(root.querySelector('[data-aa-chart="trend"]'), 440);
@@ -122,7 +126,7 @@
     });
     for (var g = 0; g <= 4; g++) {
       var gv = step * g, gy = y(gv);
-      el('line', { x1: m.l, x2: m.l + pw, y1: gy, y2: gy, stroke: cssVar('--aa-grid') }, c.svg);
+      el('line', { x1: m.l, x2: m.l + pw, y1: gy, y2: gy, stroke: cssVar(g ? '--aa-grid' : '--aa-axis') }, c.svg);
       var lbl = rev ? '\u20ac' + Math.round(gv / 1000) + 'k' : (gv === 0 ? '0' : (gv / 1000) + 'k');
       text(c.svg, m.l - 10, gy + 5, lbl, { 'text-anchor': 'end', class: 'aa-svg__tick' });
     }
@@ -154,7 +158,7 @@
     b.addEventListener('click', function () {
       trend.measure = b.dataset.aaMeasure;
       root.querySelectorAll('[data-aa-measure]').forEach(function (o) {
-        o.classList.toggle('is-on', o === b);
+        o.classList.toggle('is-active', o === b);
         o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
       });
       drawTrend();
@@ -171,9 +175,9 @@
     var m = { l: 78, r: 22, t: 10, b: 76 }, pw = c.w - m.l - m.r, ph = c.h - m.t - m.b;
     var x = function (v) { return m.l + (v + 40) / 60 * pw; };
     var y = function (v) { return m.t + (60 - v) / 120 * ph; };
-    el('rect', { x: x(-40), y: m.t, width: x(sat) - x(-40), height: ph, fill: cssVar('--aa-flat') }, c.svg);
+    el('rect', { x: x(-40), y: m.t, width: x(sat) - x(-40), height: ph, fill: cssVar('--aa-flat'), stroke: cssVar('--aa-flat-line'), 'stroke-dasharray': '8 8' }, c.svg);
     for (var g = -60; g <= 60; g += 20) {
-      el('line', { x1: m.l, x2: m.l + pw, y1: y(g), y2: y(g), stroke: g === 0 ? cssVar('--aa-zero') : cssVar('--aa-grid'), 'stroke-width': g === 0 ? 1.5 : 1 }, c.svg);
+      el('line', { x1: m.l, x2: m.l + pw, y1: y(g), y2: y(g), stroke: g === 0 ? cssVar('--aa-axis') : cssVar('--aa-grid'), 'stroke-width': g === 0 ? 1.5 : 1 }, c.svg);
       text(c.svg, m.l - 10, y(g) + 5, (g > 0 ? '+' : '') + g + '%', { 'text-anchor': 'end', class: 'aa-svg__tick' });
     }
     for (var xv = -40; xv <= 20; xv += 10) {
@@ -226,12 +230,19 @@
     });
     return out;
   }
-  function hex(c) { c = c.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function rgb(c) {
+    var probe = document.createElement('span');
+    probe.style.color = c;
+    document.body.appendChild(probe);
+    var m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
+    probe.remove();
+    return m.slice(0, 3).map(Number);
+  }
   function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
   var season = 'Spain';
   function buildHeat() {
     var body = root.querySelector('[data-aa-heat] tbody');
-    var negL = hex(cssVar('--aa-heat-neg-lt')), negS = hex(cssVar('--aa-heat-neg')), posL = hex(cssVar('--aa-heat-pos-lt')), posS = hex(cssVar('--aa-heat-pos'));
+    var negL = rgb(cssVar('--aa-red-lt')), negS = rgb(cssVar('--aa-red')), posL = rgb(cssVar('--aa-green-lt')), posS = rgb(cssVar('--aa-green'));
     body.textContent = '';
     Object.keys(HEAT).forEach(function (mk) {
       var tr = document.createElement('tr');
@@ -239,11 +250,11 @@
       th.scope = 'row';
       var btn = document.createElement('button');
       btn.type = 'button';
+      btn.className = 'rp-tab' + (mk === season ? ' is-active' : '');
       btn.textContent = mk;
       btn.setAttribute('aria-pressed', mk === season ? 'true' : 'false');
       btn.addEventListener('click', function () { season = mk; buildHeat(); drawSeason(); });
       th.appendChild(btn);
-      if (mk === season) tr.className = 'is-selected';
       tr.appendChild(th);
       HEAT[mk].forEach(function (v, mi) {
         var td = document.createElement('td');
@@ -305,13 +316,13 @@
     rows.textContent = '';
     d.rows.forEach(function (r) {
       var ch = (r[3] / r[2] - 1) * 100, tr = document.createElement('tr');
-      tr.innerHTML = '<td></td><td></td><td class="aa-num"></td><td class="aa-num"></td><td class="aa-num"></td>';
+      tr.innerHTML = '<td></td><td></td><td></td><td></td><td></td>';
       tr.cells[0].textContent = r[0];
       tr.cells[1].textContent = r[1];
       tr.cells[2].textContent = fmt(r[2]);
       tr.cells[3].textContent = fmt(r[3]);
       tr.cells[4].textContent = signed(ch, 1) + '%';
-      tr.cells[4].className = 'aa-num ' + (ch < 0 ? 'is-neg' : 'is-pos');
+      tr.cells[4].className = ch < 0 ? 'is-behind' : 'is-ahead';
       rows.appendChild(tr);
     });
 
@@ -322,9 +333,9 @@
     var slot = pw / 4, bw = Math.min(slot * 0.67, 132);
     var bars = [
       ['Baseline', 0, d.baseline, '--aa-base', fmt(d.baseline)],
-      ['Gross uplift', d.baseline, d.baseline + d.gross, '--aa-up', '+' + fmt(d.gross)],
-      ['Cannibalised', d.baseline + d.gross - cann, d.baseline + d.gross, '--aa-down', '\u2212' + fmt(cann)],
-      ['Net result', 0, result, '--aa-net', fmt(result)]
+      ['Gross uplift', d.baseline, d.baseline + d.gross, '--aa-promo', '+' + fmt(d.gross)],
+      ['Cannibalised', d.baseline + d.gross - cann, d.baseline + d.gross, '--aa-red', '\u2212' + fmt(cann)],
+      ['Net result', 0, result, '--aa-green', fmt(result)]
     ];
     bars.forEach(function (b, i) {
       var cx = m.l + slot * (i + 0.5);
@@ -341,7 +352,7 @@
     if (root.hidden || !root.clientWidth) return;
     drawTrend(); drawElasticity(); buildHeat(); drawSeason(); drawCann();
   }
-  document.querySelectorAll('.rp-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(drawAll, 0); }); });
+  document.querySelectorAll('.rp-tabs[role="tablist"] .rp-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(drawAll, 0); }); });
   var lastW = 0, pending;
   window.addEventListener('resize', function () {
     clearTimeout(pending);
