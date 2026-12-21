@@ -4,7 +4,7 @@
 // the --aa-* custom properties on .aa (css/reports.css), so the Stellantis New Design theme can recolour them.
 // All values are static sample data; Germany / Spain / PR-2026-0412 match the reference images.
 (function () {
-  var root = document.querySelector('.aa');
+  var root = document.getElementById('rp-panel-advanced');
   if (!root) return;
   var SVGNS = 'http://www.w3.org/2000/svg';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

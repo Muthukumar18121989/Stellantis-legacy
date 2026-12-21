@@ -267,3 +267,117 @@
 .rp-aa-table.aa-parts { min-width: 560px; }
 .rp-aa-table.aa-parts td:last-child, .rp-aa-table.aa-parts th:last-child { text-align: right; }
 .aa-card[hidden] { display: none; }
+
+/* ---------- Promotions tab (Muthu's reference images, 2026-12-21): Filters, Promotion Pipeline, Performance Summary,
+   Promotion Tracking with article rows, article price build-up pane. Reuses .rp-filters/.field, .rp-card/.rp-title--desc,
+   the Stage Tracker step colours, .rp-tiles/.rp-tile, .rp-uplift, .rp-table/.rp-toggle/.rp-bar/.rp-badge, .rp-aa-table,
+   .rp-pager/.pagination and the User Manual pane (.umm-pane, .us-head, .us-close). ---------- */
+/* pipeline: one chevron per stage in the Stage Tracker colours */
+.rp-pipe { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rp-pipe li { flex: 1 1 0; min-width: 0; }
+.rp-pipe__stage {
+  width: 100%; height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 28px 0 24px; text-align: left; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+}
+.rp-pipe li:first-child .rp-pipe__stage { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
+.rp-pipe__stage[disabled] { cursor: default; opacity: 0.55; }
+.rp-pipe__stage.is-selected { box-shadow: inset 0 -3px currentColor; }
+.rp-pipe__count { font: 600 28px/32px var(--font); }
+.rp-pipe__text { display: flex; flex-direction: column; min-width: 0; }
+.rp-pipe__name { font: 600 14px/20px var(--font); color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-pipe__pct { font: 400 12px/18px var(--font); color: var(--c-muted); }
+.rp-pipe__stage.rp-step--edit { background: var(--c-paper); color: var(--c-muted); }
+.rp-pipe__stage.rp-step--clock { background: #fce8e0; color: #f2711c; }
+.rp-pipe__stage.rp-step--checkbox { background: #e0ecfc; color: var(--c-brand); }
+.rp-pipe__stage.rp-step--chart-line { background: #e8e0fc; color: var(--c-brand-lt); }
+.rp-pipe__stage.rp-step--circle-check { background: #e0fce0; color: var(--c-green); }
+.rp-pipe__foot { display: flex; align-items: center; gap: 16px; }
+.rp-pipe__bar { flex: 1; display: flex; height: 8px; border-radius: 1000px; overflow: hidden; background: var(--c-paper); }
+.rp-pipe__bar i.rp-step--checkbox { background: var(--c-brand); }
+.rp-pipe__bar i.rp-step--chart-line { background: var(--c-brand-lt); }
+.rp-pipe__bar i.rp-step--circle-check { background: var(--c-green); }
+.rp-badge--rejected { gap: 6px; height: 28px; padding: 4px 12px; border-radius: 1000px; background: var(--c-card); box-shadow: inset 0 0 0 1px var(--c-red-bg); font-size: 12px; }
+.rp-badge--rejected i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-red); }
+
+/* summary: TO CONFIRM badge in a tile label, sales uplift bar stretched to its tile */
+.rp-tile__label .rp-badge { height: 20px; margin-left: 6px; vertical-align: middle; }
+.rp-uplift.rp-uplift--fluid { width: 100%; height: 44px; margin-top: 4px; }
+.rp-uplift--fluid .rp-uplift__track { width: 100%; }
+.rp-uplift--fluid .rp-uplift__range { left: 0; background: var(--c-gold); }
+.rp-uplift__planned { position: absolute; right: 0; top: -3px; width: 2px; height: 18px; background: var(--c-green); }
+.rp-uplift--fluid .rp-uplift__label { top: 16px; }
+.rp-uplift__label--start { left: 0; text-align: left; }
+.rp-uplift__label--mid { left: 50%; transform: translateX(-50%); }
+.rp-uplift__label--end { right: 0; text-align: right; }
+.rp-uplift__label b { color: var(--c-ink); }
+
+/* tracking table */
+.rp-table-wrap.rp-pt-wrap { height: auto; }
+.rp-pt td { white-space: normal; }
+.rp-pt th { height: 52px; }
+.rp-th-sub { display: block; font-weight: 400; font-size: 10px; line-height: 14px; }
+.rp-two { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.rp-two--end { align-items: flex-end; }
+.rp-two b { color: var(--c-ink); }
+.rp-two small { font: 400 11px/16px var(--font); color: var(--c-muted); }
+.rp-pt .rp-toggle img { transform: rotate(-90deg); transition: transform 0.15s; }
+.rp-pt .rp-toggle[aria-expanded="true"] img { transform: none; }
+.rp-badge--active { background: #e8e0fc; box-shadow: inset 0 0 0 1px var(--c-brand-lt); color: var(--c-brand-lt); }
+.rp-badge--approved { background: #e0ecfc; box-shadow: inset 0 0 0 1px var(--c-brand); color: var(--c-brand); }
+.rp-more { align-self: center; font: 500 11px/16px var(--font); color: var(--c-muted); }
+.rp-muted { color: var(--c-muted); font-weight: 400; }
+.rp-ach { display: flex; align-items: center; gap: 8px; }
+.rp-ach .rp-bar { flex: 1; margin-top: 0; }
+.rp-ach__value { flex: none; min-width: 42px; color: var(--c-ink); }
+.rp-bar__fill.is-warn { background: var(--c-gold); }
+.rp-bar__fill.is-behind { background: var(--c-red); }
+.rp-warn { display: block; margin-top: 4px; font: 500 11px/16px var(--font); color: var(--c-red); }
+.rp-warn-icon { color: var(--c-red); }
+.rp-pts { font-size: 11px; color: var(--c-red); }
+.rp-pt__row.is-open td { background: var(--c-paper); }
+.rp-pt__detail > td { padding: 0 !important; background: var(--c-paper) !important; }
+.rp-pt__inner { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
+.rp-pt__scheme { margin: 0; font: 400 14px/20px var(--font); color: var(--c-ink); }
+.rp-tiles--six .rp-tile { flex-basis: 0; height: auto; min-height: 76px; }
+.rp-tiles--six .rp-tile__value { font-size: 16px; }
+.rp-tiles--six .rp-tile__value small { font-size: 11px; }
+.rp-arts { min-width: 900px; }
+.rp-pt .rp-badge { white-space: nowrap; }
+.rp-pt .rp-badges { flex-wrap: wrap; gap: 6px; }
+.rp-aa-table.rp-arts th, .rp-aa-table.rp-arts td { padding: 6px 10px; text-align: right; white-space: normal; }
+.rp-aa-table.rp-arts th:nth-child(-n+2), .rp-aa-table.rp-arts td:nth-child(-n+2) { text-align: left; }
+.rp-aa-table.rp-arts td:nth-child(9) { text-align: left; }
+.rp-aa-table.rp-arts td { height: 56px; }
+.rp-pt__note { margin: 0; }
+.rp-pt__note span { width: auto; }
+.rp-pt__empty { height: 60px; text-align: center; }
+.rp-link { font: 600 12px/18px var(--font); color: var(--c-brand); white-space: nowrap; cursor: pointer; }
+.rp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* article pane (User Manual pane look) */
+.umm-pane.rp-art { width: 480px; gap: 20px; }
+.rp-art__head { padding-bottom: 14px; border-bottom: 1px solid var(--c-line); }
+.rp-art__head .us-head__title .rp-muted { font-weight: 400; }
+.rp-art__section { display: flex; flex-direction: column; gap: 12px; }
+.rp-title.rp-title--plain { height: auto; margin: 0; justify-content: flex-start; align-items: baseline; gap: 6px; }
+.rp-two b { font-weight: 600; }
+.rp-art__build { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rp-art__build li { display: grid; grid-template-columns: 170px 1fr 76px; align-items: center; gap: 10px; font: 400 13px/20px var(--font); color: var(--c-ink); }
+.rp-art__build li > :last-child { text-align: right; }
+.rp-art__build .rp-bar { margin-top: 0; height: 12px; }
+.rp-art__build .rp-bar__fill { height: 12px; background: #9fb5cc; }
+.rp-art__price .rp-art__label { font-weight: 600; }
+.rp-art__price.is-promo .rp-bar__fill { background: var(--c-brand); }
+.rp-art__cut .rp-art__label { color: var(--c-muted); }
+.rp-art__cut .rp-bar__fill { background: #f5b5b5; }
+.rp-art__cut .rp-pts { font-size: 13px; }
+.rp-art__cost td:nth-child(n+2), .rp-art__cost th:nth-child(n+2) { text-align: right; }
+.rp-art__cost tr.is-total td { font-weight: 600; }
+.rp-art__vol { position: relative; height: 16px; margin-top: 4px; }
+.rp-art__vol .rp-bar__fill { height: 16px; }
+.rp-art__mark { position: absolute; top: -4px; width: 2px; height: 24px; background: var(--c-ink); }
+.rp-art__mark--be { background: var(--c-red); }
+.rp-art__legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font: 400 12px/18px var(--font); color: var(--c-muted); }
+.rp-art__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rp-art__key { width: 2px; height: 12px; background: var(--c-ink); }
+.rp-art__key--be { background: var(--c-red); }

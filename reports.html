@@ -70,142 +70,109 @@
         <button class="rp-tab" type="button" role="tab" aria-selected="false" aria-controls="rp-panel-advanced">Advanced Analytics</button>
       </div>
 
-      <div class="rp-panel" id="rp-panel-promotions" role="tabpanel">
-
-      <!-- Filters (Figma 13313:64998) -->
-      <section class="rp-filters" aria-label="Filters">
+      <div class="rp-panel aa" id="rp-panel-promotions" role="tabpanel">
+      <!-- Filters (Muthu's reference images, 2026-12-21), same legacy parts as the Advanced Analytics filters -->
+      <section class="rp-filters rp-filters--aa" aria-label="Filters" data-pf-filters>
         <div class="rp-filters__row">
-          <button class="rp-select rp-select--soft" type="button" style="width:299px"><span class="rp-select__value">Market</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="rp-select" type="button" style="width:298px"><span class="rp-select__value">All Product Family</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="rp-select" type="button" style="width:298px"><span class="rp-select__value">All Parts</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="rp-select" type="button" style="width:298px"><span class="rp-select__value">Promotion Status</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-        </div>
-        <div class="rp-filters__row">
-          <div class="rp-filters__dates">
-            <button class="rp-select" type="button" style="width:298px"><span class="rp-select__value">Choose Start Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-            <button class="rp-select" type="button" style="width:298px"><span class="rp-select__value">Choose End Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
+          <div class="field aa-f-family">
+            <span class="field__label">Customer type</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Customer type"><option value="">Select customer type</option><option>NSC</option><option>Importer</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+          <div class="field aa-f-family">
+            <span class="field__label">Market</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Market"><option>All markets</option><option>France</option><option>Italy</option><option>Germany</option><option>Spain</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+          <div class="field aa-f-family">
+            <span class="field__label">Product family</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Product family"><option>All families</option><option>Radiators</option><option>Brakes</option><option>Filters</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+          <div class="field aa-f-period">
+            <span class="field__label" id="pf-period-label">Promotion period</span>
+            <div class="aa-period" role="group" aria-labelledby="pf-period-label">
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-02" aria-label="From month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
+              <span class="field__label">to</span>
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-05" aria-label="To month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
+            </div>
           </div>
           <div class="rp-filters__actions">
-            <button class="icon-btn" type="button" aria-label="Refresh"><img src="assets/icons/refresh.svg" width="16" height="16" alt=""></button>
+            <button class="icon-btn" type="button" aria-label="Reset" data-tooltip="Reset" data-pf-reset><img src="assets/icons/refresh.svg" width="16" height="16" alt=""></button>
             <button class="rp-btn" type="button">Apply</button>
           </div>
         </div>
       </section>
 
-      <!-- Promotion Stage Tracker (Figma 13313:65011) -->
-      <section class="rp-card rp-card--stages">
-        <h2 class="rp-title"><span class="rp-title__text">Promotion Stage Tracker</span><span class="rp-title__note">Total Pipeline: 41 Promotions</span></h2>
-        <div class="rp-stages">
-          <ol class="rp-steps">
-              <li class="rp-step rp-step--edit" style="width:97px"><span class="rp-step__dot"><img src="assets/icons/step-edit.svg" width="24" height="24" alt=""></span><span class="rp-step__text">0<br>Created /Draft</span></li>
-              <li class="rp-step rp-step--clock" style="width:120px"><span class="rp-step__dot"><img src="assets/icons/step-clock.svg" width="24" height="24" alt=""></span><span class="rp-step__text">3<br>Pending Approval</span></li>
-              <li class="rp-step rp-step--checkbox" style="width:133px"><span class="rp-step__dot"><img src="assets/icons/step-checkbox.svg" width="24" height="24" alt=""></span><span class="rp-step__text">18<br>Planned / Approved</span></li>
-              <li class="rp-step rp-step--chart-line" style="width:108px"><span class="rp-step__dot"><img src="assets/icons/step-chart-line.svg" width="24" height="24" alt=""></span><span class="rp-step__text">4<br>Active Currently</span></li>
-              <li class="rp-step rp-step--circle-check" style="width:74px"><span class="rp-step__dot"><img src="assets/icons/step-circle-check.svg" width="24" height="24" alt=""></span><span class="rp-step__text">16<br>Completed</span></li>
-          </ol>
+      <!-- Promotion Pipeline: stage colours from the Promotion Stage Tracker steps -->
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Promotion Pipeline</h2>
+            <p class="rp-title__desc"><span>Where promotions are in their lifecycle. Select a stage to filter the summary and table below.</span></p>
+          </div>
+          <span class="rp-title__note">Total: 3 promotions</span>
+        </div>
+        <ol class="rp-pipe" data-pf-pipe>
+          <li><button class="rp-pipe__stage rp-step--edit" type="button" aria-pressed="false" data-stage="Draft" disabled><span class="rp-pipe__count">0</span><span class="rp-pipe__text"><span class="rp-pipe__name">Draft</span><span class="rp-pipe__pct">0%</span></span></button></li>
+          <li><button class="rp-pipe__stage rp-step--clock" type="button" aria-pressed="false" data-stage="Pending approval" disabled><span class="rp-pipe__count">0</span><span class="rp-pipe__text"><span class="rp-pipe__name">Pending approval</span><span class="rp-pipe__pct">0%</span></span></button></li>
+          <li><button class="rp-pipe__stage rp-step--checkbox" type="button" aria-pressed="false" data-stage="Approved"><span class="rp-pipe__count">1</span><span class="rp-pipe__text"><span class="rp-pipe__name">Approved</span><span class="rp-pipe__pct">33%</span></span></button></li>
+          <li><button class="rp-pipe__stage rp-step--chart-line" type="button" aria-pressed="false" data-stage="Active"><span class="rp-pipe__count">1</span><span class="rp-pipe__text"><span class="rp-pipe__name">Active</span><span class="rp-pipe__pct">33%</span></span></button></li>
+          <li><button class="rp-pipe__stage rp-step--circle-check" type="button" aria-pressed="false" data-stage="Completed"><span class="rp-pipe__count">1</span><span class="rp-pipe__text"><span class="rp-pipe__name">Completed</span><span class="rp-pipe__pct">33%</span></span></button></li>
+        </ol>
+        <div class="rp-pipe__foot">
+          <span class="rp-pipe__bar" aria-hidden="true"><i class="rp-step--checkbox" style="width:33.33%"></i><i class="rp-step--chart-line" style="width:33.33%"></i><i class="rp-step--circle-check" style="width:33.34%"></i></span>
+          <span class="rp-badge rp-badge--rejected"><i></i>Rejected <b>0</b></span>
         </div>
       </section>
 
-      <!-- Promotion Performance Summary (Figma 13313:66007) -->
-      <section class="rp-card rp-card--summary">
-        <h2 class="rp-title"><span class="rp-title__text">Promotion Performance Summary</span><span class="rp-title__note">Across 20 active/completed</span></h2>
+      <!-- Performance Summary: Promotion Performance Summary tiles and the Sales Uplift bar -->
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc">
+          <h2 class="rp-title__text">Performance Summary</h2>
+          <p class="rp-title__desc"><span>2 active and completed promotions</span></p>
+        </div>
         <div class="rp-tiles">
-          <div class="rp-tile"><span class="rp-tile__label">Planned Revenue</span><span class="rp-tile__value">€6,060,000.00</span></div>
-          <div class="rp-tile"><span class="rp-tile__label">Registered Revenue</span><span class="rp-tile__value">€2,305.27</span></div>
-          <div class="rp-tile"><span class="rp-tile__label">Total Estimated Cost</span><span class="rp-tile__value">€1,134,000.00</span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Planned revenue</span><span class="rp-tile__value">€310,261</span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Registered revenue</span><span class="rp-tile__value">€281,067</span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Total estimated cost <span class="rp-badge rp-badge--medium">TO CONFIRM</span></span><span class="rp-tile__value">€16,332</span></div>
           <div class="rp-tile rp-tile--uplift">
-            <span class="rp-tile__label">Sales Uplift</span>
-            <span class="rp-uplift" role="img" aria-label="Sales uplift: break-even 18,000, current 25,000, planned 52,500">
-              <span class="rp-uplift__track"></span><span class="rp-uplift__range"></span><span class="rp-uplift__marker"></span>
-              <span class="rp-uplift__label" style="left:46.5px;width:61px">18,000<br>Break-even</span>
-              <span class="rp-uplift__label" style="left:116.5px;width:61px">25,000<br>Current</span>
-              <span class="rp-uplift__label" style="left:232.5px;width:42px">52,500<br>Planned</span>
+            <span class="rp-tile__label">Sales uplift (units)</span>
+            <span class="rp-uplift rp-uplift--fluid" role="img" aria-label="Sales uplift: break-even 816, current 983, planned 1,092">
+              <span class="rp-uplift__track"></span><span class="rp-uplift__range" style="width:90.02%"></span><span class="rp-uplift__marker" style="left:74.73%"></span><span class="rp-uplift__planned"></span>
+              <span class="rp-uplift__label rp-uplift__label--start">816<br>Break-even</span>
+              <span class="rp-uplift__label rp-uplift__label--mid"><b>983</b><br>Current</span>
+              <span class="rp-uplift__label rp-uplift__label--end">1,092<br>Planned</span>
             </span>
           </div>
         </div>
       </section>
 
-      <!-- Promotion Tracking (Figma 13297:95390) -->
-      <section class="rp-card rp-card--tracking">
-        <div class="rp-title rp-title--tools">
-          <h2 class="rp-title__text">Promotion Tracking</h2>
-          <div class="rp-aggregate">
-            <span class="rp-aggregate__label">Aggregate By:</span>
-            <button class="rp-select rp-select--soft" type="button" style="width:203px"><span class="rp-select__value">Individual Promotions</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
+      <!-- Promotion Tracking: Report Hub table with expandable rows; Details opens the article pane -->
+      <section class="rp-card aa-card">
+        <div class="rp-title rp-title--desc rp-title--split">
+          <div>
+            <h2 class="rp-title__text">Promotion Tracking</h2>
+            <p class="rp-title__desc"><span>One row per promotion. Expand to see its articles; select an article for full price build-up, cost and margin.</span></p>
           </div>
+          <span class="rp-badge rp-badge--medium">Price build-up and cost values are illustrative</span>
         </div>
-        <div class="rp-tracking">
-          <div class="rp-table-wrap">
-            <table class="rp-table">
-              <colgroup><col style="width:5.64%"><col style="width:20.61%"><col style="width:13.53%"><col style="width:13.61%"><col style="width:10.79%"><col style="width:10.71%"><col style="width:12.56%"><col style="width:12.56%"></colgroup>
-              <thead>
-                <tr>
-                  <th class="rp-c-select" scope="col"><input class="rp-checkbox" type="checkbox" aria-label="Select all"></th>
-                  <th scope="col">Promotion Name</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Markets</th>
-                  <th class="rp-num" scope="col">Order Intake (Volume)</th>
-                  <th class="rp-num" scope="col">Sales / Invoicing (Volume)</th>
-                  <th class="rp-num" scope="col">Order Intake (Revenue)</th>
-                  <th class="rp-num" scope="col">Sales / Invoicing (Revenue)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="rp-c-select"><span class="rp-select-cell"><input class="rp-checkbox" type="checkbox" checked aria-label="Select Spring Promotion 1"><button class="rp-toggle" type="button" aria-label="Show details"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button></span></td>
-                  <td class="rp-c-name">Spring Promotion</td>
-                  <td><span class="rp-badge rp-badge--done">Completed</span></td>
-                  <td><span class="rp-badges"><span class="rp-badge">France</span><span class="rp-badge">Italy</span></span></td>
-                  <td class="rp-num rp-num--light">3,500</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value">2,782</span><span class="rp-bar"><span class="rp-bar__fill" style="width:56px"></span></span></td>
-                  <td class="rp-num">€150,000</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value">€158,000</span><span class="rp-bar"><span class="rp-bar__fill" style="width:56px"></span></span></td>
-                </tr>
-                <tr>
-                  <td class="rp-c-select"><span class="rp-select-cell"><input class="rp-checkbox" type="checkbox" checked aria-label="Select Spring Promotion 2"><button class="rp-toggle" type="button" aria-label="Show details"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button></span></td>
-                  <td class="rp-c-name">Spring Promotion</td>
-                  <td><span class="rp-badge rp-badge--done">Completed</span></td>
-                  <td><span class="rp-badges"><span class="rp-badge">France</span><span class="rp-badge">Italy</span></span></td>
-                  <td class="rp-num rp-num--light">3,500</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value is-ahead">3,782</span><span class="rp-bar"><span class="rp-bar__fill is-ahead" style="width:101px"></span></span></td>
-                  <td class="rp-num">€150,000</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value is-ahead">€158,000</span><span class="rp-bar"><span class="rp-bar__fill is-ahead" style="width:123px"></span></span></td>
-                </tr>
-                <tr>
-                  <td class="rp-c-select"><span class="rp-select-cell"><input class="rp-checkbox" type="checkbox" checked aria-label="Select Spring Promotion 3"><button class="rp-toggle" type="button" aria-label="Show details"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button></span></td>
-                  <td class="rp-c-name">Spring Promotion</td>
-                  <td><span class="rp-badge rp-badge--done">Completed</span></td>
-                  <td><span class="rp-badges"><span class="rp-badge">France</span><span class="rp-badge">Italy</span></span></td>
-                  <td class="rp-num rp-num--light">3,500</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value">2,782</span><span class="rp-bar"><span class="rp-bar__fill" style="width:56px"></span></span></td>
-                  <td class="rp-num">€150,000</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value">€158,000</span><span class="rp-bar"><span class="rp-bar__fill" style="width:56px"></span></span></td>
-                </tr>
-                <tr>
-                  <td class="rp-c-select"><span class="rp-select-cell"><input class="rp-checkbox" type="checkbox" checked aria-label="Select Spring Promotion 4"><button class="rp-toggle" type="button" aria-label="Show details"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button></span></td>
-                  <td class="rp-c-name">Spring Promotion</td>
-                  <td><span class="rp-badge rp-badge--done">Completed</span></td>
-                  <td><span class="rp-badges"><span class="rp-badge">France</span><span class="rp-badge">Italy</span></span></td>
-                  <td class="rp-num rp-num--light">3,500</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value is-ahead">4,782</span><span class="rp-bar"><span class="rp-bar__fill is-ahead" style="width:101px"></span></span></td>
-                  <td class="rp-num">€150,000</td>
-                  <td class="rp-num rp-num--bar"><span class="rp-value is-ahead">€158,000</span><span class="rp-bar"><span class="rp-bar__fill is-ahead" style="width:123px"></span></span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="rp-pager">
-            <p class="rp-pager__summary">Showing article 1 of 10 entries</p>
-            <nav class="pagination" aria-label="Pagination">
-              <button class="pagination__arrow pagination__arrow--prev" aria-label="Previous page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
-              <button class="pagination__page pagination__page--current" aria-current="page"><span>1</span></button>
-              <button class="pagination__page"><span>2</span></button>
-              <button class="pagination__page"><span>3</span></button>
-              <button class="pagination__page"><span>4</span></button>
-              <button class="pagination__page"><span>5</span></button>
-              <button class="pagination__arrow pagination__arrow--next" aria-label="Next page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
-            </nav>
-          </div>
+        <div class="rp-table-wrap rp-pt-wrap">
+          <table class="rp-table rp-pt">
+            <colgroup><col style="width:17%"><col style="width:9%"><col style="width:8.5%"><col style="width:9.5%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:6%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:12%"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Promotion</th><th scope="col">Customer type</th><th scope="col">Applicability</th><th scope="col">Status</th><th scope="col">Period</th><th scope="col">Market / Importer</th>
+                <th class="rp-num" scope="col">Articles</th><th class="rp-num" scope="col">Planned target<span class="rp-th-sub">units</span></th><th class="rp-num" scope="col">Actual invoiced<span class="rp-th-sub">units</span></th><th scope="col">Target achievement</th>
+              </tr>
+            </thead>
+            <tbody data-pf-rows></tbody>
+          </table>
+        </div>
+        <div class="rp-pager">
+          <p class="rp-pager__summary" data-pf-summary>Showing 1–3 of 3 promotions</p>
+          <nav class="pagination" aria-label="Pagination">
+            <button class="pagination__arrow pagination__arrow--prev" aria-label="Previous page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
+            <button class="pagination__page pagination__page--current" aria-current="page"><span>1</span></button>
+            <button class="pagination__arrow pagination__arrow--next" aria-label="Next page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
+          </nav>
         </div>
       </section>
       </div>
@@ -374,6 +341,33 @@
     </main>
   </div>
 </div>
+<!-- Article price build-up pane (Muthu's reference image, 2026-12-21): the User Manual right pane (.umm-pane) -->
+<dialog class="umm-pane rp-art" id="rp-article" aria-labelledby="rp-art-title">
+  <button class="us-close" type="button" aria-label="Close" data-close-dialog><img src="assets/icons/x.svg" width="24" height="24" alt=""></button>
+  <div class="us-head rp-art__head">
+    <p class="us-head__sub" data-art="promo"></p>
+    <h2 class="us-head__title" id="rp-art-title" data-art="title"></h2>
+    <p class="us-head__sub" data-art="sub"></p>
+  </div>
+  <section class="rp-art__section">
+    <h3 class="rp-title rp-title--plain"><span class="rp-title__text">Price build-up</span> <span class="rp-title__note">(€ per unit)</span></h3>
+    <ul class="rp-art__build" data-art="build"></ul>
+  </section>
+  <section class="rp-art__section">
+    <h3 class="rp-title rp-title--plain"><span class="rp-title__text">Cost &amp; margin</span></h3>
+    <div class="rp-aa-wrap aa-table-wrap">
+      <table class="rp-aa-table rp-art__cost">
+        <thead><tr><th scope="col"></th><th scope="col">Before promotion</th><th scope="col">After promotion</th></tr></thead>
+        <tbody data-art="cost"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="rp-art__section">
+    <h3 class="rp-title rp-title--plain"><span class="rp-title__text">Volume</span></h3>
+    <span class="rp-bar rp-art__vol" data-art="vol"></span>
+    <p class="rp-art__legend" data-art="legend"></p>
+  </section>
+</dialog>
 <dialog class="rp-download" id="report-download" aria-labelledby="rp-download-title">
   <button class="rp-download__close" type="button" aria-label="Close" data-close-dialog><img src="assets/icons/x.svg" width="24" height="24" alt=""></button>
   <div class="rp-download__head">
@@ -405,6 +399,7 @@
 <script src="js/theme-shell.js"></script>
 <script src="js/reports.js"></script>
 <script src="js/report-analytics.js"></script>
+<script src="js/report-promotions.js"></script>
   <script src="js/user-menu.js"></script>
 </body>
 </html>
