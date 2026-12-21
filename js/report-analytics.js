@@ -350,7 +350,8 @@
   /* ---------------- draw when visible, redraw on resize ---------------- */
   function drawAll() {
     if (root.hidden || !root.clientWidth) return;
-    drawTrend(); drawElasticity(); buildHeat(); drawSeason(); drawCann();
+    drawTrend(); drawElasticity(); buildHeat(); drawSeason();
+    if (!root.querySelector('[data-aa-section="cannibalisation"]').hidden) drawCann();
   }
   document.querySelectorAll('.rp-tabs[role="tablist"] .rp-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(drawAll, 0); }); });
   var lastW = 0, pending;

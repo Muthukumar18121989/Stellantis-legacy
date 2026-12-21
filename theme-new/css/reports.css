@@ -266,3 +266,4 @@
 .aa-can__side .rp-aa-wrap { min-width: 0; }
 .rp-aa-table.aa-parts { min-width: 560px; }
 .rp-aa-table.aa-parts td:last-child, .rp-aa-table.aa-parts th:last-child { text-align: right; }
+.aa-card[hidden] { display: none; }
