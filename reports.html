@@ -210,97 +210,159 @@
       </section>
       </div>
 
-      <div class="rp-panel" id="rp-panel-advanced" role="tabpanel" hidden>
-      <!-- Filters (Figma 13336:70526) -->
-      <section class="rp-filters rp-filters--aa" aria-label="Filters">
-        <div class="rp-filters__row">
-          <button class="rp-select rp-select--soft" type="button" style="width:405.67px"><span class="rp-select__value">Market</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="rp-select" type="button" style="width:405.67px"><span class="rp-select__value">All Product Family</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-          <button class="rp-select" type="button" style="width:405.67px"><span class="rp-select__value">All Parts</span><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>
-        </div>
-        <div class="rp-filters__row">
-          <div class="rp-filters__dates">
-            <button class="rp-select" type="button" style="width:405.67px"><span class="rp-select__value">Choose Start Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
-            <button class="rp-select" type="button" style="width:405.67px"><span class="rp-select__value">Choose End Date</span><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></button>
+      <div class="rp-panel aa" id="rp-panel-advanced" role="tabpanel" hidden>
+      <!-- Filters (Muthu's reference image, 2026-12-21) -->
+      <section class="aa-card aa-filters" aria-labelledby="aa-filters-title">
+        <h2 class="aa-filters__title"><span id="aa-filters-title">Filters</span><span class="aa-filters__hint">Applies to all analyses on this page</span></h2>
+        <div class="aa-filters__row">
+          <div class="aa-field aa-field--market">
+            <span class="aa-field__label" id="aa-market-label">Market</span>
+            <div class="aa-multi" data-aa-multi>
+              <button class="aa-input aa-multi__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="aa-market-label"><span class="aa-multi__value">4 markets selected</span><span class="aa-multi__caret" aria-hidden="true">&#9662;</span></button>
+              <div class="aa-multi__menu" hidden>
+                <label><input type="checkbox" value="Germany" checked>Germany</label>
+                <label><input type="checkbox" value="France" checked>France</label>
+                <label><input type="checkbox" value="Italy" checked>Italy</label>
+                <label><input type="checkbox" value="Spain" checked>Spain</label>
+              </div>
+            </div>
           </div>
-          <div class="rp-filters__actions">
-            <button class="icon-btn" type="button" aria-label="Refresh"><img src="assets/icons/refresh.svg" width="16" height="16" alt=""></button>
-            <button class="rp-btn" type="button">Apply</button>
+          <label class="aa-field aa-field--family">
+            <span class="aa-field__label">Product family</span>
+            <select class="aa-input"><option>Brakes</option><option>Filters</option><option>Lubricants</option><option>Suspension</option><option>Wipers</option></select>
+          </label>
+          <label class="aa-field aa-field--part">
+            <span class="aa-field__label">Part</span>
+            <input class="aa-input" type="text" value="OF-10492 · Oil Filter Spin-On">
+          </label>
+          <div class="aa-field aa-field--period">
+            <span class="aa-field__label" id="aa-period-label">Period</span>
+            <div class="aa-input aa-period" role="group" aria-labelledby="aa-period-label">
+              <input type="month" value="2023-01" aria-label="From month"><span class="aa-period__to">to</span><input type="month" value="2026-04" aria-label="To month">
+            </div>
+          </div>
+          <div class="aa-filters__actions">
+            <button class="aa-link" type="button" data-aa-reset>Reset</button>
+            <button class="aa-btn" type="button">Apply</button>
           </div>
         </div>
       </section>
 
-      <!-- Price Elasticity (Figma 13283:140463) -->
-      <section class="rp-card rp-card--elasticity">
-        <div class="rp-title rp-title--desc">
-          <h2 class="rp-title__text">Price Elasticity (Price vs Volume)</h2>
-          <p class="rp-title__desc"><span>Comparison of Elasticity between Promotional vs Non Promotional periods.</span><img src="assets/icons/info.svg" width="16" height="16" alt=""></p>
+      <!-- Sales Trend vs Forecast -->
+      <section class="aa-card" aria-labelledby="aa-trend-title">
+        <div class="aa-head">
+          <div class="aa-head__text">
+            <h2 class="aa-head__title" id="aa-trend-title">Sales Trend vs Forecast</h2>
+            <p class="aa-head__desc">Monthly actual sales split into promotional and non-promotional, compared with TwinX demand forecast</p>
+          </div>
+          <div class="aa-head__tools">
+            <select class="aa-input aa-head__select" data-aa-trend-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option></select>
+            <div class="aa-seg" role="group" aria-label="Measure">
+              <button type="button" class="is-on" aria-pressed="true" data-aa-measure="units">Units</button>
+              <button type="button" aria-pressed="false" data-aa-measure="revenue">Revenue (€)</button>
+            </div>
+          </div>
         </div>
-        <div class="rp-el" role="img" aria-label="Price change % against volume change % for organic and promo sales">
-          <svg class="rp-el__lines" width="100%" height="315" viewBox="0 0 1242 315" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <rect x="65.5" y="55.5" width="309" height="206" fill="#F2F2F2" stroke="#D6D4D4" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>
-            <rect x="63" y="55" width="1171" height="1" fill="#D9D9D9"/>
-            <rect x="63" y="105" width="1171" height="1" fill="#D9D9D9"/>
-            <rect x="63" y="157" width="1171" height="1" fill="#D9D9D9"/>
-            <rect x="63" y="208" width="1171" height="0.9" fill="#D9D9D9"/>
-            <rect x="63" y="260.2" width="1171" height="1.8" fill="#D9D9D9"/>
-            <path transform="translate(65 66)" d="M0 1H304.911L450.346 11.029L769.801 91.2609L1171 174" stroke="#4D2F9E" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            <path transform="translate(65 98)" d="M0 1H309.028L447.264 14L776.326 62L1171 122" stroke="#1ACFCF" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            <path transform="translate(845 54.5)" d="M0.5 207.5V0" stroke="#BCBABA" stroke-dasharray="10 10" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <span class="rp-el__dot" style="left:41.59%;top:72px"></span>
-          <ul class="rp-el__legend">
-            <li><span class="rp-el__key rp-el__key--organic"></span>Organic</li>
-            <li><span class="rp-el__key rp-el__key--promo"></span>Promo</li>
-            <li><span class="rp-el__key rp-el__key--flat"></span>Response flattens</li>
-          </ul>
-            <span class="rp-el__y" style="top:44px">40%</span>
-            <span class="rp-el__y" style="top:96px">20%</span>
-            <span class="rp-el__y" style="top:148px">0%</span>
-            <span class="rp-el__y" style="top:200px">-20%</span>
-            <span class="rp-el__y" style="top:252px">-40%</span>
-            <span class="rp-el__x" style="left:5.84%">-40%</span>
-            <span class="rp-el__x" style="left:21.34%">-30%</span>
-            <span class="rp-el__x" style="left:36.84%">-20%</span>
-            <span class="rp-el__x" style="left:52.33%">-10%</span>
-            <span class="rp-el__x" style="left:67.83%">0%</span>
-            <span class="rp-el__x" style="left:83.33%">10%</span>
-            <span class="rp-el__x" style="left:98.83%">20%</span>
-          <span class="rp-el__axis rp-el__axis--y">Volume Change %</span>
-          <span class="rp-el__axis rp-el__axis--x">Price change %</span>
-          <span class="rp-el__note rp-el__note--mid" style="left:41.61%;top:57px">Saturation -15%</span>
-          <span class="rp-el__note" style="left:5.31%;top:53px">Beyond -22%</span>
+        <div class="aa-kpis">
+          <div class="aa-kpi"><span class="aa-kpi__label">Total actual sales</span><span class="aa-kpi__value" data-aa-kpi="total"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Promotional share</span><span class="aa-kpi__value" data-aa-kpi="share"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Actual vs forecast</span><span class="aa-kpi__value" data-aa-kpi="vsfc"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Peak month</span><span class="aa-kpi__value" data-aa-kpi="peak"></span></div>
         </div>
+        <div class="aa-chart aa-chart--trend" data-aa-chart="trend" role="img" aria-label="Monthly promotional and non-promotional sales with demand forecast, January 2023 to April 2026"></div>
+        <ul class="aa-legend">
+          <li><span class="aa-key aa-key--promo"></span>Promotional sales</li>
+          <li><span class="aa-key aa-key--nonpromo"></span>Non-promotional sales</li>
+          <li><span class="aa-key aa-key--forecast"></span>Demand forecast (total)</li>
+          <li><span class="aa-key aa-key--active"></span>Month with active promotion</li>
+        </ul>
       </section>
 
-      <!-- Part elasticity across markets (Figma 16382:65995) -->
-      <section class="rp-card rp-card--markets">
-        <div class="rp-title rp-title--badge">
-          <h2 class="rp-title__text">OF-10492 Oil Filter Spin-On - across markets</h2>
-          <span class="rp-badge">Compare across family</span>
+      <!-- Price Elasticity (Price vs Volume) -->
+      <section class="aa-card" aria-labelledby="aa-el-title">
+        <div class="aa-head">
+          <div class="aa-head__text">
+            <h2 class="aa-head__title" id="aa-el-title">Price Elasticity (Price vs Volume)</h2>
+            <p class="aa-head__desc">Comparison of elasticity between promotional and non-promotional periods</p>
+          </div>
+          <div class="aa-head__tools">
+            <select class="aa-input aa-head__select" data-aa-el-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option selected>Spain</option></select>
+            <span class="aa-tag">Illustrative values</span>
+          </div>
         </div>
-        <div class="rp-aa-wrap">
-          <table class="rp-aa-table">
-            <colgroup><col style="width:177px"><col style="width:178px"><col style="width:177px"><col style="width:178px"><col style="width:177px"><col style="width:178px"><col style="width:177px"></colgroup>
-            <thead>
-              <tr>
-                  <th scope="col"><span class="rp-aa-th">Market<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">Volume (Units)<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">Organic Elasticity<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">Promo Elasticity<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">&Delta; (Org - Promo)<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">Saturates at<img src="assets/icons/arrows-down-up.svg" width="16" height="16" alt=""></span></th>
-                  <th scope="col"><span class="rp-aa-th">Sensitivity</span></th>
-              </tr>
-            </thead>
-            <tbody>
-                <tr><td>Germany</td><td class="rp-num">7,200</td><td class="rp-num">-2.85</td><td class="rp-num">-1.95</td><td class="rp-num">-0.90</td><td class="rp-num">-15%</td><td><span class="rp-badge rp-badge--medium">Medium</span></td></tr>
-                <tr><td>France</td><td class="rp-num">6,100</td><td class="rp-num">-2.70</td><td class="rp-num">-1.85</td><td class="rp-num">-0.85</td><td class="rp-num">-15%</td><td><span class="rp-badge rp-badge--medium">Medium</span></td></tr>
-                <tr><td>Italy</td><td class="rp-num">3,400</td><td class="rp-num">-1.95</td><td class="rp-num">-1.30</td><td class="rp-num">-0.65</td><td class="rp-num">-14%</td><td><span class="rp-badge rp-badge--medium">Medium</span></td></tr>
-            </tbody>
+        <ul class="aa-legend aa-legend--right">
+          <li><span class="aa-key aa-key--organic"></span>Organic (non-promotional)</li>
+          <li><span class="aa-key aa-key--promoline"></span>Promo</li>
+          <li><span class="aa-key aa-key--flat"></span>Response flattens</li>
+        </ul>
+        <div class="aa-chart aa-chart--el" data-aa-chart="elasticity" role="img" aria-label="Volume change against price change for organic and promotional sales"></div>
+      </section>
+
+      <!-- Seasonality by Market -->
+      <section class="aa-card" aria-labelledby="aa-season-title">
+        <div class="aa-head">
+          <div class="aa-head__text">
+            <h2 class="aa-head__title" id="aa-season-title">Seasonality by Market</h2>
+            <p class="aa-head__desc">Monthly sales compared with an average month over the selected period. Green = stronger than usual demand, red = weaker.</p>
+          </div>
+          <span class="aa-head__note">Period: Jan 2023 – Apr 2026</span>
+        </div>
+        <div class="aa-heat-wrap">
+          <table class="aa-heat" data-aa-heat>
+            <thead><tr><th scope="col">Market</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead>
+            <tbody></tbody>
           </table>
         </div>
-        <p class="rp-aa-legend">High: steeper than -3.0 | Medium: -1.5 to -3.0 | Low: flatter than -1.5</p>
+        <div class="aa-heat-foot">
+          <span class="aa-scale">Weaker than average<span class="aa-scale__bar"></span>Stronger than average</span>
+          <span>Select a market to see its year-by-year detail</span>
+        </div>
+        <div class="aa-sub">
+          <div class="aa-head__text aa-head__text--sub">
+            <h3 class="aa-head__title" data-aa-season-title>Spain – monthly pattern by year</h3>
+            <p class="aa-head__desc">Each line is one year within the selected period. 0% = average month for that year.</p>
+          </div>
+          <div class="aa-chart aa-chart--season" data-aa-chart="season" role="img" aria-label="Monthly sales against the yearly average, one line per year"></div>
+          <ul class="aa-legend">
+            <li><span class="aa-key aa-key--y2023"></span>2023</li>
+            <li><span class="aa-key aa-key--y2024"></span>2024</li>
+            <li><span class="aa-key aa-key--y2025"></span>2025</li>
+            <li><span class="aa-key aa-key--y2026"></span>2026 (Jan–Apr)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Cannibalisation Analysis -->
+      <section class="aa-card" aria-labelledby="aa-can-title">
+        <div class="aa-head">
+          <div class="aa-head__text">
+            <h2 class="aa-head__title" id="aa-can-title">Cannibalisation Analysis</h2>
+            <p class="aa-head__desc">For completed promotions of the selected part: how much of the uplift was taken from related parts instead of being new demand</p>
+          </div>
+          <div class="aa-head__tools">
+            <select class="aa-input aa-head__select aa-head__select--wide" data-aa-can-promo aria-label="Completed promotion">
+              <option value="0">PR-2026-0412 · Germany · 01–31 Mar 2026 (completed)</option>
+              <option value="1">PR-2025-1187 · France · 01–30 Sep 2025 (completed)</option>
+            </select>
+            <span class="aa-tag">Illustrative values</span>
+          </div>
+        </div>
+        <div class="aa-kpis">
+          <div class="aa-kpi"><span class="aa-kpi__label">Gross promo uplift</span><span class="aa-kpi__value" data-aa-can="gross"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Cannibalised from related parts</span><span class="aa-kpi__value is-neg" data-aa-can="cann"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Net incremental volume</span><span class="aa-kpi__value is-pos" data-aa-can="net"></span></div>
+          <div class="aa-kpi"><span class="aa-kpi__label">Cannibalisation rate</span><span class="aa-kpi__value" data-aa-can="rate"></span></div>
+        </div>
+        <div class="aa-can">
+          <div class="aa-chart aa-chart--fall" data-aa-chart="waterfall" role="img" aria-label="Baseline, gross uplift, cannibalised volume and net result"></div>
+          <div class="aa-can__side">
+            <table class="aa-table">
+              <thead><tr><th scope="col">Affected part</th><th scope="col">Relation</th><th scope="col" class="aa-num">Expected</th><th scope="col" class="aa-num">Actual</th><th scope="col" class="aa-num">Change</th></tr></thead>
+              <tbody data-aa-can-rows></tbody>
+            </table>
+            <p class="aa-can__note">Expected = baseline volume without promotion (from TwinX forecast). Complementary parts with uplift ("halo effect") are shown but not deducted.</p>
+          </div>
+        </div>
       </section>
       </div>
     </main>
@@ -336,6 +398,7 @@
 </dialog>
 <script src="js/theme-shell.js"></script>
 <script src="js/reports.js"></script>
+<script src="js/report-analytics.js"></script>
   <script src="js/user-menu.js"></script>
 </body>
 </html>
