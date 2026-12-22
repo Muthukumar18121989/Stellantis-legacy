@@ -92,7 +92,7 @@
 /* ---------- Selection & Analysis step ----------
    Strip = .vs-summary (css/validation.css), card and title = .rp-card / .rp-title (css/reports.css). Only the glue is here. */
 .vs-summary__facts.sel-facts { justify-content: space-between; gap: clamp(10px, calc(100vw - 1346px), 36px); }
-.sel-facts__flex { flex: 0 1 auto; min-width: 84px; }
+.sel-facts .sel-facts__flex { flex: 0 1 auto; min-width: 84px; }
 .btn-icon-primary { display: flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 6px 12px; background: var(--c-brand); border-radius: var(--rad-sm); font: 500 14px/20px var(--font); letter-spacing: 0.042px; color: var(--c-on-brand); white-space: nowrap; }
 /* Empty state (Figma 26:10328) */
 .sel-empty { height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
@@ -418,7 +418,7 @@ th .fam-id { gap: 10px; }
 /* Select families dialog (Muthu's reference, 2026-12-22): built from the Select Family and Free Article Selector parts
    (.fam-dialog, .fa-head, .fam-toolbar, .fam-search, .fam-table, .fam-footer, .fa-footer). Only the glue is here. */
 .sf-dialog .fam-toolbar__search { gap: 12px; }
-.sf-dialog .fam-search { width: 206px; }
+.sf-dialog .fam-search { width: 226px; }
 .sf-dialog .sf-filter { width: 156px; }
 .sf-dialog .sf-filter:has([data-family-filter="category"]) { width: 182px; }
 .sf-filter .fa-combo__value { appearance: none; height: 20px; padding: 0; border: 0; outline: 0; background: none; cursor: pointer; }
