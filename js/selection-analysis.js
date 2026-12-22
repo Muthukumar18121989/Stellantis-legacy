@@ -2,29 +2,34 @@
 (function () {
   document.querySelectorAll('[data-keep-query]').forEach(function (a) { a.href += location.search; });
 
-  // Promotion strip (name, type, period): ?title, ?type and ?start/?end (YYYY-MM-DD) override the sample values.
+  // Promotion strip: ?title, ?type, ?customer, ?market, ?wbs and ?start/?end (YYYY-MM-DD) override the sample values.
+  // WBS codes are the sample codes of the WBS Code Management page (js/wbs.js), one per market.
+  var WBS = { France: 'STLFR2026PRM00045A7B9', Italy: 'STLIT2027PRM00012C4D8', Greece: 'STLGR2025PRM00078E2F1' };
   (function () {
     var q = new URLSearchParams(location.search);
     if (q.get('title')) {
       var nameEl = document.querySelector('[data-promo-name]');
       nameEl.textContent = nameEl.title = q.get('title');
+      document.querySelector('[data-promo-name-copy]').textContent = q.get('title');
     }
     var type = q.get('type');
     if (type) {
       var typeEl = document.querySelector('[data-promo-type]');
-      // Short name before the first comma, "Discount on MSRP at family level" reads "Discount on MSRP · Family level"; full name on hover.
-      typeEl.textContent = type.split(',')[0].replace(/ at (\w+) level$/i, function (m, lvl) { return ' · ' + lvl.charAt(0).toUpperCase() + lvl.slice(1) + ' level'; });
+      // Short name before the first comma, "Discount on MSRP at family level" reads "Discount on MSRP – family level"; full name on hover.
+      typeEl.textContent = type.split(',')[0].replace(/ at (\w+) level$/i, ' – $1 level');
       typeEl.title = type;
     }
     var start = new Date(q.get('start') + 'T00:00:00'), end = new Date(q.get('end') + 'T00:00:00');
     if (!isNaN(start) && !isNaN(end) && end >= start) {
-      var day = function (d) { return d.getDate(); };
-      var mon = function (d) { return d.toLocaleDateString('en-GB', { month: 'short' }); };
-      var y1 = start.getFullYear(), y2 = end.getFullYear();
-      document.querySelector('[data-promo-period]').textContent =
-        y1 === y2 && start.getMonth() === end.getMonth() ? day(start) + '–' + day(end) + ' ' + mon(end) + ' ' + y2
-        : y1 === y2 ? day(start) + ' ' + mon(start) + ' – ' + day(end) + ' ' + mon(end) + ' ' + y2
-        : day(start) + ' ' + mon(start) + ' ' + y1 + ' – ' + day(end) + ' ' + mon(end) + ' ' + y2;
+      var fmt = function (d) { return ('0' + d.getDate()).slice(-2) + ' ' + d.toLocaleDateString('en-GB', { month: 'short' }) + ' ' + d.getFullYear(); };
+      document.querySelector('[data-promo-period]').textContent = fmt(start) + ' – ' + fmt(end);
+    }
+    if (q.get('customer')) document.querySelector('[data-promo-customer]').textContent = q.get('customer') === 'importer' ? 'Importers' : 'NSC';
+    // Coming from the configuration step without a market: say so instead of showing the sample one.
+    if (q.get('title') || q.get('market')) {
+      var market = q.get('market') || '';
+      document.querySelector('[data-promo-market]').textContent = market || 'Not set';
+      document.querySelector('[data-promo-wbs]').textContent = q.get('wbs') || WBS[market] || 'Not set';
     }
   })();
 
@@ -35,35 +40,148 @@
     btn.addEventListener('click', function () { btn.closest('dialog').close(); });
   });
 
-  // Row checkboxes drive the "N Selected" button; the header checkbox selects or clears all rows.
+  // Select families dialog. The first four families come from Muthu's 2026-12-22 reference; the others are sample data.
+  // [ID, family, business line, product category, articles, comp. class, DFS flagged]
+  var FAMILIES = [
+    ['00003', 'ELECTRIC REDUCER ASSY', 'MECHANIC. HITCH PARTS', 'ENGINE', 30, 'Captive', false],
+    ['00005', 'ERP - RADIATOR OTHM', 'EUROREPAR', 'Gamme ERP MECHANIC. HITCH PARTS', 146, 'High', false],
+    ['00006', 'ERP - BELT OTHM', 'EUROREPAR', 'Gamme ERP WEAR PARTS', 318, 'High', false],
+    ['00007', 'NEW ENGINE FLYWHEEL', 'MECHANIC. HITCH PARTS', 'ENGINE', 77, 'Medium', false],
+    ['00009', 'ERP - OIL FILTER', 'EUROREPAR', 'Gamme ERP WEAR PARTS', 102, 'High', true],
+    ['00011', 'BRAKE PADS FRONT', 'WEAR PARTS', 'BRAKING', 264, 'High', false],
+    ['00012', 'BRAKE DISCS', 'WEAR PARTS', 'BRAKING', 188, 'High', false],
+    ['00014', 'ALTERNATOR', 'ELECTRICAL PARTS', 'ELECTRICAL', 95, 'Medium', false],
+    ['00015', 'STARTER MOTOR', 'ELECTRICAL PARTS', 'ELECTRICAL', 83, 'Medium', true],
+    ['00018', 'ERP - WIPER BLADE', 'EUROREPAR', 'Gamme ERP WEAR PARTS', 121, 'High', false],
+    ['00019', 'WATER PUMP', 'MECHANIC. HITCH PARTS', 'ENGINE', 64, 'Medium', false],
+    ['00021', 'CLUTCH KIT', 'MECHANIC. HITCH PARTS', 'TRANSMISSION', 142, 'Medium', false],
+    ['00022', 'GEARBOX MOUNTING', 'MECHANIC. HITCH PARTS', 'TRANSMISSION', 38, 'Captive', false],
+    ['00024', 'FRONT BUMPER', 'BODY PARTS', 'BODY', 211, 'Captive', false],
+    ['00025', 'HEADLAMP ASSY', 'BODY PARTS', 'BODY', 176, 'Captive', true],
+    ['00027', 'DOOR MIRROR', 'BODY PARTS', 'BODY', 159, 'Medium', false],
+    ['00028', 'ERP - SHOCK ABSORBER', 'EUROREPAR', 'Gamme ERP MECHANIC. HITCH PARTS', 134, 'High', false],
+    ['00030', 'CABIN AIR FILTER', 'WEAR PARTS', 'FILTRATION', 72, 'High', false],
+    ['00031', 'FUEL FILTER', 'WEAR PARTS', 'FILTRATION', 88, 'High', false],
+    ['00033', 'A/C COMPRESSOR', 'MECHANIC. HITCH PARTS', 'AIR CONDITIONING', 57, 'Medium', false],
+    ['00036', 'ERP - BATTERY', 'EUROREPAR', 'Gamme ERP WEAR PARTS', 49, 'High', false]
+  ].map(function (f) { return { id: f[0], name: f[1], line: f[2], category: f[3], articles: f[4], comp: f[5], dfs: f[6] }; });
+  var PAGE_SIZE = 8;
   var dialog = document.getElementById('select-family');
   var all = dialog.querySelector('[data-check-all]');
-  var rows = Array.prototype.slice.call(dialog.querySelectorAll('tbody .fam-check'));
-  var count = dialog.querySelector('[data-selected-count]');
-  function update() {
-    var n = rows.filter(function (c) { return c.checked; }).length;
-    count.textContent = n + ' Selected';
-    all.checked = n === rows.length;
+  var body = dialog.querySelector('[data-family-rows]');
+  var search = dialog.querySelector('[data-family-search]');
+  var filters = Array.prototype.slice.call(dialog.querySelectorAll('[data-family-filter]'));
+  var pages = dialog.querySelector('[data-family-pages]');
+  var apply = dialog.querySelector('[data-apply-selection]');
+  var applied = {};  // families on the page
+  var picked = {};   // families ticked in the open dialog, dropped on Cancel
+  var page = 1;
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function chosenIn(set) { return FAMILIES.filter(function (f) { return set[f.id]; }); }
+  filters.forEach(function (select) {
+    var key = select.dataset.familyFilter;
+    FAMILIES.map(function (f) { return f[key]; })
+      .filter(function (v, i, list) { return list.indexOf(v) === i; }).sort()
+      .forEach(function (v) { select.add(new Option(v, v)); });
+  });
+  function matching() {
+    var q = search.value.trim().toLowerCase();
+    return FAMILIES.filter(function (f) {
+      return (!q || f.id.indexOf(q) > -1 || f.name.toLowerCase().indexOf(q) > -1) &&
+        filters.every(function (s) { return !s.value || f[s.dataset.familyFilter] === s.value; });
+    });
   }
-  rows.forEach(function (c) { c.addEventListener('change', update); });
-  all.addEventListener('change', function () {
-    rows.forEach(function (c) { c.checked = all.checked; });
+  // Ticks, header checkbox and the "Add N families" button; the rows themselves stay in place.
+  function update() {
+    var checks = Array.prototype.slice.call(body.querySelectorAll('.fam-check'));
+    var on = checks.filter(function (c) {
+      c.checked = !!picked[c.value];
+      c.closest('tr').classList.toggle('is-selected', c.checked);
+      return c.checked;
+    }).length;
+    all.checked = on > 0 && on === checks.length;
+    all.indeterminate = on > 0 && on < checks.length;
+    all.disabled = !checks.length;
+    var n = chosenIn(picked).length;
+    // Once families are on the page the button saves the new list, which may also be empty.
+    var editing = chosenIn(applied).length > 0;
+    apply.textContent = editing ? 'Save changes' : n ? 'Add ' + plural(n, 'family', 'families') : 'Add families';
+    apply.disabled = !n && !editing;
+  }
+  function pageButton(label, target, cls, inner, disabled) {
+    return '<button class="' + cls + '" type="button" aria-label="' + label + '" data-family-page="' + target + '"' +
+      (target === page && !disabled ? ' aria-current="page"' : '') + (disabled ? ' disabled' : '') + '>' + inner + '</button>';
+  }
+  function render() {
+    var found = matching();
+    var last = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+    page = Math.min(page, last);
+    var from = (page - 1) * PAGE_SIZE;
+    var shown = found.slice(from, from + PAGE_SIZE);
+    body.innerHTML = shown.map(function (f) {
+      return '<tr><td><input class="fam-check" type="checkbox" name="family" value="' + f.id + '" aria-label="' + f.id + ' ' + f.name + '"></td>' +
+        '<td class="is-light">' + f.id + '</td>' +
+        '<td><span class="sf-name">' + f.name + '</span><span class="sf-line">' + f.line + '</span></td>' +
+        '<td>' + f.category + '</td><td class="is-num">' + f.articles + '</td>' +
+        '<td><span class="badge badge--level badge--' + f.comp.toLowerCase() + '"><span class="badge__text">' + f.comp + '</span></span></td>' +
+        '<td' + (f.dfs ? '>Flagged' : ' class="sf-muted">Not flagged') + '</td></tr>';
+    }).join('');
+    dialog.querySelector('[data-family-none]').hidden = shown.length > 0;
+    dialog.querySelector('[data-family-summary]').textContent = shown.length
+      ? 'Showing ' + (from + 1) + '–' + (from + shown.length) + ' of ' + plural(found.length, 'family', 'families')
+      : 'Showing 0 families';
+    var arrow = '<img src="' + dialog.querySelector('.sf-filter img').getAttribute('src') + '" width="16" height="16" alt="">';
+    var html = pageButton('Previous page', page - 1, 'pagination__arrow pagination__arrow--prev', arrow, page === 1);
+    for (var i = 1; i <= last; i++) html += pageButton('Page ' + i, i, 'pagination__page' + (i === page ? ' pagination__page--current' : ''), '<span>' + i + '</span>');
+    pages.innerHTML = html + pageButton('Next page', page + 1, 'pagination__arrow pagination__arrow--next', arrow, page === last);
+    dialog.querySelector('.fam-table-wrap').scrollTop = 0;
+    update();
+  }
+  function resetFilters() {
+    search.value = '';
+    filters.forEach(function (s) { s.value = ''; });
+    page = 1;
+  }
+  function refilter() { page = 1; render(); }
+  search.addEventListener('input', refilter);
+  filters.forEach(function (s) { s.addEventListener('change', refilter); });
+  pages.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-family-page]');
+    if (!btn) return;
+    page = +btn.dataset.familyPage;
+    render();
+    pages.querySelector('[aria-current]').focus();
+  });
+  body.addEventListener('change', function (e) {
+    picked[e.target.value] = e.target.checked;
     update();
   });
+  all.addEventListener('change', function () {
+    body.querySelectorAll('.fam-check').forEach(function (c) { picked[c.value] = all.checked; });
+    update();
+  });
+  // Every opening starts from the families already on the page, so Cancel, X and Esc drop unsaved ticks.
+  document.querySelectorAll('[data-open-dialog="select-family"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      picked = Object.assign({}, applied);
+      resetFilters();
+      render();
+    });
+  });
 
-  // "N Selected" closes the dialog and lists the chosen families on the page (Figma 26:9854).
+  // "Add N families" closes the dialog and lists the chosen families on the page (Figma 26:9854).
   var list = document.querySelector('.fam-list');
   var template = document.getElementById('family-panel');
-  dialog.querySelector('[data-apply-selection]').addEventListener('click', function () {
-    var chosen = rows.filter(function (c) { return c.checked; });
+  apply.addEventListener('click', function () {
+    applied = picked;
+    var chosen = chosenIn(applied);
     list.textContent = '';
-    chosen.forEach(function (c) {
-      var cells = c.closest('tr').cells;
+    chosen.forEach(function (f) {
       var panel = template.content.firstElementChild.cloneNode(true);
-      var title = c.value + ' - ' + cells[1].textContent.trim();
+      var title = f.id + ' - ' + f.name;
       panel.querySelector('[data-family-title]').textContent = title;
       panel.querySelector('[data-toggle-family]').setAttribute('aria-label', title);
-      panel.dataset.compClass = cells[5].textContent.trim();
+      panel.dataset.compClass = f.comp;
       list.appendChild(panel);
     });
     list.hidden = !chosen.length;
@@ -71,9 +189,8 @@
     document.querySelector('.page--selection').classList.toggle('has-families', !!chosen.length);
     list.classList.remove('has-drilldown');
     document.querySelector('[data-page-next]').textContent = 'Next';
-    document.querySelector('[data-selection-meta]').textContent = chosen.length
-      ? chosen.length + (chosen.length === 1 ? ' Family' : ' Families') + ' · 296 SKUs'
-      : '0 Families · 0 SKUs';
+    document.querySelector('[data-selection-meta]').textContent = plural(chosen.length, 'family', 'families') + ' · ' +
+      plural(chosen.reduce(function (sum, f) { return sum + f.articles; }, 0), 'article', 'articles');
     dialog.close();
   });
   // "Drill Down to Article" replaces that family's panel with its article list (Figma 26:10344).
@@ -316,6 +433,10 @@
   var validateIcon = validate.querySelector('img');
   validate.addEventListener('click', function () {
     dialog.dataset.state = 'validated';
+    // The sample file matches one family with 102 articles, so that family comes ticked.
+    FAMILIES.forEach(function (f) { if (f.articles === 102) picked[f.id] = true; });
+    resetFilters();
+    render();
     validateIcon.src = 'assets/icons/refresh-dark.svg';
   });
   dialog.addEventListener('close', function () {

@@ -89,30 +89,37 @@
 .btn-outline { padding: 5px 11px; background: #fff; border: 1px solid #727476; color: #323436; }
 .btn-next { padding: 6px 12px; background: #007dc5; color: #fff; }
 
-/* ---------- Selection & Analysis step (Figma 26:10321, 26:10328) ---------- */
-/* Article Selection Core: one 48px line with title, counts and Manage Families on every state (Muthu, 2026-10-20) */
-.sel-summary {
-  height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 3px 11px;
-  background: #fff; border: 1px solid #bfe0f5; border-radius: 12px;
+/* ---------- Selection & Analysis step (Muthu's reference, 2026-12-22) ---------- */
+/* Promotion facts: the .pcf-summary strip of the previous step, seven facts with dividers */
+.sel-facts { align-items: center; gap: 0; padding: 12px 16px 12px 20px; }
+.sel-facts .pcf-fact { flex: none; gap: 2px; padding: 0 12px; border-left: 1px solid #dbe6ee; white-space: nowrap; }
+.sel-facts .pcf-fact__label { letter-spacing: 0.05em; }
+.sel-facts .pcf-fact__value { min-height: 22px; font-size: 13px; }
+.sel-facts .sel-facts__promo { flex: 1 1 auto; width: 0; min-width: 104px; padding-left: 0; border-left: 0; }
+.sel-facts .sel-facts__shrink { flex: 0 1 auto; min-width: 132px; }
+.sel-facts .sel-facts__type { min-height: 0; line-height: 18px; white-space: normal; } /* wraps on narrow windows instead of being cut */
+.sel-facts__name { overflow: hidden; text-overflow: ellipsis; font: 600 16px/22px "Noto Sans", sans-serif; color: #196c9b; }
+.sel-facts__status { font: 400 12px/18px "Noto Sans", sans-serif; color: #727476; }
+.sel-facts .pcf-fact:last-child { flex: 0 1 auto; min-width: 84px; padding-right: 0; white-space: normal; }
+@media (max-width: 1500px) {
+  .sel-facts { padding-right: 12px; }
+  .sel-facts .pcf-fact { padding: 0 9px; }
+  .sel-facts .pcf-fact__label { font-size: 10px; letter-spacing: 0.03em; }
+  .sel-facts .pcf-fact__value { font-size: 12px; }
 }
-.sel-summary .btn-icon-primary { height: 28px; padding: 4px 10px; font-size: 13px; }
-/* Strip content (Muthu, 2026-10-28): promo name, type, period, families/SKUs from the left, no "Article Selection Core" title */
-.sel-promo { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 24px; margin-right: 16px; white-space: nowrap; }
-.sel-promo__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 600 16px/24px "Noto Sans", sans-serif; letter-spacing: 0.027px; color: #323436; }
-.sel-promo__type, .sel-promo__meta { flex: none; font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #727476; }
-.sel-promo__period { flex: none; display: flex; align-items: center; gap: 6px; font: 400 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #323436; }
-.btn-icon-primary { height: 28px; padding: 4px 10px; font-size: 13px; }
+
+.sel-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #bfe0f5; border-radius: 12px; }
+.sel-card__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 16px; border-bottom: 1px solid #dbe6ee; }
+.sel-card__desc { margin: 2px 0 0; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
 .btn-icon-primary { display: flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 6px 12px; background: #007dc5; border-radius: 6px; font: 500 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.042px; color: #fff; white-space: nowrap; }
-.sel-empty {
-  height: 448px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 3px 11px;
-  background: #fff; border: 1px solid #bfe0f5; border-radius: 12px;
-}
-.sel-empty__text { font: 600 18px/28px "Noto Sans", sans-serif; letter-spacing: 0.027px; color: #727476; white-space: nowrap; }
+.sel-empty { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.sel-empty__icon { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 12px; background: #e5f3fc; color: #007dc5; }
+.sel-empty__title { margin: 0; font: 600 18px/28px "Noto Sans", sans-serif; letter-spacing: 0.027px; color: #323436; }
+.sel-empty__text { max-width: 540px; margin: 4px 0 20px; font: 400 14px/22px "Noto Sans", sans-serif; color: #727476; }
 
 /* ---------- Selected families (Figma 26:9854): one expandable panel per family ---------- */
 .fam-list {
   height: 461px; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow-y: auto; /* Figma: vertical scroll */
-  background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 0.924px #bfe0f5;
 }
 .fam-list[hidden], .sel-empty[hidden] { display: none; }
 .fam-panel { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 5px 11px 11px; background: #fff; border: 1px solid #bfe0f5; border-radius: 6px; }
@@ -426,6 +433,41 @@ th .fam-id { gap: 10px; }
 .fam-alert img { flex: none; }
 .fam-alert--success { background: #d7f6de; font-weight: 400; color: #318500; }
 .fam-alert--error { background: #f6d7d7; font-weight: 300; color: #ec0047; }
+
+/* Select families dialog (Muthu's reference, 2026-12-22): subtitle, one search, three filters, seven columns, Cancel / Add N families */
+.sf-dialog { padding: 18px 0 16px; }
+.sf-dialog .fam-dialog__body { gap: 16px; }
+.sf-dialog .fam-dialog__body > * { margin-left: 24px; margin-right: 24px; }
+.sf-dialog .fam-dialog__body > .sf-head { margin: 0; padding: 0 56px 14px 24px; border-bottom: 1px solid #dbe6ee; }
+.sf-head__desc { margin: 4px 0 0; font: 400 13px/18px "Noto Sans", sans-serif; color: #727476; }
+.sf-head__desc b { font-weight: 600; color: #323436; }
+.sf-dialog .fam-toolbar { height: auto; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+.sf-dialog .fam-search { flex: 1 1 278px; }
+.sf-filter { flex: none; border-color: #c9ccce; }
+.sf-filter .field__select { width: 184px; font-family: "Noto Sans", sans-serif; }
+.sf-dialog .fam-table-wrap { height: clamp(196px, 100vh - 446px, 457px); overflow: auto; }
+.sf-dialog .fam-table { width: 100%; }
+.sf-dialog .fam-table thead th { position: sticky; top: 0; z-index: 1; }
+.sf-dialog .fam-table td { height: 52px; }
+.sf-dialog .fam-table .is-num { text-align: right; }
+.sf-dialog .fam-table .fam-check { display: block; }
+.sf-dialog .fam-check:indeterminate { border: 0; background: #007dc5 linear-gradient(#fff, #fff) center / 10px 2px no-repeat; }
+.sf-dialog .fam-table tr.is-selected td { background: #f0f8fd; }
+.sf-dialog .fam-table tr.is-selected td:first-child { box-shadow: inset 3px 0 0 #007dc5; }
+.sf-name, .sf-line { display: block; overflow: hidden; text-overflow: ellipsis; }
+.sf-name { font-weight: 500; }
+.sf-line { font-size: 11px; line-height: 16px; color: #727476; }
+.sf-dialog .fam-table td.sf-muted { color: #727476; }
+.sf-none { margin: 0; padding: 48px 16px; text-align: center; font: 400 14px/20px "Noto Sans", sans-serif; color: #727476; }
+.sf-none[hidden] { display: none; }
+.sf-dialog .table-footer { justify-content: space-between; padding: 0; }
+.sf-dialog .table-footer__summary { font-weight: 400; font-size: 13px; color: #727476; }
+.sf-dialog .pagination button { cursor: pointer; }
+.sf-dialog .pagination__arrow--prev img { transform: rotate(90deg); }
+.sf-dialog .pagination__arrow--next img { transform: rotate(-90deg); }
+.sf-dialog .pagination__arrow:disabled { opacity: 0.4; cursor: default; }
+.sf-dialog .fam-dialog__body > .fam-footer { height: auto; justify-content: flex-end; gap: 12px; margin: 0; padding: 14px 24px 0; border-top: 1px solid #dbe6ee; }
+.sf-dialog .btn-next:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Volume / Price tables (Muthu, 2026-10-08): the table frame scrolls both ways with
    thin visible scrollbars, and the column headers stay frozen while scrolling */

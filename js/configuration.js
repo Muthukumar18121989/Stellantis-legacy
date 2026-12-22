@@ -25,7 +25,7 @@
 })();
 
 // Next keeps the chosen type and title in the URL for the following step,
-// plus the execution window (?start/?end, YYYY-MM-DD) when both dates are set.
+// plus the execution window (?start/?end, YYYY-MM-DD) when both dates are set, the customer type and the market.
 document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   var base = a.getAttribute('href');
   a.href = base + location.search;
@@ -43,6 +43,10 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
     var q = new URLSearchParams(location.search);
     var s = document.getElementById('cfg-start'), e = document.getElementById('cfg-end');
     if (s && e && s.value && e.value && e.value >= s.value) { q.set('start', s.value); q.set('end', e.value); }
+    // Customer type and market are shown on the next step's promotion strip.
+    var ct = document.querySelector('input[name="customer-type"]:checked'), mk = document.getElementById('cfg-market');
+    if (ct) q.set('customer', ct.value);
+    if (mk) { if (mk.value) q.set('market', mk.value); else q.delete('market'); }
     var qs = q.toString();
     a.href = base + (qs ? '?' + qs : '');
   });

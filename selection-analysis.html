@@ -70,26 +70,56 @@
 
     <main class="cfg-body">
 
-      <!-- Article selection summary (Figma 26:10321) -->
-      <!-- One line, from the left: promo name, type, time period, families and SKUs (Muthu's reference, 2026-10-28); values from the query string, js/selection-analysis.js -->
-      <section class="sel-summary" aria-label="Promotion">
-        <div class="sel-promo">
-          <h2 class="sel-promo__name" data-promo-name title="Spring Promotion">Spring Promotion</h2>
-          <span class="sel-promo__type" data-promo-type title="Discount on MSRP at article level, for the NSC/Importers, with/without threshold">Discount on MSRP · Article level</span>
-          <span class="sel-promo__period"><img src="assets/icons/calendar.svg" width="16" height="16" alt="Time period"><span data-promo-period>20–29 Apr 2026</span></span>
-          <span class="sel-promo__meta" data-selection-meta>0 Families · 0 SKUs</span>
+      <!-- Promotion facts (Muthu's reference, 2026-12-22): same strip as the Configure Parameters step; values from the query string, js/selection-analysis.js -->
+      <section class="pcf-summary sel-facts" aria-label="Promotion">
+        <div class="pcf-fact sel-facts__promo">
+          <h2 class="sel-facts__name" data-promo-name title="Spring Promotion">Spring Promotion</h2>
+          <span class="sel-facts__status">Draft · Iteration 1</span>
         </div>
-        <button class="btn-icon-primary" type="button" data-open-dialog="select-family"><img src="assets/icons/plus.svg" width="16" height="16" alt="">Manage Families</button>
+        <div class="pcf-fact sel-facts__shrink">
+          <span class="pcf-fact__label">Promotion type</span>
+          <span class="pcf-fact__value sel-facts__type" data-promo-type title="Discount on MSRP at article level, for the NSC/Importers, with/without threshold">Discount on MSRP – article level</span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Customer type</span>
+          <span class="pcf-fact__value"><span class="pcf-chip" data-promo-customer>NSC</span></span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Market</span>
+          <span class="pcf-fact__value" data-promo-market>France</span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">WBS code</span>
+          <span class="pcf-fact__value" data-promo-wbs>STLFR2026PRM00045A7B9</span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Period</span>
+          <span class="pcf-fact__value" data-promo-period>20 Apr 2026 – 29 Apr 2026</span>
+        </div>
+        <div class="pcf-fact">
+          <span class="pcf-fact__label">Scope</span>
+          <span class="pcf-fact__value" data-selection-meta>0 families · 0 articles</span>
+        </div>
       </section>
 
-      <!-- Empty state (Figma 26:10328) -->
-      <section class="sel-empty" data-empty-state>
-        <img src="assets/illustrations/empty-families.svg" width="80" height="80" alt="">
-        <p class="sel-empty__text">NO FAMILIES SELECTED. MANAGE FAMILIES TO PROCEES</p>
+      <!-- Families & articles: header with Manage families, then the empty state or the selected families -->
+      <section class="sel-card" aria-labelledby="sel-card-title">
+        <div class="sel-card__head">
+          <div>
+            <h2 class="pcf-section__title" id="sel-card-title">Families &amp; articles</h2>
+            <p class="sel-card__desc">Select the product families and articles included in this promotion.</p>
+          </div>
+          <button class="btn-icon-primary" type="button" data-open-dialog="select-family"><img src="assets/icons/pencil.svg" width="16" height="16" alt="">Manage families</button>
+        </div>
+        <div class="sel-empty" data-empty-state>
+          <span class="sel-empty__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6"/></svg></span>
+          <h3 class="sel-empty__title">No families added yet</h3>
+          <p class="sel-empty__text">Families group related parts, such as brake pads or oil filters. Add at least one family to select articles and run the analysis.</p>
+          <button class="btn-icon-primary" type="button" data-open-dialog="select-family"><img src="assets/icons/plus.svg" width="16" height="16" alt="">Add families</button>
+        </div>
+        <!-- Selected families (Figma 26:9854), filled from the Select families dialog -->
+        <section class="fam-list" aria-label="Selected families" hidden></section>
       </section>
-
-      <!-- Selected families (Figma 26:9854), filled from the Select Family dialog -->
-      <section class="fam-list" aria-label="Selected families" hidden></section>
       <template id="family-panel">
         <article class="fam-panel">
           <div class="fam-panel__head">
@@ -2434,10 +2464,13 @@
     </main>
   </div>
 </div>
-<!-- Select Family dialog (Figma 26:13500) -->
-<dialog class="fam-dialog" id="select-family" aria-labelledby="select-family-title">
+<!-- Select families dialog (Figma 26:13500, reworked from Muthu's reference 2026-12-22); rows, filters and pages come from js/selection-analysis.js -->
+<dialog class="fam-dialog sf-dialog" id="select-family" aria-labelledby="select-family-title">
   <form class="fam-dialog__body" method="dialog" onsubmit="return false">
-    <h2 class="fam-dialog__title" id="select-family-title">Select Family</h2>
+    <div class="sf-head">
+      <h2 class="fam-dialog__title" id="select-family-title">Select families</h2>
+      <p class="sf-head__desc">Choose the product families to include in <b data-promo-name-copy>Spring Promotion</b>. You can select articles within each family in the next step.</p>
+    </div>
     <!-- Upload state (Figma 26:13985) -->
     <div class="fam-upload">
       <div class="fam-upload__field">
@@ -2458,76 +2491,42 @@
     <p class="fam-alert fam-alert--error"><img src="assets/icons/alert-triangle.svg" width="16" height="16" alt="">3 article IDs not found</p>
     <div class="fam-dialog__main">
       <div class="fam-toolbar">
-        <div class="fam-toolbar__search">
-          <label class="fam-search"><img src="assets/icons/search.svg" width="16" height="16" alt=""><input type="search" placeholder="Search by Family ID" aria-label="Search by Family ID"></label>
-          <label class="fam-search"><img src="assets/icons/search.svg" width="16" height="16" alt=""><input type="search" placeholder="Search by Family Name" aria-label="Search by Family Name"></label>
-        </div>
-        <button class="btn-outline-icon" type="button" data-show-upload><img src="assets/icons/upload.svg" width="16" height="16" alt="">Upload</button>
+        <label class="fam-search"><img src="assets/icons/search.svg" width="16" height="16" alt=""><input type="search" placeholder="Search by family ID or name" aria-label="Search by family ID or name" data-family-search></label>
+        <span class="field__control field__control--select sf-filter">
+          <select class="field__select" data-family-filter="line" aria-label="All business lines"><option value="">All business lines</option></select>
+          <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+        </span>
+        <span class="field__control field__control--select sf-filter">
+          <select class="field__select" data-family-filter="category" aria-label="All product categories"><option value="">All product categories</option></select>
+          <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+        </span>
+        <span class="field__control field__control--select sf-filter">
+          <select class="field__select" data-family-filter="comp" aria-label="All comp. classes"><option value="">All comp. classes</option></select>
+          <img src="assets/icons/chevron-down.svg" width="16" height="16" alt="">
+        </span>
+        <button class="btn-outline-icon" type="button" data-show-upload><img src="assets/icons/upload.svg" width="16" height="16" alt="">Upload family list</button>
       </div>
       <div class="fam-table-wrap">
         <table class="fam-table">
-          <colgroup><col style="width:105px"><col style="width:116px"><col style="width:113px"><col style="width:144px"><col style="width:139px"><col style="width:179px"><col style="width:78px"><col style="width:78px"></colgroup>
+          <colgroup><col style="width:52px"><col style="width:76px"><col style="width:236px"><col><col style="width:90px"><col style="width:120px"><col style="width:104px"></colgroup>
           <thead>
             <tr>
-              <th><label class="fam-id"><input class="fam-check" type="checkbox" data-check-all aria-label="Select all families">ID</label></th>
-              <th>Family Name</th><th># Articles</th><th>Business Line</th><th>Product Category</th><th>Competitiveness Class</th><th>DFS Flag</th><th>Supplier Ranges</th>
+              <th><input class="fam-check" type="checkbox" data-check-all aria-label="Select all families on this page"></th>
+              <th>ID</th><th>Family</th><th>Product Category</th><th class="is-num">Articles</th><th>Comp. Class</th><th>DFS Flag</th>
             </tr>
           </thead>
-          <tbody>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109Z5" checked>1109Z5</label></td>
-            <td class="is-light">Filter</td><td>653</td><td>Body</td><td>OEM</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--high"><span class="badge__text">High</span></span></td>
-            <td>Yes</td><td>PRO</td>
-          </tr>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109T0" checked>1109T0</label></td>
-            <td class="is-light">A/C</td><td>1235</td><td>Body</td><td>OEM</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--high"><span class="badge__text">High</span></span></td>
-            <td>No</td><td>PRO</td>
-          </tr>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109Z1">1109Z1</label></td>
-            <td class="is-light">Engine</td><td>127</td><td>Body</td><td>OEM</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--medium"><span class="badge__text">Medium</span></span></td>
-            <td>Yes</td><td>IAM</td>
-          </tr>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109R6">1109R6</label></td>
-            <td class="is-light">Wiper</td><td>80</td><td>Electrical</td><td>Retainera</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--medium"><span class="badge__text">Medium</span></span></td>
-            <td>No</td><td>PRO</td>
-          </tr>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109N2" checked>1109N2</label></td>
-            <td class="is-light">A/C</td><td>426</td><td>Mechanical</td><td>Retainera</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--captive"><span class="badge__text">Captive</span></span></td>
-            <td>No</td><td>LOC</td>
-          </tr>
-          <tr>
-            <td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="1109AZ">1109AZ</label></td>
-            <td class="is-light">Filter</td><td>28</td><td>Body</td><td>OEM</td>
-            <td class="is-soft-line"><span class="badge badge--level badge--high"><span class="badge__text">High</span></span></td>
-            <td>No</td><td>LOC</td>
-          </tr>
-          </tbody>
+          <tbody data-family-rows></tbody>
         </table>
+        <p class="sf-none" data-family-none hidden>No families match these filters.</p>
+      </div>
+      <div class="table-footer">
+        <p class="table-footer__summary" data-family-summary aria-live="polite"></p>
+        <nav class="pagination" aria-label="Pagination" data-family-pages></nav>
       </div>
     </div>
     <div class="fam-footer">
-      <div class="table-footer">
-        <p class="table-footer__summary">Showing 1 to 6 of 15</p>
-        <nav class="pagination" aria-label="Pagination">
-          <button class="pagination__arrow pagination__arrow--prev" type="button" aria-label="Previous page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
-          <button class="pagination__page pagination__page--current" type="button" aria-current="page"><span>1</span></button>
-          <button class="pagination__page" type="button"><span>2</span></button>
-          <button class="pagination__page" type="button"><span>3</span></button>
-          <button class="pagination__page" type="button"><span>4</span></button>
-          <button class="pagination__page" type="button"><span>5</span></button>
-          <button class="pagination__arrow pagination__arrow--next" type="button" aria-label="Next page"><img src="assets/icons/arrow-up.svg" width="16" height="16" alt=""></button>
-        </nav>
-      </div>
-      <button class="btn-selected" type="button" data-apply-selection><span data-selected-count>3 Selected</span><img src="assets/icons/arrow-right.svg" width="20" height="20" alt=""></button>
+      <button class="btn-outline" type="button" data-close-dialog>Cancel</button>
+      <button class="btn-next" type="button" data-apply-selection>Add families</button>
     </div>
   </form>
   <button class="fam-dialog__close" type="button" aria-label="Close" data-close-dialog><img src="assets/icons/x.svg" width="24" height="24" alt=""></button>
