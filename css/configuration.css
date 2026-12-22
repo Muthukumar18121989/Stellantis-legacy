@@ -115,7 +115,8 @@
 .sel-empty { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
 .sel-empty__icon { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 12px; background: #e5f3fc; color: #007dc5; }
 .sel-empty__title { margin: 0; font: 600 18px/28px "Noto Sans", sans-serif; letter-spacing: 0.027px; color: #323436; }
-.sel-empty__text { max-width: 540px; margin: 4px 0 20px; font: 400 14px/22px "Noto Sans", sans-serif; color: #727476; }
+.sel-empty__text b { font-weight: 600; color: #323436; }
+.sel-empty__text { max-width: 540px; margin: 4px 0 0; font: 400 14px/22px "Noto Sans", sans-serif; color: #727476; }
 
 /* ---------- Selected families (Figma 26:9854): one expandable panel per family ---------- */
 .fam-list {
