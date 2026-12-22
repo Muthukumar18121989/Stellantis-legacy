@@ -89,38 +89,18 @@
 .btn-outline { padding: 5px 11px; background: var(--c-card); border: 1px solid var(--c-line2); color: var(--c-ink); }
 .btn-next { padding: 6px 12px; background: var(--c-brand); color: var(--c-on-brand); }
 
-/* ---------- Selection & Analysis step (Muthu's reference, 2026-12-22) ---------- */
-/* Promotion facts: the .pcf-summary strip of the previous step, seven facts with dividers */
-.sel-facts { align-items: center; gap: 0; padding: 12px 16px 12px 20px; }
-.sel-facts .pcf-fact { flex: none; gap: 2px; padding: 0 12px; border-left: 1px solid var(--c-line); white-space: nowrap; }
-.sel-facts .pcf-fact__label { letter-spacing: 0.05em; }
-.sel-facts .pcf-fact__value { min-height: 22px; font-size: 13px; }
-.sel-facts .sel-facts__promo { flex: 1 1 auto; width: 0; min-width: 104px; padding-left: 0; border-left: 0; }
-.sel-facts .sel-facts__shrink { flex: 0 1 auto; min-width: 132px; }
-.sel-facts .sel-facts__type { min-height: 0; line-height: 18px; white-space: normal; } /* wraps on narrow windows instead of being cut */
-.sel-facts__name { overflow: hidden; text-overflow: ellipsis; font: 600 16px/22px var(--font); color: var(--c-ink); }
-.sel-facts__status { font: 400 12px/18px var(--font); color: var(--c-muted); }
-.sel-facts .pcf-fact:last-child { flex: 0 1 auto; min-width: 84px; padding-right: 0; white-space: normal; }
-@media (max-width: 1500px) {
-  .sel-facts { padding-right: 12px; }
-  .sel-facts .pcf-fact { padding: 0 9px; }
-  .sel-facts .pcf-fact__label { font-size: 10px; letter-spacing: 0.03em; }
-  .sel-facts .pcf-fact__value { font-size: 12px; }
-}
-
-.sel-card { display: flex; flex-direction: column; background: var(--c-card); border: 1px solid var(--c-line2); border-radius: var(--rad-lg); }
-.sel-card__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 16px; border-bottom: 1px solid var(--c-line); }
-.sel-card__desc { margin: 2px 0 0; font: 400 13px/18px var(--font); color: var(--c-muted); }
+/* ---------- Selection & Analysis step ----------
+   Strip = .vs-summary (css/validation.css), card and title = .rp-card / .rp-title (css/reports.css). Only the glue is here. */
+.vs-summary__facts.sel-facts { justify-content: space-between; gap: clamp(10px, calc(100vw - 1346px), 36px); }
+.sel-facts__flex { flex: 0 1 auto; min-width: 84px; }
 .btn-icon-primary { display: flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 6px 12px; background: var(--c-brand); border-radius: var(--rad-sm); font: 500 14px/20px var(--font); letter-spacing: 0.042px; color: var(--c-on-brand); white-space: nowrap; }
-.sel-empty { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
-.sel-empty__icon { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 16px; border-radius: var(--rad-lg); background: var(--c-brand-tint); color: var(--c-brand); }
-.sel-empty__title { margin: 0; font: 600 18px/28px var(--font); letter-spacing: 0.027px; color: var(--c-ink); }
-.sel-empty__text b { font-weight: 600; color: var(--c-ink); }
-.sel-empty__text { max-width: 540px; margin: 4px 0 0; font: 400 14px/22px var(--font); color: var(--c-muted); }
+/* Empty state (Figma 26:10328) */
+.sel-empty { height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.sel-empty__text { font: 600 18px/28px var(--font); letter-spacing: 0.027px; color: var(--c-muted); white-space: nowrap; }
 
 /* ---------- Selected families (Figma 26:9854): one expandable panel per family ---------- */
 .fam-list {
-  height: 461px; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow-y: auto; /* Figma: vertical scroll */
+  height: 461px; display: flex; flex-direction: column; gap: 12px; padding: 12px; margin: -12px; overflow-y: auto; /* Figma: vertical scroll; margin lines the panels up with the card title */
 }
 .fam-list[hidden], .sel-empty[hidden] { display: none; }
 .fam-panel { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 5px 11px 11px; background: var(--c-card); border: 1px solid var(--c-line2); border-radius: var(--rad-sm); }
@@ -435,40 +415,23 @@ th .fam-id { gap: 10px; }
 .fam-alert--success { background: var(--c-green-bg); font-weight: 400; color: var(--c-green); }
 .fam-alert--error { background: var(--c-red-bg); font-weight: 400; color: var(--c-red); }
 
-/* Select families dialog (Muthu's reference, 2026-12-22): subtitle, one search, three filters, seven columns, Cancel / Add N families */
-.sf-dialog { padding: 18px 0 16px; }
-.sf-dialog .fam-dialog__body { gap: 16px; }
-.sf-dialog .fam-dialog__body > * { margin-left: 24px; margin-right: 24px; }
-.sf-dialog .fam-dialog__body > .sf-head { margin: 0; padding: 0 56px 14px 24px; border-bottom: 1px solid var(--c-line); }
-.sf-head__desc { margin: 4px 0 0; font: 400 13px/18px var(--font); color: var(--c-muted); }
-.sf-head__desc b { font-weight: 600; color: var(--c-ink); }
-.sf-dialog .fam-toolbar { height: auto; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
-.sf-dialog .fam-search { flex: 1 1 278px; }
-.sf-filter { flex: none; border-color: var(--c-line2); }
-.sf-filter .field__select { width: 184px; font-family: var(--font); }
-.sf-dialog .fam-table-wrap { height: clamp(196px, 100vh - 446px, 457px); overflow: auto; }
-.sf-dialog .fam-table { width: 100%; }
+/* Select families dialog (Muthu's reference, 2026-12-22): built from the Select Family and Free Article Selector parts
+   (.fam-dialog, .fa-head, .fam-toolbar, .fam-search, .fam-table, .fam-footer, .fa-footer). Only the glue is here. */
+.sf-dialog .fam-toolbar__search { gap: 12px; }
+.sf-dialog .fam-search { width: 206px; }
+.sf-dialog .sf-filter { width: 156px; }
+.sf-dialog .sf-filter:has([data-family-filter="category"]) { width: 182px; }
+.sf-filter .fa-combo__value { appearance: none; height: 20px; padding: 0; border: 0; outline: 0; background: none; cursor: pointer; }
+.sf-filter:focus-within { border-color: var(--c-brand); }
+.sf-filter img { flex: none; pointer-events: none; }
+.sf-dialog .fam-table-wrap { height: clamp(184px, 100vh - 330px, 428px); overflow-y: auto; }
 .sf-dialog .fam-table thead th { position: sticky; top: 0; z-index: 1; }
-.sf-dialog .fam-table td { height: 52px; }
-.sf-dialog .fam-table .is-num { text-align: right; }
-.sf-dialog .fam-table .fam-check { display: block; }
-.sf-dialog .fam-check:indeterminate { border: 0; background: var(--c-brand) linear-gradient(var(--c-on-brand), var(--c-on-brand)) center / 10px 2px no-repeat; }
-.sf-dialog .fam-table tr.is-selected td { background: var(--c-brand-tint); }
-.sf-dialog .fam-table tr.is-selected td:first-child { box-shadow: inset 3px 0 0 var(--c-brand); }
 .sf-name, .sf-line { display: block; overflow: hidden; text-overflow: ellipsis; }
 .sf-name { font-weight: 500; }
-.sf-line { font-size: 11px; line-height: 16px; color: var(--c-muted); }
-.sf-dialog .fam-table td.sf-muted { color: var(--c-muted); }
-.sf-none { margin: 0; padding: 48px 16px; text-align: center; font: 400 14px/20px var(--font); color: var(--c-muted); }
-.sf-none[hidden] { display: none; }
-.sf-dialog .table-footer { justify-content: space-between; padding: 0; }
-.sf-dialog .table-footer__summary { font-weight: 400; font-size: 13px; color: var(--c-muted); }
-.sf-dialog .pagination button { cursor: pointer; }
-.sf-dialog .pagination__arrow--prev img { transform: rotate(90deg); }
-.sf-dialog .pagination__arrow--next img { transform: rotate(-90deg); }
+.sf-line { line-height: 16px; color: var(--c-muted); }
+.sf-dialog .fa-footer .pagination__arrow--next img { transform: rotate(180deg); } /* arrow-up.svg is a left chevron */
 .sf-dialog .pagination__arrow:disabled { opacity: 0.4; cursor: default; }
-.sf-dialog .fam-dialog__body > .fam-footer { height: auto; justify-content: flex-end; gap: 12px; margin: 0; padding: 14px 24px 0; border-top: 1px solid var(--c-line); }
-.sf-dialog .btn-next:disabled { opacity: 0.45; cursor: not-allowed; }
+.sf-dialog [data-apply-selection]:disabled { opacity: 0.45; cursor: not-allowed; } /* same as .btn-create:disabled */
 
 /* Volume / Price tables (Muthu, 2026-10-08): the table frame scrolls both ways with
    thin visible scrollbars, and the column headers stay frozen while scrolling */

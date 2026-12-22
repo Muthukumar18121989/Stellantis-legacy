@@ -66,6 +66,8 @@
     ['00036', 'ERP - BATTERY', 'EUROREPAR', 'Gamme ERP WEAR PARTS', 49, 'High', false]
   ].map(function (f) { return { id: f[0], name: f[1], line: f[2], category: f[3], articles: f[4], comp: f[5], dfs: f[6] }; });
   var PAGE_SIZE = 8;
+  // Page arrow icon, taken from the page so that the New Design look keeps its own copy
+  var ARROW = document.querySelector('#free-article .pagination__arrow img').outerHTML;
   var dialog = document.getElementById('select-family');
   var all = dialog.querySelector('[data-check-all]');
   var body = dialog.querySelector('[data-family-rows]');
@@ -96,11 +98,9 @@
     var checks = Array.prototype.slice.call(body.querySelectorAll('.fam-check'));
     var on = checks.filter(function (c) {
       c.checked = !!picked[c.value];
-      c.closest('tr').classList.toggle('is-selected', c.checked);
       return c.checked;
     }).length;
     all.checked = on > 0 && on === checks.length;
-    all.indeterminate = on > 0 && on < checks.length;
     all.disabled = !checks.length;
     var n = chosenIn(picked).length;
     // Once families are on the page the button saves the new list, which may also be empty.
@@ -119,21 +119,18 @@
     var from = (page - 1) * PAGE_SIZE;
     var shown = found.slice(from, from + PAGE_SIZE);
     body.innerHTML = shown.map(function (f) {
-      return '<tr><td><input class="fam-check" type="checkbox" name="family" value="' + f.id + '" aria-label="' + f.id + ' ' + f.name + '"></td>' +
-        '<td class="is-light">' + f.id + '</td>' +
+      return '<tr><td class="is-light"><label class="fam-id"><input class="fam-check" type="checkbox" name="family" value="' + f.id + '">' + f.id + '</label></td>' +
         '<td><span class="sf-name">' + f.name + '</span><span class="sf-line">' + f.line + '</span></td>' +
-        '<td>' + f.category + '</td><td class="is-num">' + f.articles + '</td>' +
-        '<td><span class="badge badge--level badge--' + f.comp.toLowerCase() + '"><span class="badge__text">' + f.comp + '</span></span></td>' +
-        '<td' + (f.dfs ? '>Flagged' : ' class="sf-muted">Not flagged') + '</td></tr>';
-    }).join('');
-    dialog.querySelector('[data-family-none]').hidden = shown.length > 0;
+        '<td>' + f.category + '</td><td>' + f.articles + '</td>' +
+        '<td class="is-soft-line"><span class="badge badge--level badge--' + f.comp.toLowerCase() + '"><span class="badge__text">' + f.comp + '</span></span></td>' +
+        '<td>' + (f.dfs ? 'Flagged' : 'Not flagged') + '</td></tr>';
+    }).join('') || '<tr class="fa-empty"><td colspan="6">No families match these filters.</td></tr>';
     dialog.querySelector('[data-family-summary]').textContent = shown.length
       ? 'Showing ' + (from + 1) + '–' + (from + shown.length) + ' of ' + plural(found.length, 'family', 'families')
       : 'Showing 0 families';
-    var arrow = '<img src="' + dialog.querySelector('.sf-filter img').getAttribute('src') + '" width="16" height="16" alt="">';
-    var html = pageButton('Previous page', page - 1, 'pagination__arrow pagination__arrow--prev', arrow, page === 1);
+    var html = pageButton('Previous page', page - 1, 'pagination__arrow pagination__arrow--prev', ARROW, page === 1);
     for (var i = 1; i <= last; i++) html += pageButton('Page ' + i, i, 'pagination__page' + (i === page ? ' pagination__page--current' : ''), '<span>' + i + '</span>');
-    pages.innerHTML = html + pageButton('Next page', page + 1, 'pagination__arrow pagination__arrow--next', arrow, page === last);
+    pages.innerHTML = html + pageButton('Next page', page + 1, 'pagination__arrow pagination__arrow--next', ARROW, page === last);
     dialog.querySelector('.fam-table-wrap').scrollTop = 0;
     update();
   }
