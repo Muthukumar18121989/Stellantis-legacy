@@ -1,5 +1,5 @@
 // Report Hub, Advanced Analytics tab (Muthu's reference images, 2026-12-21): Filters, Sales Trend vs Forecast,
-// Price Elasticity, then Seasonality by Market with Cannibalisation Analysis beside it (2026-12-23).
+// Price Elasticity, then Seasonality by Market, Cannibalisation Analysis, one below the other.
 // Charts are SVG drawn here at the card's current width (redrawn on resize and when the tab opens). Colours come from
 // the --aa-* custom properties on .aa (css/reports.css), so the Stellantis New Design theme can recolour them.
 // All values are static sample data; Germany / Spain / PR-2026-0412 match the reference images.
@@ -278,7 +278,7 @@
       rows.appendChild(tr);
     });
 
-    var c = svgFor(root.querySelector('[data-aa-chart="waterfall"]'), 300);
+    var c = svgFor(root.querySelector('[data-aa-chart="waterfall"]'), 400);
     var m = { l: 20, r: 20, t: 34, b: 40 }, pw = c.w - m.l - m.r, ph = c.h - m.t - m.b;
     var top = (d.baseline + d.gross) * 1.0;
     var y = function (v) { return m.t + ph - v / top * ph; };
