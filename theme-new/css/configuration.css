@@ -625,6 +625,7 @@ th .fam-id { gap: 10px; }
 .pcf-group[hidden] { display: none; }
 .pcf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pcf-cols--wbs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } /* room for the whole WBS code at 1280 */
+.pcf-cols--wbs:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); } /* xF: no WBS Code, brands fill the row */
 .pcf-label { font: 600 14px/20px var(--font); letter-spacing: 0.04px; color: var(--c-ink); }
 .pcf-label b { font-weight: 600; color: var(--c-red); }
 .pcf-label i { font-style: normal; font-weight: 400; font-size: 13px; color: var(--c-muted); }
