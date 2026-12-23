@@ -390,3 +390,17 @@
 .aa-f-period { min-width: 300px; }
 .aa-heat tbody th { font: 600 12px/18px var(--font); color: var(--c-ink); text-align: left; padding-left: 10px; }
 .rp-pipe__foot { justify-content: flex-end; }
+
+/* 2026-12-23 Promotions v6 (Muthu's HTML): five filters on row 1, period + actions on row 2, family rows in the article table */
+.rp-filters--aa .pf-f { flex: 1 1 0; }
+.pf-row2 { justify-content: space-between; }
+.pf-row2 .aa-f-period { flex: 0 1 480px; }
+.pf-msg { margin: 0; }
+.rp-pt__fam td { background: var(--c-paper); cursor: pointer; }
+.rp-pt__fam .rp-two b { color: var(--c-ink); }
+.rp-cnt { display: inline-flex; align-items: center; height: 20px; margin-left: 8px; padding: 0 8px; border-radius: 1000px; background: var(--c-paper); box-shadow: inset 0 0 0 1px var(--c-line); font: 500 10px/15px var(--font); color: var(--c-ink2); white-space: nowrap; }
+.rp-fam-cell { display: flex; align-items: center; gap: 8px; }
+.rp-fam-cell .rp-toggle img { transform: rotate(-90deg); transition: transform 0.15s; }
+.rp-fam-cell .rp-toggle[aria-expanded="true"] img { transform: none; }
+.rp-pt__art td:first-child { padding-left: 34px; }
+.rp-note { display: block; font: 400 10px/14px var(--font); color: var(--c-muted); }

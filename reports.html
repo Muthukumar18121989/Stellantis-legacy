@@ -74,31 +74,42 @@
       <!-- Filters (Muthu's reference images, 2026-12-21), same legacy parts as the Advanced Analytics filters -->
       <section class="rp-filters rp-filters--aa" aria-label="Filters" data-pf-filters>
         <div class="rp-filters__row">
-          <div class="field aa-f-family">
+          <div class="field pf-f">
             <span class="field__label">Customer type</span>
-            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Customer type"><option value="">Select customer type</option><option>NSC</option><option>Importer</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Customer type" data-pf="ct"><option value="">Select customer type</option><option>NSC</option><option>Importer</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
           </div>
-          <div class="field aa-f-family">
+          <div class="field pf-f">
             <span class="field__label">Market</span>
-            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Market"><option>All markets</option><option>France</option><option>Italy</option><option>Germany</option><option>Spain</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Market" data-pf="mk"><option value="">All markets</option><option>FR</option><option>IT</option><option>Importer A</option><option>Importer B</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
           </div>
-          <div class="field aa-f-family">
+          <div class="field pf-f">
+            <span class="field__label">Applicability</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Applicability" data-pf="ap"><option value="">All (xP + xF)</option><option>xP</option><option>xF</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+          <div class="field pf-f">
             <span class="field__label">Product family</span>
-            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Product family"><option>All families</option><option>Radiators</option><option>Brakes</option><option>Filters</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Product family" data-pf="fa"><option value="">All families</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
           </div>
+          <div class="field pf-f">
+            <span class="field__label">Article</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Article" data-pf="ar"><option value="">All articles</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
+        </div>
+        <div class="rp-filters__row pf-row2">
           <div class="field aa-f-period">
             <span class="field__label" id="pf-period-label">Promotion period</span>
             <div class="aa-period" role="group" aria-labelledby="pf-period-label">
-              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-02" aria-label="From month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-02" aria-label="From month" data-pf="from"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
               <span class="field__label">to</span>
-              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-05" aria-label="To month"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
+              <span class="field__control"><input class="field__value field__value--noto aa-input" type="month" value="2027-05" aria-label="To month" data-pf="to"><img src="assets/icons/calendar.svg" width="16" height="16" alt=""></span>
             </div>
           </div>
           <div class="rp-filters__actions">
             <button class="icon-btn" type="button" aria-label="Reset" data-tooltip="Reset" data-pf-reset><img src="assets/icons/refresh.svg" width="16" height="16" alt=""></button>
-            <button class="rp-btn" type="button">Apply</button>
+            <button class="rp-btn" type="button" data-pf-apply>Apply</button>
           </div>
         </div>
+        <p class="rp-warn pf-msg" data-pf-msg aria-live="polite" hidden></p>
       </section>
 
       <!-- Promotion Pipeline: stage colours from the Promotion Stage Tracker steps -->
@@ -146,7 +157,7 @@
         <div class="rp-title rp-title--desc rp-title--split">
           <div>
             <h2 class="rp-title__text">Promotion Tracking</h2>
-            <p class="rp-title__desc"><span>One row per promotion. Expand to see its articles; select an article for full price build-up, cost and margin.</span></p>
+            <p class="rp-title__desc"><span>One row per promotion. Expand to see its families; expand a family to see its articles; select <b>Details</b> for full price build-up, cost and margin.</span></p>
           </div>
         </div>
         <div class="rp-table-wrap rp-pt-wrap">

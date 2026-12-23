@@ -1,5 +1,5 @@
 // Report Hub, Promotions tab (Muthu's reference images, 2026-12-21): Filters, Promotion Pipeline, Performance Summary,
-// Promotion Tracking. Tracking rows expand to the promotion's articles; an article's "Details" opens the price build-up
+// Promotion Tracking. Tracking rows expand to the promotion's families, families to their articles (v6, 2026-12-23); an article's "Details" opens the price build-up
 // pane (dialog#rp-article, the User Manual right-pane look). Pipeline stages filter the tracking table.
 // Static sample data; pptest03 / ERADIATOR 1610173980 match the reference images.
 (function () {
@@ -7,8 +7,10 @@
   if (!root) return;
 
   var BASE = '00005 \u2013 ERP RADIATOR OTHM';
+  var FLY = '00007 \u2013 NEW ENGINE FLYWHEEL';
   var ART_A = { name: 'ERADIATOR', code: '1610173980', sub: BASE, chain: [320, 272, 258.40, 244.61, 232.38], pcts: [15.0, 5.0, 5.3, 5.0], cost: 121.95 };
   var ART_B = { name: 'ERADIATOR', code: '1610174080', sub: BASE, chain: [411.60, 349.86, 332.37, 314.75, 299.01], pcts: [15.0, 5.0, 5.3, 5.0], cost: 146.67 };
+  var ART_C = { name: 'FLYWHEEL', code: '9801234580', sub: FLY, chain: [585.88, 498.00, 473.10, 448.00, 412.16], pcts: [15.0, 5.0, 5.3, 8.0], cost: 268.80 };
   function line(art, market, be, target, actual) {
     return Object.assign({}, art, { market: market, be: be, target: target, actual: actual });
   }
@@ -24,7 +26,7 @@
     { name: 'pptest01', id: 'PRM00000009734', type: 'NSC', appl: 'xP', status: 'Approved', period: ['01 Feb 2027 \u2013', '31 Mar 2027'], markets: ['IT'], more: 0,
       scheme: 'Discount on MSRP at article level for the NSC', iter: 'Iteration 1 (approved)',
       kpi: { order: '\u2013', invoiced: '\u2013', cost: '\u20ac2,000', mBefore: '53.4%', mAfter: '50.9%', pts: '-2.5 pts' },
-      lines: [line(ART_B, 'IT', 64, 85, null)] }
+      lines: [line(ART_C, 'IT', 60, 85, null)] }
   ];
   PROMOS.forEach(function (p) {
     p.target = p.lines.reduce(function (a, l) { return a + l.target; }, 0);
@@ -66,17 +68,21 @@
   }
   function detailRow(p, i) {
     var k = p.kpi;
+    // promotion D3NP margin = article margins weighted by target, as on the family rows
+    var tgAll = p.lines.reduce(function (t, l) { return t + l.target; }, 0);
+    var wb = p.lines.reduce(function (t, l) { return t + margin(l.chain[3], l.cost) * l.target; }, 0) / tgAll;
+    var wa = p.lines.reduce(function (t, l) { return t + margin(l.chain[4], l.cost) * l.target; }, 0) / tgAll;
     var tiles = [
       ['Order intake revenue', k.order], ['Invoiced revenue', k.invoiced], ['Execution cost', k.cost],
-      ['D3NP margin', k.mBefore + ' \u2192 ' + k.mAfter + ' <small class="rp-pts">' + k.pts + '</small>'],
+      ['D3NP margin', pct(wb) + ' \u2192 ' + pct(wa) + ' <small class="rp-pts">' + (wa - wb).toFixed(1) + ' pts</small>'],
       ['Net result', '\u2013'],
       ['ROI', '\u2013']
     ].map(function (t) { return '<div class="rp-tile"><span class="rp-tile__label">' + t[0] + '</span><span class="rp-tile__value">' + t[1] + '</span></div>'; }).join('');
-    var arts = p.lines.map(function (l, li) {
+    function artRow(l, li, fk) {
       var mb = margin(l.chain[3], l.cost), ma = margin(l.chain[4], l.cost);
       var ach = l.actual === null ? null : l.actual / l.target * 100;
       var warn = l.actual !== null && l.actual < l.be ? '<span class="rp-warn-icon" title="Actual below break-even">\u26a0</span> ' : '';
-      return '<tr>' +
+      return '<tr class="rp-pt__art" data-fam-of="' + fk + '" hidden>' +
         '<td><span class="rp-two"><span><b>' + esc(l.name) + '</b> <span class="rp-muted">' + esc(l.code) + '</span></span><small>' + esc(l.sub) + '</small></span></td>' +
         '<td>' + esc(l.market) + '</td>' +
         '<td>' + pct(l.pcts[3]) + '</td>' +
@@ -86,16 +92,46 @@
         '<td>' + (l.actual === null ? '<em class="rp-muted">Not started</em>' : warn + n0(l.actual)) + '</td>' +
         '<td>' + (ach === null ? '<span class="rp-muted">\u2013</span>' : bar(ach)) + '</td>' +
         '<td><button class="rp-link" type="button" data-details="' + i + ':' + li + '">Details \u203a</button></td></tr>';
+    }
+    // one family row per product family, its articles underneath (collapsed until the family is opened)
+    var fams = {};
+    p.lines.forEach(function (l, li) { (fams[l.sub] = fams[l.sub] || []).push([l, li]); });
+    var arts = Object.keys(fams).map(function (fam, fi) {
+      var L = fams[fam].map(function (x) { return x[0]; }), fk = i + '-' + fi;
+      var started = L.filter(function (l) { return l.actual !== null; });
+      var tg = L.reduce(function (a, l) { return a + l.target; }, 0);
+      var tgS = started.reduce(function (a, l) { return a + l.target; }, 0);
+      var ac = started.length ? started.reduce(function (a, l) { return a + l.actual; }, 0) : null;
+      var be = L.reduce(function (a, l) { return a + l.be; }, 0);
+      var mb = L.reduce(function (a, l) { return a + margin(l.chain[3], l.cost) * l.target; }, 0) / tg;
+      var ma = L.reduce(function (a, l) { return a + margin(l.chain[4], l.cost) * l.target; }, 0) / tg;
+      var codes = L.map(function (l) { return l.code; }).filter(function (c, k, all) { return all.indexOf(c) === k; }).length;
+      var mks = L.map(function (l) { return l.market; }).filter(function (c, k, all) { return all.indexOf(c) === k; });
+      var ds = L.map(function (l) { return l.pcts[3]; }), dmin = Math.min.apply(null, ds), dmax = Math.max.apply(null, ds);
+      var below = started.filter(function (l) { return l.actual < l.be; }).length;
+      var row = '<tr class="rp-pt__fam" data-fam="' + fk + '">' +
+        '<td><span class="rp-fam-cell"><button class="rp-toggle" type="button" aria-expanded="false" aria-label="Show articles of ' + esc(fam) + '"><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></button>' +
+        '<span class="rp-two"><b>' + esc(fam) + '</b><span><span class="rp-cnt">' + codes + ' article' + (codes > 1 ? 's' : '') + '</span>' +
+        (L.length > codes ? ' <small>' + L.length + ' lines</small>' : '') + '</span></span></span></td>' +
+        '<td>' + mks.map(esc).join(', ') + '</td>' +
+        '<td>' + (dmin === dmax ? pct(dmin) : pct(dmin) + '\u2013' + pct(dmax)) + '</td>' +
+        '<td><span class="rp-note">varies by article</span></td>' +
+        '<td><span class="rp-two rp-two--end"><span>' + pct(mb) + ' \u2192 <b>' + pct(ma) + '</b></span><span class="rp-note">weighted by target</span></span></td>' +
+        '<td>' + n0(be) + '</td><td>' + n0(tg) + '</td>' +
+        '<td>' + (ac === null ? '<em class="rp-muted">Not started</em>' : n0(ac)) + '</td>' +
+        '<td>' + (ac === null ? '<span class="rp-muted">\u2013</span>' : bar(ac / tgS * 100)) +
+        (below ? '<span class="rp-warn">\u26a0 ' + below + ' line' + (below > 1 ? 's' : '') + ' below break-even</span>' : '') + '</td><td></td></tr>';
+      return row + fams[fam].map(function (x) { return artRow(x[0], x[1], fk); }).join('');
     }).join('');
     return '<tr class="rp-pt__detail" data-detail="' + i + '" hidden><td colspan="10"><div class="rp-pt__inner">' +
       '<p class="rp-pt__scheme"><b>' + esc(p.scheme) + '</b> \u00b7 ' + esc(p.iter) + '</p>' +
       '<div class="rp-tiles rp-tiles--six">' + tiles + '</div>' +
       '<div class="rp-aa-wrap aa-table-wrap"><table class="rp-aa-table rp-arts">' +
       '<colgroup><col style="width:20%"><col style="width:10%"><col style="width:7%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:5%"></colgroup>' +
-      '<thead><tr><th scope="col">Article</th><th scope="col">Market / Importer</th><th scope="col">Discount</th><th scope="col">Price<span class="rp-th-sub">D3NP \u2192 promo</span></th>' +
+      '<thead><tr><th scope="col">Family / Article</th><th scope="col">Market / Importer</th><th scope="col">Discount</th><th scope="col">Price<span class="rp-th-sub">D3NP \u2192 promo</span></th>' +
       '<th scope="col">D3NP margin<span class="rp-th-sub">before \u2192 after</span></th><th scope="col">Break-even</th><th scope="col">Target</th><th scope="col">Actual invoiced</th><th scope="col">Achievement</th><th scope="col"><span class="rp-sr">Details</span></th></tr></thead>' +
       '<tbody>' + arts + '</tbody></table></div>' +
-      '<p class="rp-title__desc rp-pt__note"><span>Select an article to see its full price build-up, cost and margin. \u26a0 = actual below break-even.</span></p>' +
+      '<p class="rp-title__desc rp-pt__note"><span>Select a family to see its articles. Select <b>Details</b> on an article for full price build-up, cost and margin. \u26a0 = actual below break-even.</span></p>' +
       '</div></td></tr>';
   }
   function render() {
@@ -106,7 +142,14 @@
       ? 'Showing 1\u2013' + shown.length + ' of ' + shown.length + ' promotions' : 'Showing 0 of 0 promotions';
   }
   rows.addEventListener('click', function (e) {
-    var t = e.target.closest('.rp-toggle');
+    var fr = e.target.closest('.rp-pt__fam');
+    if (fr) {
+      var ft = fr.querySelector('.rp-toggle'), fopen = ft.getAttribute('aria-expanded') !== 'true';
+      ft.setAttribute('aria-expanded', fopen ? 'true' : 'false');
+      rows.querySelectorAll('[data-fam-of="' + fr.dataset.fam + '"]').forEach(function (r) { r.hidden = !fopen; });
+      return;
+    }
+    var t = e.target.closest('.rp-pt__row .rp-toggle');
     if (t) {
       var i = t.closest('tr').dataset.row, open = t.getAttribute('aria-expanded') !== 'true';
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -132,9 +175,34 @@
     });
   });
 
-  /* ---------------- filters: Reset puts the defaults back ---------------- */
-  var defaults = Array.prototype.map.call(root.querySelectorAll('[data-pf-filters] input, [data-pf-filters] select'), function (f) { return [f, f.value]; });
-  root.querySelector('[data-pf-reset]').addEventListener('click', function () { defaults.forEach(function (d) { d[0].value = d[1]; }); });
+  /* ---------------- filters: family and article lists come from the data; the article list follows the family ---------------- */
+  function f(k) { return root.querySelector('[data-pf="' + k + '"]'); }
+  var allLines = [].concat.apply([], PROMOS.map(function (p) { return p.lines; }));
+  function fill(sel, list, first) {
+    var v = sel.value;
+    sel.innerHTML = '<option value="">' + first + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+    if (list.some(function (o) { return o[0] === v; })) sel.value = v;
+  }
+  function uniq(list) { var seen = {}; return list.filter(function (o) { return seen[o[0]] ? false : (seen[o[0]] = true); }); }
+  function fillArticles() {
+    var fam = f('fa').value;
+    fill(f('ar'), uniq(allLines.filter(function (l) { return !fam || l.sub === fam; }).map(function (l) { return [l.code, l.code + ' \u00b7 ' + l.name]; })), 'All articles');
+  }
+  fill(f('fa'), uniq(allLines.map(function (l) { return [l.sub, l.sub]; })), 'All families');
+  fillArticles();
+  f('fa').addEventListener('change', fillArticles);
+  var msg = root.querySelector('[data-pf-msg]');
+  root.querySelector('[data-pf-apply]').addEventListener('click', function () {
+    var bad = f('from').value && f('to').value && f('from').value > f('to').value;
+    msg.textContent = bad ? 'End month must be the same as or after the start month.' : '';
+    msg.hidden = !bad;
+  });
+  var defaults = Array.prototype.map.call(root.querySelectorAll('[data-pf-filters] input, [data-pf-filters] select'), function (el) { return [el, el.value]; });
+  root.querySelector('[data-pf-reset]').addEventListener('click', function () {
+    defaults.forEach(function (d) { d[0].value = d[1]; });
+    fillArticles();
+    msg.hidden = true;
+  });
   root.querySelectorAll('.aa-period .field__control').forEach(function (f) {
     f.addEventListener('click', function () { var i = f.querySelector('input'); if (i.showPicker) try { i.showPicker(); } catch (e) { i.focus(); } });
   });

@@ -389,3 +389,17 @@
 .aa-f-period { min-width: 300px; }
 .aa-heat tbody th { font: 600 12px/18px "Poppins", sans-serif; color: #323436; text-align: left; padding-left: 10px; }
 .rp-pipe__foot { justify-content: flex-end; }
+
+/* 2026-12-23 Promotions v6 (Muthu's HTML): five filters on row 1, period + actions on row 2, family rows in the article table */
+.rp-filters--aa .pf-f { flex: 1 1 0; }
+.pf-row2 { justify-content: space-between; }
+.pf-row2 .aa-f-period { flex: 0 1 480px; }
+.pf-msg { margin: 0; }
+.rp-pt__fam td { background: #f4f9fc; cursor: pointer; }
+.rp-pt__fam .rp-two b { color: #323436; }
+.rp-cnt { display: inline-flex; align-items: center; height: 20px; margin-left: 8px; padding: 0 8px; border-radius: 1000px; background: #eff9ff; box-shadow: inset 0 0 0 1px #bfe0f5; font: 500 10px/15px "Noto Sans", sans-serif; color: #3f4047; white-space: nowrap; }
+.rp-fam-cell { display: flex; align-items: center; gap: 8px; }
+.rp-fam-cell .rp-toggle img { transform: rotate(-90deg); transition: transform 0.15s; }
+.rp-fam-cell .rp-toggle[aria-expanded="true"] img { transform: none; }
+.rp-pt__art td:first-child { padding-left: 34px; }
+.rp-note { display: block; font: 400 10px/14px "Noto Sans", sans-serif; color: #727476; }
