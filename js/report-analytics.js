@@ -197,7 +197,8 @@
       el('polyline', { points: pts.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join(' '), fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-dasharray': '9 6' }, c.svg);
       var d = el('circle', { cx: x(sat), cy: y(v), r: 6.5, fill: color }, c.svg);
       tip(d, name + ': ' + signed(v) + '% volume at ' + sat + '% price');
-      text(c.svg, x(sat) + 14, y(v) - 9, name + ' ' + signed(v) + '%', { class: 'aa-svg__label', fill: color });
+      if (name === 'Promo') text(c.svg, x(sat) - 12, y(v) + 20, name + ' ' + signed(v) + '%', { class: 'aa-svg__label', fill: color, 'text-anchor': 'end' }); // under-left of its dot, clear of both lines
+      else text(c.svg, x(sat) + 14, y(v) - 9, name + ' ' + signed(v) + '%', { class: 'aa-svg__label', fill: color });
     }
     curve(org, -Math.round(org * 0.88), cssVar('--aa-organic'), 'Non-promo');
     curve(pro, -Math.round(pro * 0.95), cssVar('--aa-promoline'), 'Promo');
