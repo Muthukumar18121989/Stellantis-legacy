@@ -139,15 +139,27 @@
                 <label class="pcf-option"><input type="radio" name="applicability" value="xF"><span><b>xF</b>Only articles held under xF are loaded.</span></label>
               </div>
             </div>
-            <div class="pcf-group">
-              <label class="pcf-label" for="cfg-brand">Stellantis Brands <i>(optional)</i></label>
-              <span class="pcf-select-wrap">
-                <select class="pcf-input pcf-select" id="cfg-brand">
-                  <option value="">All brands</option>
-                  <option>Peugeot</option><option>Citroën</option><option>Fiat</option><option>Jeep</option><option>Opel</option>
-                </select>
-              </span>
-              <span class="pcf-help">Leave as “All brands” to include every brand.</span>
+            <div class="pcf-cols pcf-cols--wbs">
+              <div class="pcf-group">
+                <label class="pcf-label" for="cfg-brand">Stellantis Brands <i>(optional)</i></label>
+                <span class="pcf-select-wrap">
+                  <select class="pcf-input pcf-select" id="cfg-brand">
+                    <option value="">All brands</option>
+                    <option>Peugeot</option><option>Citroën</option><option>Fiat</option><option>Jeep</option><option>Opel</option>
+                  </select>
+                </span>
+                <span class="pcf-help">Leave as “All brands” to include every brand.</span>
+              </div>
+              <!-- WBS Code: xP only (Muthu, 2026-12-23); hidden and cleared for xF -->
+              <div class="pcf-group" id="cfg-wbs-group">
+                <label class="pcf-label" for="cfg-wbs">WBS Code <i>(optional)</i></label>
+                <span class="pcf-select-wrap">
+                  <select class="pcf-input pcf-select" id="cfg-wbs">
+                    <option value="">Select WBS code</option>
+                    <option>STLFR2026PRM00045A7B9</option><option>STLIT2027PRM00012C4D8</option>
+                  </select>
+                </span>
+              </div>
             </div>
           </section>
         </div>

@@ -96,6 +96,22 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   if (fromDialog && !fromDialog.checked) { fromDialog.checked = true; fromDialog.dispatchEvent(new Event('change', { bubbles: true })); }
 })();
 
+// WBS Code applies to xP only (Muthu, 2026-12-23): hidden and cleared for xF.
+// The options are the sample codes of the WBS Code Management page that have not expired.
+(function () {
+  var group = document.getElementById('cfg-wbs-group');
+  var wbs = document.getElementById('cfg-wbs');
+  if (!group || !wbs) return;
+  function update() {
+    var chosen = document.querySelector('input[name="applicability"]:checked');
+    group.hidden = !chosen || chosen.value !== 'xP';
+    if (group.hidden) wbs.value = '';
+  }
+  document.querySelectorAll('input[name="applicability"]').forEach(function (r) { r.addEventListener('change', update); });
+  window.addEventListener('pageshow', update); // the browser can restore xF when coming back to the page
+  update();
+})();
+
 // Section progress: a section's number turns into a check once its required fields are filled,
 // and the sticky footer counts the complete sections.
 (function () {

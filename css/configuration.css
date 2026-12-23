@@ -605,6 +605,7 @@ th .fam-id { gap: 10px; }
 .pcf-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pcf-group[hidden] { display: none; }
 .pcf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pcf-cols--wbs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } /* room for the whole WBS code at 1280 */
 .pcf-label { font: 600 14px/20px "Noto Sans", sans-serif; letter-spacing: 0.04px; color: #323436; }
 .pcf-label b { font-weight: 600; color: #d92d20; }
 .pcf-label i { font-style: normal; font-weight: 400; font-size: 13px; color: #727476; }
