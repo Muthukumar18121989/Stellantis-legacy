@@ -30,14 +30,19 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   var base = a.getAttribute('href');
   a.href = base + location.search;
   a.addEventListener('click', function (ev) {
-    // Customer Code is mandatory for Importers (Muthu, 2026-12-09/11): stay on the page until one is chosen.
-    var cc = document.getElementById('cfg-customer');
-    var ccGroup = document.getElementById('cfg-customer-group');
-    if (cc && !cc.value && !(ccGroup && ccGroup.hidden)) {
+    // Customer Code is mandatory for Importers (Muthu, 2026-12-09/11) and WBS Code for xP (Muthu, 2026-12-23):
+    // stay on the page until they are chosen. A hidden field is not required.
+    var missing = ['cfg-customer', 'cfg-wbs'].filter(function (id) {
+      var field = document.getElementById(id), group = document.getElementById(id + '-group');
+      return field && !field.value && !(group && group.hidden);
+    });
+    if (missing.length) {
       ev.preventDefault();
-      cc.classList.add('is-invalid');
-      document.getElementById('cfg-customer-error').hidden = false;
-      cc.focus();
+      missing.forEach(function (id) {
+        document.getElementById(id).classList.add('is-invalid');
+        document.getElementById(id + '-error').hidden = false;
+      });
+      document.getElementById(missing[0]).focus();
       return;
     }
     var q = new URLSearchParams(location.search);
@@ -52,16 +57,16 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   });
 });
 
-// Clear the Customer Code error as soon as a code is chosen.
-(function () {
-  var cc = document.getElementById('cfg-customer');
-  if (!cc) return;
-  cc.addEventListener('change', function () {
-    if (!cc.value) return;
-    cc.classList.remove('is-invalid');
-    document.getElementById('cfg-customer-error').hidden = true;
+// Clear the Customer Code or WBS Code error as soon as a code is chosen.
+['cfg-customer', 'cfg-wbs'].forEach(function (id) {
+  var field = document.getElementById(id);
+  if (!field) return;
+  field.addEventListener('change', function () {
+    if (!field.value) return;
+    field.classList.remove('is-invalid');
+    document.getElementById(id + '-error').hidden = true;
   });
-})();
+});
 
 // Scope (Muthu, 2026-12-11): Customer Type NSC / Importers decides which markets the one Select Market list offers.
 // Market names are sample data.
@@ -96,7 +101,7 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   if (fromDialog && !fromDialog.checked) { fromDialog.checked = true; fromDialog.dispatchEvent(new Event('change', { bubbles: true })); }
 })();
 
-// WBS Code applies to xP only (Muthu, 2026-12-23): hidden and cleared for xF.
+// WBS Code applies to xP only (Muthu, 2026-12-23): mandatory there, hidden and cleared for xF.
 // The options are the sample codes of the WBS Code Management page that have not expired.
 (function () {
   var group = document.getElementById('cfg-wbs-group');
@@ -105,7 +110,7 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   function update() {
     var chosen = document.querySelector('input[name="applicability"]:checked');
     group.hidden = !chosen || chosen.value !== 'xP';
-    if (group.hidden) wbs.value = '';
+    if (group.hidden) { wbs.value = ''; wbs.classList.remove('is-invalid'); document.getElementById('cfg-wbs-error').hidden = true; }
   }
   document.querySelectorAll('input[name="applicability"]').forEach(function (r) { r.addEventListener('change', update); });
   window.addEventListener('pageshow', update); // the browser can restore xF when coming back to the page
@@ -123,7 +128,10 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
       var type = form.querySelector('input[name="customer-type"]:checked');
       return !!(type && val('cfg-market') && (type.value !== 'importer' || val('cfg-customer')));
     },
-    products: function () { return !!form.querySelector('input[name="applicability"]:checked'); },
+    products: function () {
+      var owner = form.querySelector('input[name="applicability"]:checked');
+      return !!(owner && (owner.value !== 'xP' || val('cfg-wbs')));
+    },
     window: function () { var a = val('cfg-start'), b = val('cfg-end'); return !!(a && b && b >= a); }
   };
   var sections = form.querySelectorAll('[data-section]');
@@ -139,5 +147,6 @@ document.querySelectorAll('[data-keep-query]').forEach(function (a) {
   }
   form.addEventListener('change', update);
   form.addEventListener('input', update);
+  window.addEventListener('pageshow', update); // count the values the browser restores when coming back
   update();
 })();

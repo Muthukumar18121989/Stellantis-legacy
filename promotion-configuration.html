@@ -150,15 +150,16 @@
                 </span>
                 <span class="pcf-help">Leave as “All brands” to include every brand.</span>
               </div>
-              <!-- WBS Code: xP only (Muthu, 2026-12-23); hidden and cleared for xF -->
+              <!-- WBS Code: xP only and mandatory there (Muthu, 2026-12-23); hidden, cleared and not required for xF -->
               <div class="pcf-group" id="cfg-wbs-group">
-                <label class="pcf-label" for="cfg-wbs">WBS Code <i>(optional)</i></label>
+                <label class="pcf-label" for="cfg-wbs">WBS Code <b>*</b></label>
                 <span class="pcf-select-wrap">
-                  <select class="pcf-input pcf-select" id="cfg-wbs">
+                  <select class="pcf-input pcf-select" id="cfg-wbs" required aria-describedby="cfg-wbs-error">
                     <option value="">Select WBS code</option>
                     <option>STLFR2026PRM00045A7B9</option><option>STLIT2027PRM00012C4D8</option>
                   </select>
                 </span>
+                <span class="pcf-error" id="cfg-wbs-error" role="alert" hidden>Please select a WBS code</span>
               </div>
             </div>
           </section>
