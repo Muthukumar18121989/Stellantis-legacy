@@ -58,7 +58,7 @@
       '<td><span class="rp-two"><span class="rp-badge ' + STATUS[p.status] + '">' + esc(p.status) + '</span><small>Iteration 1</small></span></td>' +
       '<td class="rp-wrap">' + esc(p.period[0]) + '<br>' + esc(p.period[1]) + '</td>' +
       '<td><span class="rp-badges">' + markets + '</span></td>' +
-      '<td class="rp-num">' + p.lines.map(function (l) { return l.code; }).filter(function (c, k, all) { return all.indexOf(c) === k; }).length + '</td>' +
+      '<td class="rp-num">' + p.lines.map(function (l) { return l.sub; }).filter(function (c, k, all) { return all.indexOf(c) === k; }).length + '</td>' +
       '<td class="rp-num">' + n0(p.target) + '</td>' +
       '<td class="rp-num">' + (p.actual === null ? '<em class="rp-muted">Not started</em>' : n0(p.actual)) + '</td>' +
       '<td>' + (ach === null ? '<span class="rp-muted">\u2013</span>' : bar(ach) +
