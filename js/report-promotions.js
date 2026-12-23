@@ -69,8 +69,8 @@
     var tiles = [
       ['Order intake revenue', k.order], ['Invoiced revenue', k.invoiced], ['Execution cost', k.cost],
       ['D3NP margin', k.mBefore + ' \u2192 ' + k.mAfter + ' <small class="rp-pts">' + k.pts + '</small>'],
-      ['Net result <span class="rp-badge rp-badge--medium">TO CONFIRM</span>', '\u2013'],
-      ['ROI <span class="rp-badge rp-badge--medium">TO CONFIRM</span>', '\u2013']
+      ['Net result', '\u2013'],
+      ['ROI', '\u2013']
     ].map(function (t) { return '<div class="rp-tile"><span class="rp-tile__label">' + t[0] + '</span><span class="rp-tile__value">' + t[1] + '</span></div>'; }).join('');
     var arts = p.lines.map(function (l, li) {
       var mb = margin(l.chain[3], l.cost), ma = margin(l.chain[4], l.cost);

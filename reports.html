@@ -118,7 +118,6 @@
           <li><button class="rp-pipe__stage rp-step--circle-check" type="button" aria-pressed="false" data-stage="Completed"><span class="rp-pipe__count">1</span><span class="rp-pipe__text"><span class="rp-pipe__name">Completed</span><span class="rp-pipe__pct">33%</span></span></button></li>
         </ol>
         <div class="rp-pipe__foot">
-          <span class="rp-pipe__bar" aria-hidden="true"><i class="rp-step--checkbox" style="width:33.33%"></i><i class="rp-step--chart-line" style="width:33.33%"></i><i class="rp-step--circle-check" style="width:33.34%"></i></span>
           <span class="rp-badge rp-badge--rejected"><i></i>Rejected <b>0</b></span>
         </div>
       </section>
@@ -132,7 +131,7 @@
         <div class="rp-tiles">
           <div class="rp-tile"><span class="rp-tile__label">Planned revenue</span><span class="rp-tile__value">€310,261</span></div>
           <div class="rp-tile"><span class="rp-tile__label">Registered revenue</span><span class="rp-tile__value">€281,067</span></div>
-          <div class="rp-tile"><span class="rp-tile__label">Total estimated cost <span class="rp-badge rp-badge--medium">TO CONFIRM</span></span><span class="rp-tile__value">€16,332</span></div>
+          <div class="rp-tile"><span class="rp-tile__label">Total estimated cost</span><span class="rp-tile__value">€16,332</span></div>
           <div class="rp-tile rp-tile--uplift">
             <span class="rp-tile__label">Sales uplift (units)</span>
             <span class="rp-uplift rp-uplift--fluid" role="img" aria-label="Sales uplift: break-even 816, current 983, planned 1,092">
@@ -182,6 +181,10 @@
       <section class="rp-filters rp-filters--aa" aria-label="Filters">
         <p class="rp-filters__head"><span class="rp-title__text">Filters</span><span class="rp-title__note">Applies to all analyses on this page</span></p>
         <div class="rp-filters__row">
+          <div class="field aa-f-type">
+            <span class="field__label">Customer type</span>
+            <span class="field__control field__control--select"><select class="field__select field__value--noto" aria-label="Customer type"><option value="">Select customer type</option><option>NSC</option><option>Importer</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
+          </div>
           <div class="field aa-f-market">
             <span class="field__label" id="aa-market-label">Market</span>
             <div class="fa-combo" data-aa-multi>
@@ -258,19 +261,19 @@
           </div>
           <div class="rp-title__tools">
             <span class="field__control field__control--select aa-tool-select"><select class="field__select field__value--noto" data-aa-el-market aria-label="Market"><option>Germany</option><option>France</option><option>Italy</option><option selected>Spain</option></select><img src="assets/icons/chevron-down.svg" width="16" height="16" alt=""></span>
-            <span class="rp-badge rp-badge--medium">Illustrative values</span>
           </div>
         </div>
         <div class="trend-graph__legend aa-legend--right">
-          <span><i class="trend-graph__key aa-key--line aa-key--organic"></i>Organic (non-promotional)</span>
+          <span><i class="trend-graph__key aa-key--line aa-key--organic"></i>Non-promo</span>
           <span><i class="trend-graph__key aa-key--line aa-key--promoline"></i>Promo</span>
           <span><i class="trend-graph__key aa-key--flat"></i>Response flattens</span>
         </div>
         <div class="aa-chart" data-aa-chart="elasticity" role="img" aria-label="Volume change against price change for organic and promotional sales"></div>
       </section>
 
-      <!-- Seasonality by Market -->
-      <section class="rp-card aa-card">
+      <!-- Seasonality by Market and Cannibalisation Analysis side by side (Muthu, 2026-12-23) -->
+      <div class="aa-row">
+      <section class="rp-card aa-card aa-card--season">
         <div class="rp-title rp-title--desc rp-title--split">
           <div>
             <h2 class="rp-title__text">Seasonality by Market</h2>
@@ -287,23 +290,11 @@
         </div>
         <div class="aa-heat-foot">
           <span class="trend-graph__legend"><span>Weaker than average<i class="aa-scale"></i>Stronger than average</span></span>
-          <span class="rp-title__note">Select a market to see its year-by-year detail</span>
-        </div>
-        <div class="rp-title rp-title--desc">
-          <h3 class="rp-title__text" data-aa-season-title>Spain – monthly pattern by year</h3>
-          <p class="rp-title__desc"><span>Each line is one year within the selected period. 0% = average month for that year.</span></p>
-        </div>
-        <div class="aa-chart" data-aa-chart="season" role="img" aria-label="Monthly sales against the yearly average, one line per year"></div>
-        <div class="trend-graph__legend">
-          <span><i class="trend-graph__key aa-key--line aa-key--y2023"></i>2023</span>
-          <span><i class="trend-graph__key aa-key--line aa-key--y2024"></i>2024</span>
-          <span><i class="trend-graph__key aa-key--line aa-key--y2025"></i>2025</span>
-          <span><i class="trend-graph__key aa-key--line aa-key--y2026"></i>2026 (Jan–Apr)</span>
         </div>
       </section>
 
-      <!-- Cannibalisation Analysis: hidden for now (Muthu, 2026-12-21); remove the hidden attribute to bring it back -->
-      <section class="rp-card aa-card" data-aa-section="cannibalisation" hidden>
+      <!-- Cannibalisation Analysis (shown again 2026-12-23, next to the heat map) -->
+      <section class="rp-card aa-card aa-card--can" data-aa-section="cannibalisation">
         <div class="rp-title rp-title--desc rp-title--split">
           <div>
             <h2 class="rp-title__text">Cannibalisation Analysis</h2>
@@ -337,6 +328,7 @@
           </div>
         </div>
       </section>
+      </div>
       </div>
     </main>
   </div>

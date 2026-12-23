@@ -1,5 +1,5 @@
 // Report Hub, Advanced Analytics tab (Muthu's reference images, 2026-12-21): Filters, Sales Trend vs Forecast,
-// Price Elasticity, Seasonality by Market and Cannibalisation Analysis, one after the other.
+// Price Elasticity, then Seasonality by Market with Cannibalisation Analysis beside it (2026-12-23).
 // Charts are SVG drawn here at the card's current width (redrawn on resize and when the tab opens). Colours come from
 // the --aa-* custom properties on .aa (css/reports.css), so the Stellantis New Design theme can recolour them.
 // All values are static sample data; Germany / Spain / PR-2026-0412 match the reference images.
@@ -199,7 +199,7 @@
       tip(d, name + ': ' + signed(v) + '% volume at ' + sat + '% price');
       text(c.svg, x(sat) + 14, y(v) - 9, name + ' ' + signed(v) + '%', { class: 'aa-svg__label', fill: color });
     }
-    curve(org, -Math.round(org * 0.88), cssVar('--aa-organic'), 'Organic');
+    curve(org, -Math.round(org * 0.88), cssVar('--aa-organic'), 'Non-promo');
     curve(pro, -Math.round(pro * 0.95), cssVar('--aa-promoline'), 'Promo');
   }
   root.querySelector('[data-aa-el-market]').addEventListener('change', function (e) { elMarket = e.target.value; drawElasticity(); });
@@ -211,25 +211,6 @@
     Italy: [2, -1, 15, -7, 2, 14, -9, -20, 11, 4, -15, -6],
     Spain: [-2, 14, 17, -13, 5, 9, 3, -23, 11, 2, -21, -16]
   };
-  var SPAIN_YEARS = {
-    2023: [-1, 17, 14, -9, 21, 2, 3, -9, 2, 17, -23, -7],
-    2024: [-19, 15, 8, -8, -5, 4, 4, -36, 24, -10, -18, -29],
-    2025: [5, 12, 29, -17, 0, 22, 3, -25, 7, -2, -22, -13],
-    2026: [5, 11, 16, -19]
-  };
-  // other markets: heat-map value plus Spain's year-to-year swing, so each column still averages to the heat map
-  function yearsFor(market) {
-    if (market === 'Spain') return SPAIN_YEARS;
-    var out = {};
-    Object.keys(SPAIN_YEARS).forEach(function (yr) {
-      out[yr] = SPAIN_YEARS[yr].map(function (v, mi) {
-        var vals = Object.keys(SPAIN_YEARS).map(function (k) { return SPAIN_YEARS[k][mi]; }).filter(function (n) { return n !== undefined; });
-        var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
-        return Math.round(HEAT[market][mi] + (v - mean));
-      });
-    });
-    return out;
-  }
   function rgb(c) {
     var probe = document.createElement('span');
     probe.style.color = c;
@@ -239,7 +220,6 @@
     return m.slice(0, 3).map(Number);
   }
   function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
-  var season = 'Spain';
   function buildHeat() {
     var body = root.querySelector('[data-aa-heat] tbody');
     var negL = rgb(cssVar('--aa-red-lt')), negS = rgb(cssVar('--aa-red')), posL = rgb(cssVar('--aa-green-lt')), posS = rgb(cssVar('--aa-green'));
@@ -248,13 +228,7 @@
       var tr = document.createElement('tr');
       var th = document.createElement('th');
       th.scope = 'row';
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'rp-tab' + (mk === season ? ' is-active' : '');
-      btn.textContent = mk;
-      btn.setAttribute('aria-pressed', mk === season ? 'true' : 'false');
-      btn.addEventListener('click', function () { season = mk; buildHeat(); drawSeason(); });
-      th.appendChild(btn);
+      th.textContent = mk;
       tr.appendChild(th);
       HEAT[mk].forEach(function (v, mi) {
         var td = document.createElement('td');
@@ -268,28 +242,6 @@
       body.appendChild(tr);
     });
   }
-  function drawSeason() {
-    root.querySelector('[data-aa-season-title]').textContent = season + ' \u2013 monthly pattern by year';
-    var years = yearsFor(season);
-    var c = svgFor(root.querySelector('[data-aa-chart="season"]'), 380);
-    var m = { l: 60, r: 20, t: 14, b: 40 }, pw = c.w - m.l - m.r, ph = c.h - m.t - m.b;
-    var x = function (i) { return m.l + i / 11 * pw; };
-    var y = function (v) { return m.t + (40 - v) / 80 * ph; };
-    for (var g = -40; g <= 40; g += 20) {
-      el('line', g === 0 ? { x1: m.l, x2: m.l + pw, y1: y(g), y2: y(g), stroke: cssVar('--aa-guide'), 'stroke-dasharray': '6 5', 'stroke-width': 1.5 } : { x1: m.l, x2: m.l + pw, y1: y(g), y2: y(g), stroke: cssVar('--aa-grid') }, c.svg);
-      text(c.svg, m.l - 10, y(g) + 5, (g > 0 ? '+' : '') + g + '%', { 'text-anchor': 'end', class: 'aa-svg__tick' });
-    }
-    MONTHS.forEach(function (mo, i) { text(c.svg, x(i), m.t + ph + 30, mo, { 'text-anchor': 'middle', class: 'aa-svg__tick' }); });
-    Object.keys(years).forEach(function (yr) {
-      var color = cssVar('--aa-y' + yr), vals = years[yr];
-      el('polyline', { points: vals.map(function (v, i) { return x(i) + ',' + y(v); }).join(' '), fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linejoin': 'round' }, c.svg);
-      vals.forEach(function (v, i) {
-        var d = el('circle', { cx: x(i), cy: y(v), r: 4, fill: color }, c.svg);
-        tip(d, MONTHS[i] + ' ' + yr + ': ' + (v > 0 ? '+' : '') + v + '%');
-      });
-    });
-  }
-
   /* ---------------- Cannibalisation Analysis ---------------- */
   var CANN = [
     { baseline: 5000, gross: 2400, rows: [
@@ -326,7 +278,7 @@
       rows.appendChild(tr);
     });
 
-    var c = svgFor(root.querySelector('[data-aa-chart="waterfall"]'), 400);
+    var c = svgFor(root.querySelector('[data-aa-chart="waterfall"]'), 300);
     var m = { l: 20, r: 20, t: 34, b: 40 }, pw = c.w - m.l - m.r, ph = c.h - m.t - m.b;
     var top = (d.baseline + d.gross) * 1.0;
     var y = function (v) { return m.t + ph - v / top * ph; };
@@ -350,7 +302,7 @@
   /* ---------------- draw when visible, redraw on resize ---------------- */
   function drawAll() {
     if (root.hidden || !root.clientWidth) return;
-    drawTrend(); drawElasticity(); buildHeat(); drawSeason();
+    drawTrend(); drawElasticity(); buildHeat();
     if (!root.querySelector('[data-aa-section="cannibalisation"]').hidden) drawCann();
   }
   document.querySelectorAll('.rp-tabs[role="tablist"] .rp-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(drawAll, 0); }); });
